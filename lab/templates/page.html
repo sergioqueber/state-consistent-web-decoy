@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<title>{{ title }} | {{ content.headline }}</title>
+<main data-release="{{ version }}">
+  <h1>{{ title }}</h1>
+  <p>{{ content.headline }} edition {{ version }}</p>
+  {% if notes %}<p>{{ content.note }}</p>{% endif %}
+  <nav><a href="/">Home</a> · <a href="/release-notes">Release notes</a></nav>
+</main>
+</html>

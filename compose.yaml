@@ -1,0 +1,52 @@
+x-app: &app
+  build: .
+  networks: [lab]
+  tmpfs: [/state]
+
+x-edge: &edge
+  image: nginx:1.28-alpine
+  networks: [lab]
+  volumes:
+    - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+
+services:
+  reference-app:
+    <<: *app
+    environment: {POLICY: reference}
+  static-app:
+    <<: *app
+    environment: {POLICY: static}
+  randomized-app:
+    <<: *app
+    environment: {POLICY: randomized}
+  stateful-app:
+    <<: *app
+    environment: {POLICY: stateful}
+
+  reference:
+    <<: *edge
+    environment: {BACKEND: reference-app}
+    depends_on: [reference-app]
+  static:
+    <<: *edge
+    environment: {BACKEND: static-app}
+    depends_on: [static-app]
+  randomized:
+    <<: *edge
+    environment: {BACKEND: randomized-app}
+    depends_on: [randomized-app]
+  stateful:
+    <<: *edge
+    environment: {BACKEND: stateful-app}
+    depends_on: [stateful-app]
+
+  experiment:
+    <<: *app
+    command: ["python", "-m", "lab.experiment"]
+    environment: {SEED: "${SEED:-42}"}
+    depends_on: [reference, static, randomized, stateful]
+    volumes: [./results:/results]
+
+networks:
+  lab:
+    internal: true
