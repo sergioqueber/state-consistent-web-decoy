@@ -1,0 +1,19 @@
+REDIS:
+  host: tanner-redis
+LOGGER:
+  log_debug: /tmp/tanner.log
+  log_err: /tmp/tanner.err
+LOCALLOG:
+  enabled: true
+  PATH: /events/events.jsonl
+EMULATOR_ENABLED:
+  sqli: false
+  rfi: false
+  lfi: false
+  xss: false
+  cmd_exec: false
+  php_code_injection: false
+  php_object_injection: false
+  crlf: false
+  xxe_injection: false
+  template_injection: false

@@ -1,6 +1,12 @@
+map $http_x_lab_id $lab_upstream {
+    "" "";
+    default $upstream_status;
+}
 server {
     listen 80;
+    location = /_publish { return 404; }
     location / {
+        add_header X-Lab-Upstream $lab_upstream always;
         proxy_pass http://${BACKEND}:8000;
         proxy_set_header Host localhost;
     }

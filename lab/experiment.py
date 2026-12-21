@@ -8,7 +8,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-SITES = ("reference", "static", "randomized", "stateful")
+SITES = ("reference",)
+BASELINES = ("snare", "opencanary")
 SESSIONS = 12
 
 
@@ -27,10 +28,11 @@ def fetch(url, data=None):
         return response.read().decode()
 
 
-def wait_ready(url):
+def wait_ready(url, expected="ready"):
     for _ in range(60):
         try:
-            if fetch(url) == "ready":
+            body = fetch(url)
+            if expected is None or body == expected:
                 return
         except OSError:
             pass
@@ -55,22 +57,27 @@ def summarize(rows):
             "post_publication_pages": 2 * len(later), "staleness_rate": stale / (2 * len(later))}
 
 
-def run(seed, output):
+def run(seed, output, sites=SITES):
     rows = []
-    for site in SITES:
+    for site in sites:
         control = f"http://{site}-app:9000"
         wait_ready(control + "/health")
-        fetch(control + "/reset", str(seed).encode())
-        wait_ready(f"http://{site}/health")
-        for phase in ("before", "published", "restarted"):
-            if phase == "published":
+        fetch(control + "/reset", b"")
+        if site in BASELINES:
+            wait_ready(f"http://{site}/", expected=None)
+        else:
+            wait_ready(f"http://{site}/health")
+
+    for phase in ("before", "published", "restarted"):
+        for site in sites:
+            if phase == "published" and site == "reference":
                 fetch(f"http://{site}-app:8000/_publish", b"")
             if phase == "restarted":
-                fetch(control + "/restart", b"")
+                fetch(f"http://{site}-app:9000/restart", b"")
             for session in range(SESSIONS):
                 rows.append({"site": site, "phase": phase, "session": session, "seed": seed,
                              "home": observe(site, "/"), "notes": observe(site, "/release-notes")})
-    summary = {site: summarize([r for r in rows if r["site"] == site]) for site in SITES}
+    summary = {site: summarize([r for r in rows if r["site"] == site]) for site in sites}
     directory = Path(tempfile.mkdtemp(prefix=f"seed-{seed}-", dir=output))
     (directory / "trace.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -82,4 +89,5 @@ if __name__ == "__main__":
     output = Path("/results")
     with (output / ".experiment.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        run(int(os.environ.get("SEED", "42")), output)
+        sites = SITES + BASELINES if os.environ.get("INCLUDE_BASELINES") == "1" else SITES
+        run(int(os.environ.get("SEED", "42")), output, sites)

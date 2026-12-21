@@ -1,52 +1,154 @@
-x-app: &app
-  build: .
-  networks: [lab]
-  tmpfs: [/state]
-
 x-edge: &edge
   image: nginx:1.28-alpine
   networks: [lab]
   volumes:
     - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
 
+x-baseline: &baseline
+  profiles: [baselines, study]
+  networks: [lab]
+
+x-baseline-build: &baseline-build
+  context: .
+  dockerfile: baselines/Dockerfile
+
 services:
   reference-app:
-    <<: *app
-    environment: {POLICY: reference}
-  static-app:
-    <<: *app
-    environment: {POLICY: static}
-  randomized-app:
-    <<: *app
-    environment: {POLICY: randomized}
-  stateful-app:
-    <<: *app
-    environment: {POLICY: stateful}
+    build: .
+    networks: [lab]
+    tmpfs: [/state]
 
   reference:
     <<: *edge
     environment: {BACKEND: reference-app}
     depends_on: [reference-app]
-  static:
+
+  tanner-redis: &redis
+    <<: *baseline
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  tanner: &tanner
+    <<: *baseline
+    volumes: [original-events:/events]
+    build:
+      <<: *baseline-build
+      target: tanner
+      additional_contexts: {upstream: ../tanner}
+    depends_on:
+      tanner-redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8090/version', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  snare-app:
+    <<: *baseline
+    build:
+      <<: *baseline-build
+      target: snare
+      additional_contexts: {upstream: ../snare}
+    depends_on:
+      tanner: {condition: service_healthy}
+  opencanary-app:
+    <<: *baseline
+    build:
+      <<: *baseline-build
+      target: opencanary
+      additional_contexts: {upstream: ../opencanary}
+  snare:
+    <<: [*edge, *baseline]
+    environment: {BACKEND: snare-app}
+    depends_on: [snare-app]
+  opencanary:
+    <<: [*edge, *baseline]
+    environment: {BACKEND: opencanary-app}
+    depends_on: [opencanary-app]
+
+  extended-redis:
+    <<: *redis
+    profiles: [study]
+    networks:
+      extended-backend:
+        aliases: [tanner-redis]
+  extended-tanner:
+    <<: *tanner
+    profiles: [study]
+    networks:
+      extended-backend:
+        aliases: [tanner]
+    build:
+      <<: *baseline-build
+      target: tanner
+      additional_contexts: {upstream: ../tanner-extended}
+    volumes: [extended-events:/events]
+    depends_on:
+      extended-redis: {condition: service_healthy}
+  extended-app:
+    profiles: [study]
+    networks: [extended-backend]
+    build:
+      <<: *baseline-build
+      target: snare
+      additional_contexts: {upstream: ../snare-extended}
+    depends_on:
+      extended-tanner: {condition: service_healthy}
+  extended:
     <<: *edge
-    environment: {BACKEND: static-app}
-    depends_on: [static-app]
-  randomized:
+    profiles: [study]
+    networks: [lab, extended-backend]
+    environment: {BACKEND: extended-app}
+    depends_on: [extended-app]
+  aiohttp-app:
+    profiles: [study]
+    networks: [lab]
+    tmpfs: [/state]
+    build:
+      <<: *baseline-build
+      target: control
+    environment: {REFERENCE_SERVER: aiohttp}
+  aiohttp:
     <<: *edge
-    environment: {BACKEND: randomized-app}
-    depends_on: [randomized-app]
-  stateful:
-    <<: *edge
-    environment: {BACKEND: stateful-app}
-    depends_on: [stateful-app]
+    profiles: [study]
+    environment: {BACKEND: aiohttp-app}
+    depends_on: [aiohttp-app]
 
   experiment:
-    <<: *app
+    build: .
+    networks: [lab]
     command: ["python", "-m", "lab.experiment"]
     environment: {SEED: "${SEED:-42}"}
-    depends_on: [reference, static, randomized, stateful]
+    depends_on: [reference]
     volumes: [./results:/results]
+
+  baseline:
+    <<: *baseline
+    build: .
+    command: ["python", "-m", "lab.experiment"]
+    environment: {SEED: "${SEED:-42}", INCLUDE_BASELINES: "1"}
+    depends_on: [reference, snare, opencanary]
+    volumes: [./results:/results, original-events:/events/snare:ro]
+
+  study:
+    profiles: [study]
+    build: .
+    networks: [lab, extended-backend]
+    command: ["python", "-m", "lab.study"]
+    environment: {SCENARIO: "${SCENARIO:-publication}"}
+    depends_on: [reference, aiohttp, snare, extended, opencanary]
+    volumes: [./results:/results, original-events:/events/snare:ro, extended-events:/events/extended:ro]
 
 networks:
   lab:
     internal: true
+  extended-backend:
+    internal: true
+
+volumes:
+  original-events:
+  extended-events:
