@@ -1,0 +1,14 @@
+id: lab-nginx-header
+info:
+  name: Lab nginx response header
+  author: lab
+  severity: info
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers:
+      - type: regex
+        part: header
+        regex:
+          - '(?im)^server:\s*nginx\b'

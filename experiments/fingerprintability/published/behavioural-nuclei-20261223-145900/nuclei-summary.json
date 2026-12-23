@@ -1,0 +1,138 @@
+[
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "reference",
+    "route": "nginx",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-reference-nginx-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "aiohttp",
+    "route": "nginx",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-aiohttp-nginx-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "snare",
+    "route": "nginx",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-snare-nginx-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "extended",
+    "route": "nginx",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-extended-nginx-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "opencanary",
+    "route": "nginx",
+    "status": "incomplete_pair",
+    "http": "200",
+    "exit": 0,
+    "log": "snapshot-opencanary-nginx-lab-release-page-agreement.stderr",
+    "matchers": []
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "reference",
+    "route": "direct",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-reference-direct-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "aiohttp",
+    "route": "direct",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-aiohttp-direct-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "snare",
+    "route": "direct",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-snare-direct-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "extended",
+    "route": "direct",
+    "status": "matched",
+    "http": "200,200",
+    "exit": 0,
+    "log": "snapshot-extended-direct-lab-release-page-agreement.stderr",
+    "matchers": [
+      "agreement"
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "rule": "lab-release-page-agreement",
+    "phase": "snapshot",
+    "site": "opencanary",
+    "route": "direct",
+    "status": "no_match",
+    "http": "200,302,200",
+    "exit": 0,
+    "log": "snapshot-opencanary-direct-lab-release-page-agreement.stderr",
+    "matchers": []
+  }
+]

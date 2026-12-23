@@ -1,0 +1,91 @@
+{
+  "honeydet": "30f6936650ffd3fdfe499520dac94d3a8adaf046",
+  "published_templates": "b2a194f8fccd849733938f0ccc32990d3d93ca2a",
+  "sources": {
+    "state-consistent-web-decoy": {
+      "commit": "b8df63fc0ba3422dee8512c3be65a27360a345fbd3b79264be772bfa2d910fe2",
+      "local_changes": ""
+    },
+    "snare": {
+      "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+      "local_changes": ""
+    },
+    "tanner": {
+      "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+      "local_changes": ""
+    },
+    "snare-extended": {
+      "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+      "local_changes": ""
+    },
+    "tanner-extended": {
+      "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+      "local_changes": ""
+    },
+    "opencanary": {
+      "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+      "local_changes": ""
+    }
+  },
+  "rule_sha256": {
+    "errors.yml": "e59494673ce1457dd59e1fc09c2b5e66a475ef7eddc733314a49ea70b5c3a9e2",
+    "honey-15.yaml": "952ade5b78cded6df82c31e46f0ac9759e9fb5a45974ce2c5003711e0f7b2a04",
+    "honey-430.yaml": "981853dab39ad78b1e44ea06771a879fac48fd2d582d83043b34914ebcf8ef5c",
+    "honey-431.yaml": "427adf1d3afa60699f58d9eaad3d02fa8e1b168afd1144b402f1523c94efa25d",
+    "honey-437.yaml": "4b83ef9dd9b0d21cc80f65ecd6c91bc6f898dc019d16c02da813a6740362bd93",
+    "honey-438.yaml": "6d82cc56688b9dedc2d0d78f97e168ab8b2bed05ecfa61f2c545e6199c085874",
+    "honey-60.yaml": "a9e65dde8ee95665ad62340565c416169c739f1f78c8eba5bfb46f7a19efb777",
+    "opencanary-lab-http-redirect.yaml": "aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "options.yml": "aea6b9da43bd20b999de9eec7c8b01f7f3fbc831456914ee2270e55e30c6523c",
+    "session.yml": "d659614add89d1e29bd67847b16e12b3dd14d753720b8092ba30a4f4efd8b29f",
+    "snare-honeypot-detection.yaml": "d13c0986df0737591211208602a8c5efb7c9b1ef95e8bcf6e3634a8cfc303f9f",
+    "snare-lab-session-cookie.yaml": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823"
+  },
+  "editions": {
+    "before": {
+      "reference": 1,
+      "aiohttp": 1,
+      "snare": 1,
+      "extended": 1,
+      "opencanary": 1
+    },
+    "middle": {
+      "reference": 2,
+      "aiohttp": 2,
+      "snare": 1,
+      "extended": 1,
+      "opencanary": 1
+    },
+    "restarted": {
+      "reference": 2,
+      "aiohttp": 2,
+      "snare": 1,
+      "extended": 1,
+      "opencanary": 1
+    }
+  },
+  "images": {
+    "honeydet-lab:30f6936": "sha256:3e33fb5f5822ad92666b0af29e7aaf81e4c102b4cafbbad2cb9d396655f8057f",
+    "projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb": "sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb",
+    "state-consistent-web-decoy-study": "sha256:18c2e164bbd67f9049d9a85bd6dc683ad3fdbd215e47efcb2e9e6119caf8111c",
+    "reference-app": "sha256:8cb7539cbdf6dc448264978fcd8395d5fc1a387795979ffb1d75c19195f27bfb",
+    "aiohttp-app": "sha256:6317f0fb02ca1dad396bb4f795c4df151748fb1ae95ee72cd8ccf300ac49d60a",
+    "snare-app": "sha256:66a3d779d1e2fe402a92007b296fba40dd1fd4acbc086f0f87116d833da81539",
+    "extended-app": "sha256:f08e6470b21d72b8f6d13ac21c1d87b52cf17ec802edba5edfb5ead3c0f6822d",
+    "tanner": "sha256:fc73b6361fe4cfc7f84acfb81c87403aab9dbfa8071a035e833092558f919d63",
+    "extended-tanner": "sha256:f563941b98b85d70fe16ef9e698187d50c0a848d4421a0f53b4830e28708d4c1",
+    "opencanary-app": "sha256:d747242e6e3859715cebb95b608d520119c059078bff0087b7cd73561d015a70",
+    "reference": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+    "aiohttp": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+    "snare": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+    "extended": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+    "opencanary": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+  },
+  "direct_ips": {
+    "reference": "172.21.0.5",
+    "aiohttp": "172.21.0.2",
+    "snare": "172.21.0.10",
+    "extended": "172.20.0.4",
+    "opencanary": "172.21.0.6"
+  }
+}

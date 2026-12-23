@@ -1,0 +1,25 @@
+id: opencanary-lab-http-redirect
+
+info:
+  name: OpenCanary lab homepage redirect pattern
+  author: lab
+  severity: info
+  description: Matches the homepage redirect served by the lab's OpenCanary HTTP skin.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    redirects: false
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [302]
+      - type: regex
+        part: header
+        regex:
+          - '(?im)^location:[ \t]*/index\.html\r?$'
+      - type: word
+        part: body
+        words:
+          - 'content="0;URL=/index.html"'

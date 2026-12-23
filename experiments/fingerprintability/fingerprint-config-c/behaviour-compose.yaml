@@ -1,0 +1,6 @@
+services:
+  behaviour-client:
+    image: state-consistent-web-decoy-study
+    entrypoint: ["python", "/behavioural-client.py"]
+    environment: {PYTHONPATH: /app}
+    networks: [lab, extended-backend]
