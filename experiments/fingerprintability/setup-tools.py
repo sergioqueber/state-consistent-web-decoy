@@ -1,15 +1,13 @@
 """Fetch pinned detector sources and prepare the local Docker images."""
 import subprocess
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-TOOLS = ROOT / ".tools"
+from fingerprint_runner import HONEYDET, HONEY_REV, NUCLEI, PUBLIC_REV, TOOLS
+
 SOURCES = {
-    "honeydet": ("https://github.com/referefref/honeydet.git", "30f6936650ffd3fdfe499520dac94d3a8adaf046"),
+    "honeydet": ("https://github.com/referefref/honeydet.git", HONEY_REV),
     "honeypots-detection": ("https://github.com/UnaPibaGeek/honeypots-detection.git",
-                            "b2a194f8fccd849733938f0ccc32990d3d93ca2a"),
+                            PUBLIC_REV),
 }
-NUCLEI = "projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb"
 
 
 def main():
@@ -23,7 +21,7 @@ def main():
         status = subprocess.check_output(("git", "-C", str(checkout), "status", "--porcelain"), text=True)
         if actual != revision or status:
             raise RuntimeError(f"Expected clean checkout {revision} in {checkout}")
-    subprocess.run(("docker", "build", "-t", "honeydet-lab:30f6936", str(TOOLS / "honeydet")), check=True)
+    subprocess.run(("docker", "build", "-t", HONEYDET, str(TOOLS / "honeydet")), check=True)
     subprocess.run(("docker", "pull", NUCLEI), check=True)
     subprocess.run(("docker", "pull", "httpd:2.4-alpine"), check=True)
 
