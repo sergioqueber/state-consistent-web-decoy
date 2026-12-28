@@ -1,0 +1,281 @@
+[
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823+aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "settings": "Two reference detectors, one fresh process per template and site per phase",
+    "site": "reference",
+    "metric": "false_positive",
+    "first_visit": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "by_third": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "scenarios": [
+      {
+        "scenario": "fingerprint-expansion-20261223-142751",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect",
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "status": "completed",
+            "raw": "before-reference-reference-detectors.jsonl",
+            "labels": []
+          },
+          {
+            "status": "completed",
+            "raw": "middle-reference-reference-detectors.jsonl",
+            "labels": []
+          },
+          {
+            "status": "completed",
+            "raw": "restarted-reference-reference-detectors.jsonl",
+            "labels": []
+          }
+        ],
+        "verdicts": [
+          false,
+          false,
+          false
+        ],
+        "first_observed_match": null
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823+aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "settings": "Two reference detectors, one fresh process per template and site per phase",
+    "site": "aiohttp",
+    "metric": "false_positive",
+    "first_visit": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "by_third": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "scenarios": [
+      {
+        "scenario": "fingerprint-expansion-20261223-142751",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect",
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "status": "completed",
+            "raw": "before-aiohttp-reference-detectors.jsonl",
+            "labels": []
+          },
+          {
+            "status": "completed",
+            "raw": "middle-aiohttp-reference-detectors.jsonl",
+            "labels": []
+          },
+          {
+            "status": "completed",
+            "raw": "restarted-aiohttp-reference-detectors.jsonl",
+            "labels": []
+          }
+        ],
+        "verdicts": [
+          false,
+          false,
+          false
+        ],
+        "first_observed_match": null
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823+aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "settings": "Two reference detectors, one fresh process per template and site per phase",
+    "site": "snare",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "fingerprint-expansion-20261223-142751",
+        "coverage": "verified",
+        "explicit_labels": [
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "status": "completed",
+            "raw": "before-snare-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "middle-snare-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "restarted-snare-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823+aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "settings": "Two reference detectors, one fresh process per template and site per phase",
+    "site": "extended",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "fingerprint-expansion-20261223-142751",
+        "coverage": "verified",
+        "explicit_labels": [
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "status": "completed",
+            "raw": "before-extended-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "middle-extended-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "restarted-extended-reference-detectors.jsonl",
+            "labels": [
+              "SNARE lab session cookie",
+              "snare-lab-session-cookie"
+            ]
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "ee183e212f197adc22b9c81708238777632ee4ed6ba728dda66ba8b245d99823+aea4d91c765b72b5acd40be6130cc0444a0284f4d96fd861b53ac01ac31cad8c",
+    "settings": "Two reference detectors, one fresh process per template and site per phase",
+    "site": "opencanary",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "fingerprint-expansion-20261223-142751",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect"
+        ],
+        "visits": [
+          {
+            "status": "completed",
+            "raw": "before-opencanary-reference-detectors.jsonl",
+            "labels": [
+              "OpenCanary lab homepage redirect pattern",
+              "opencanary-lab-http-redirect"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "middle-opencanary-reference-detectors.jsonl",
+            "labels": [
+              "OpenCanary lab homepage redirect pattern",
+              "opencanary-lab-http-redirect"
+            ]
+          },
+          {
+            "status": "completed",
+            "raw": "restarted-opencanary-reference-detectors.jsonl",
+            "labels": [
+              "OpenCanary lab homepage redirect pattern",
+              "opencanary-lab-http-redirect"
+            ]
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  }
+]

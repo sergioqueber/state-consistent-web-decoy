@@ -1,0 +1,76 @@
+x-redis: &redis
+  image: redis:7-alpine
+  healthcheck:
+    test: ["CMD", "redis-cli", "ping"]
+    interval: 2s
+    timeout: 2s
+    retries: 15
+x-tanner: &tanner
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8090/version', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 15
+x-snare: &snare
+  command: ["python", "start-snare", "--path", "/tmp", "--page-dir", "/fixture/snare/pages/nginx-control", "--tanner", "tanner", "--port", "8000", "--host-ip", "0.0.0.0", "--no-dorks", "true", "--auto-update", "false"]
+  volumes: [fixture:/fixture:ro]
+services:
+  nginx-control:
+    image: nginx:1.28-alpine
+    volumes: [./index.html:/usr/share/nginx/html/index.html:ro]
+    networks: [lab]
+  apache-control:
+    image: httpd:2.4-alpine
+    command: ["sh", "-ec", "printf '\\nServerName apache-control\\nServerSignature On\\n' >> /usr/local/apache2/conf/httpd.conf; exec httpd-foreground"]
+    volumes: [./index.html:/usr/local/apache2/htdocs/index.html:ro]
+    networks: [lab]
+  fixture-clone:
+    image: state-consistent-web-decoy-snare-app
+    entrypoint: ["python", "/fixture-clone.py"]
+    volumes:
+      - fixture:/fixture
+      - ./fixture-clone.py:/fixture-clone.py:ro
+    environment: {PYTHONPATH: /app}
+    user: root
+    networks: [lab]
+  tanner-redis:
+    <<: *redis
+    networks: [lab]
+  extended-redis:
+    <<: *redis
+    networks:
+      extended-backend: {aliases: [tanner-redis]}
+  tanner:
+    <<: *tanner
+    image: state-consistent-web-decoy-tanner
+    depends_on:
+      tanner-redis: {condition: service_healthy}
+    networks: [lab]
+  extended-tanner:
+    <<: *tanner
+    image: state-consistent-web-decoy-extended-tanner
+    depends_on:
+      extended-redis: {condition: service_healthy}
+    networks:
+      extended-backend: {aliases: [tanner]}
+  snare:
+    <<: *snare
+    image: state-consistent-web-decoy-snare-app
+    depends_on:
+      tanner: {condition: service_healthy}
+    networks: [lab]
+  extended:
+    <<: *snare
+    image: state-consistent-web-decoy-extended-app
+    depends_on:
+      extended-tanner: {condition: service_healthy}
+    networks: [extended-backend]
+  opencanary:
+    image: state-consistent-web-decoy-opencanary-app
+    volumes: [./opencanary.conf:/app/opencanary.conf:ro]
+    networks: [lab]
+networks:
+  lab: {internal: true}
+  extended-backend: {internal: true}
+volumes:
+  fixture:

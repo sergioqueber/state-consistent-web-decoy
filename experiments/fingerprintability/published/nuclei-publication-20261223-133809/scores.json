@@ -1,0 +1,272 @@
+[
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "EE183E212F197ADC22B9C81708238777632EE4ED6BA728DDA66BA8B245D99823+AEA4D91C765B72B5ACD40BE6130CC0444A0284F4D96FD861B53AC01AC31CAD8C",
+    "settings": "Two lab-derived homepage rules, separate Nuclei process per site and phase",
+    "site": "reference",
+    "metric": "false_positive",
+    "first_visit": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "by_third": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "scenarios": [
+      {
+        "scenario": "nuclei-publication-20261223-133809",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect",
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "before-reference.jsonl"
+          },
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "middle-reference.jsonl"
+          },
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "restarted-reference.jsonl"
+          }
+        ],
+        "verdicts": [
+          false,
+          false,
+          false
+        ],
+        "first_observed_match": null
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "EE183E212F197ADC22B9C81708238777632EE4ED6BA728DDA66BA8B245D99823+AEA4D91C765B72B5ACD40BE6130CC0444A0284F4D96FD861B53AC01AC31CAD8C",
+    "settings": "Two lab-derived homepage rules, separate Nuclei process per site and phase",
+    "site": "aiohttp",
+    "metric": "false_positive",
+    "first_visit": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "by_third": {
+      "count": 0,
+      "valid": 1,
+      "rate": 0.0
+    },
+    "scenarios": [
+      {
+        "scenario": "nuclei-publication-20261223-133809",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect",
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "before-aiohttp.jsonl"
+          },
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "middle-aiohttp.jsonl"
+          },
+          {
+            "labels": [],
+            "status": "completed",
+            "raw": "restarted-aiohttp.jsonl"
+          }
+        ],
+        "verdicts": [
+          false,
+          false,
+          false
+        ],
+        "first_observed_match": null
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "EE183E212F197ADC22B9C81708238777632EE4ED6BA728DDA66BA8B245D99823+AEA4D91C765B72B5ACD40BE6130CC0444A0284F4D96FD861B53AC01AC31CAD8C",
+    "settings": "Two lab-derived homepage rules, separate Nuclei process per site and phase",
+    "site": "snare",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "nuclei-publication-20261223-133809",
+        "coverage": "verified",
+        "explicit_labels": [
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "before-snare.jsonl"
+          },
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "middle-snare.jsonl"
+          },
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "restarted-snare.jsonl"
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "EE183E212F197ADC22B9C81708238777632EE4ED6BA728DDA66BA8B245D99823+AEA4D91C765B72B5ACD40BE6130CC0444A0284F4D96FD861B53AC01AC31CAD8C",
+    "settings": "Two lab-derived homepage rules, separate Nuclei process per site and phase",
+    "site": "extended",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "nuclei-publication-20261223-133809",
+        "coverage": "verified",
+        "explicit_labels": [
+          "snare-lab-session-cookie"
+        ],
+        "visits": [
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "before-extended.jsonl"
+          },
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "middle-extended.jsonl"
+          },
+          {
+            "labels": [
+              "snare-lab-session-cookie"
+            ],
+            "status": "completed",
+            "raw": "restarted-extended.jsonl"
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  },
+  {
+    "tool": "Nuclei",
+    "version": "3.11.1",
+    "revision": "EE183E212F197ADC22B9C81708238777632EE4ED6BA728DDA66BA8B245D99823+AEA4D91C765B72B5ACD40BE6130CC0444A0284F4D96FD861B53AC01AC31CAD8C",
+    "settings": "Two lab-derived homepage rules, separate Nuclei process per site and phase",
+    "site": "opencanary",
+    "metric": "detection",
+    "first_visit": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "by_third": {
+      "count": 1,
+      "valid": 1,
+      "rate": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "nuclei-publication-20261223-133809",
+        "coverage": "verified",
+        "explicit_labels": [
+          "opencanary-lab-http-redirect"
+        ],
+        "visits": [
+          {
+            "labels": [
+              "opencanary-lab-http-redirect"
+            ],
+            "status": "completed",
+            "raw": "before-opencanary.jsonl"
+          },
+          {
+            "labels": [
+              "opencanary-lab-http-redirect"
+            ],
+            "status": "completed",
+            "raw": "middle-opencanary.jsonl"
+          },
+          {
+            "labels": [
+              "opencanary-lab-http-redirect"
+            ],
+            "status": "completed",
+            "raw": "restarted-opencanary.jsonl"
+          }
+        ],
+        "verdicts": [
+          true,
+          true,
+          true
+        ],
+        "first_observed_match": 1
+      }
+    ]
+  }
+]
