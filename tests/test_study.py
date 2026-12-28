@@ -33,6 +33,14 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(result["method_mismatches"], 2)
         self.assertEqual(result["complete_returning"], 0)
 
+    def test_anonymous_observation_counts_toward_coverage(self):
+        row = dict(id=1, visitor="return-0", upstream=True, path="/", method="GET")
+        event = dict(id=1, session=None, anonymous=True, path="/", method="GET")
+        result = reconcile([row], [event])
+        self.assertEqual(result["coverage"], 1.0)
+        self.assertEqual(result["anonymous_requests"], 1)
+        self.assertIsNone(result["stable_returning_rate"])
+
     def test_detection_and_false_positive_denominators(self):
         generic = dict(status="completed", labels=["nginx"])
         match = dict(status="completed", labels=["explicit"])

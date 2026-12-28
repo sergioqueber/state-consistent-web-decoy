@@ -52,6 +52,7 @@ def visit(browser, site, path, phase, visitor):
         page = Page()
         page.feed(response.read().decode("utf-8", errors="replace"))
         return dict(id=key, site=site, phase=phase, visitor=visitor, path=path, method="GET",
+                    sets_cookie=bool(response.headers.get_all("Set-Cookie")),
                     status=response.status, upstream=response.headers.get("X-Lab-Upstream"),
                     edition=page.edition, text=" ".join(" ".join(page.text).split()))
 
@@ -75,6 +76,8 @@ def reconcile(requests, events):
             complete[row["visitor"]] += 1
             history[row["visitor"]].append(sid)
     returning = {r["visitor"] for r in requests if r["visitor"].startswith("return-")}
+    anonymous = sum(len(by_id[r["id"]]) == 1 and by_id[r["id"]][0].get("anonymous") is True
+                    and by_id[r["id"]][0]["session"] is None for r in matched)
     valid = [v for v in returning if complete[v] == len(PHASES) * len(PATHS)]
     return dict(requests=len(requests), edge_only=len(requests)-len(eligible),
                 eligible=len(eligible), matched=len(matched),
@@ -88,7 +91,9 @@ def reconcile(requests, events):
                 returning_sequences={v: dict(observations=len(history[v]), distinct_ids=len(sessions[v]),
                                              id_changes=sum(a != b for a, b in zip(history[v], history[v][1:])))
                                      for v in sorted(valid)},
+                anonymous_requests=anonymous,
                 returning=len(returning), complete_returning=len(valid),
+                stable_returning_rate=sum(len(sessions[v]) == 1 for v in valid) / len(valid) if valid else None,
                 stable_returning=sum(len(sessions[v]) == 1 for v in valid),
                 shared_session_ids=sum(len(group) > 1 for group in visitors.values()))
 
@@ -104,7 +109,7 @@ def read_events(site, ids):
                 message = event["response_msg"]["response"]["message"]
                 yield dict(id=key, site=site, method=event["method"], path=event["path"],
                            publication_edition=event.get("publication_edition"),
-                           session=message.get("sess_uuid"))
+                           anonymous=event.get("anonymous") is True, session=message.get("sess_uuid"))
 
 
 def behavior(rows, expected):
@@ -186,7 +191,7 @@ def run(output, scenario):
                     editions[str(row["edition"])] += 1
                 policy_phase = "before" if site in ("snare", "opencanary") else phase
                 configured = expected[policy_phase, path]
-                breakdown[phase][path] = dict(reads=len(sample), expected_edition=expected[phase, path][0],
+                breakdown[phase][path] = dict(reads=len(sample), responses_setting_cookies=sum(r["sets_cookie"] for r in sample), expected_edition=expected[phase, path][0],
                                               configured_edition=configured[0],
                                               matches_configured_policy=sum(r["status"] == 200 and
                                                   (r["edition"], r["text"]) == configured for r in sample),

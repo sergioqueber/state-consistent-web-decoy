@@ -1,5 +1,6 @@
 {
   "type": "snapshot-v1",
+  "session_start": "session-route",
   "routes": {
     "/": "/index.html",
     "/index.html": "/index.html",

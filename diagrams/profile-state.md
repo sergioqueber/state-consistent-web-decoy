@@ -21,7 +21,7 @@ sequenceDiagram
     S-->>V: Empty selection and replacement cookie
 ```
 
-SNARE sends a sliding Max-Age cookie on every admitted profile request. Its SQLite deadline controls acceptance even when a client replays a stale cookie. Removing the expired visitor row removes its reading list. POST saves the sampled edition, GET and HEAD read the selection, and DELETE clears it. A full 10,000-event outbox or local storage failure yields 503. The transaction rolls back both the application change and the event.
+The publication profile starts a visitor on the first permitted reading-list operation. Public pages, route errors and preview reads from a fresh browser produce anonymous events. Once a visitor exists, admitted requests renew the sliding cookie. Its SQLite deadline controls acceptance even when a client replays a stale cookie. Removing the expired visitor row removes its reading list. POST saves the sampled edition, GET and HEAD read the selection, and DELETE clears it. A full 10,000-event outbox or local storage failure yields 503. The transaction rolls back both the application change and the event.
 
 TANNER reports the original visitor ID as sess_uuid and its own reporting segment as telemetry_session. Delivery retries may duplicate an observation. Replaying a historical observation has no effect on a reading list. The study waits up to 30 seconds for the outbox and records the remaining count at collection.
 
