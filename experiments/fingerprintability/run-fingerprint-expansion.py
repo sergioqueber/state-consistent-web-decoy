@@ -8,7 +8,7 @@ from pathlib import Path
 from fingerprint_runner import (
     COMPOSE, HONEYDET, HONEY_REV, IDS, LAB, NUCLEI, PHASES, PROJECT,
     PUBLIC_REV, ROOT, RUNS, SITES, archive, docker, git, honey, nuclei,
-    prepare, prepare_lab_images, write_observations,
+    prepare, prepare_lab_images, save_provenance, write_observations,
 )
 
 
@@ -30,6 +30,7 @@ def main(paired_routes=False):
     try:
         prepare_lab_images()
         docker(*COMPOSE, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", *SITES)
+        save_provenance(output / "provenance.json", ("docker", *COMPOSE))
         direct_ips = {}
         for service in ("reference-app", "aiohttp-app", "snare-app", "extended-app",
                         "tanner", "extended-tanner", "opencanary-app",
@@ -73,6 +74,7 @@ def direct_nuclei(output):
     try:
         prepare_lab_images()
         docker(*COMPOSE, "up", "-d", "--no-build", "--wait", "--wait-timeout", "60", *SITES)
+        save_provenance(output / "direct-provenance.json", ("docker", *COMPOSE))
         lifecycle = docker(*COMPOSE, "run", "--rm", "--no-deps", "--entrypoint", "python",
                            "-v", f"{ROOT / 'fingerprint-lifecycle.py'}:/lifecycle.py:ro",
                            "-e", "PYTHONPATH=/app", "study", "/lifecycle.py", "before")

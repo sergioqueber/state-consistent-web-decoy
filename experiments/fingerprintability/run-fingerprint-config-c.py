@@ -6,7 +6,7 @@ import json
 
 from fingerprint_runner import (
     HONEYDET, HONEY_REV, IDS, NUCLEI, PUBLIC_REV, ROOT, RUNS,
-    archive, docker, honey, nuclei, prepare, write_observations,
+    archive, docker, honey, nuclei, prepare, save_provenance, write_observations,
 )
 
 PROJECT = "fingerprint-eval-c"
@@ -37,6 +37,7 @@ def main():
         start = docker(*COMPOSE, "up", "-d", "--wait", "--wait-timeout", "60", *PORTS, check=False)
         archive(output, "deployment-start", start)
         start.check_returncode()
+        save_provenance(output / "provenance.json", ("docker", *COMPOSE), stock=True)
         ips = {}
         for site in (*PORTS, "tanner", "extended-tanner"):
             container = docker(*COMPOSE, "ps", "-q", site).stdout.strip()

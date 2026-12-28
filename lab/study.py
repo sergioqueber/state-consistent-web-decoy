@@ -65,6 +65,7 @@ def reconcile(requests, events):
     sessions = defaultdict(set)
     visitors = defaultdict(set)
     complete = defaultdict(int)
+    history = defaultdict(list)
     for row in matched:
         records = by_id[row["id"]]
         if len(records) == 1 and records[0]["session"]:
@@ -72,6 +73,7 @@ def reconcile(requests, events):
             sessions[row["visitor"]].add(sid)
             visitors[sid].add(row["visitor"])
             complete[row["visitor"]] += 1
+            history[row["visitor"]].append(sid)
     returning = {r["visitor"] for r in requests if r["visitor"].startswith("return-")}
     valid = [v for v in returning if complete[v] == len(PHASES) * len(PATHS)]
     return dict(requests=len(requests), edge_only=len(requests)-len(eligible),
@@ -83,6 +85,9 @@ def reconcile(requests, events):
                 path_mismatches=sum(e["path"] != r["path"] for r in matched for e in by_id[r["id"]]),
                 historical_matched=sum(r["path"] == PATHS[2] for r in matched),
                 historical_eligible=sum(r["path"] == PATHS[2] for r in eligible),
+                returning_sequences={v: dict(observations=len(history[v]), distinct_ids=len(sessions[v]),
+                                             id_changes=sum(a != b for a, b in zip(history[v], history[v][1:])))
+                                     for v in sorted(valid)},
                 returning=len(returning), complete_returning=len(valid),
                 stable_returning=sum(len(sessions[v]) == 1 for v in valid),
                 shared_session_ids=sum(len(group) > 1 for group in visitors.values()))
@@ -143,7 +148,10 @@ def run(output, scenario):
                 for path in PATHS:
                     rows.append(visit(browsers[key], site, path, phase, visitor))
 
-    directory = Path(tempfile.mkdtemp(prefix=f"study-{scenario}-", dir=output))
+    supplied = os.environ.get("STUDY_DIRECTORY")
+    if supplied and Path(supplied).name != supplied:
+        raise ValueError("STUDY_DIRECTORY must be a run directory name")
+    directory = output / supplied if supplied else Path(tempfile.mkdtemp(prefix=f"study-{scenario}-", dir=output))
     save_rows(directory / "requests.jsonl", rows)
     expected = {}
     for row in rows:
@@ -167,10 +175,30 @@ def run(output, scenario):
     for site in TARGETS:
         subset = [r for r in rows if r["site"] == site]
         summary["behavior"][site] = behavior(subset, expected)
+        # Keep denominators and observed editions visible even for fixed snapshots.
+        breakdown = {}
+        for phase in PHASES:
+            breakdown[phase] = {}
+            for path in PATHS:
+                sample = [r for r in subset if r["phase"] == phase and r["path"] == path]
+                editions = defaultdict(int)
+                for row in sample:
+                    editions[str(row["edition"])] += 1
+                policy_phase = "before" if site in ("snare", "opencanary") else phase
+                configured = expected[policy_phase, path]
+                breakdown[phase][path] = dict(reads=len(sample), expected_edition=expected[phase, path][0],
+                                              configured_edition=configured[0],
+                                              matches_configured_policy=sum(r["status"] == 200 and
+                                                  (r["edition"], r["text"]) == configured for r in sample),
+                                              observed_editions=dict(editions), http_200=sum(r["status"] == 200 for r in sample))
+        summary.setdefault("observations", {})[site] = dict(
+            publication_policy="fixed snapshot" if site in ("snare", "opencanary") else "publisher enabled",
+            phases=breakdown)
         if site in SENSORS:
             events = list(read_events(site, {r["id"] for r in subset}))
             save_rows(directory / f"{site}-events.jsonl", events)
             summary["telemetry"][site] = reconcile(subset, events)
+    summary["provenance"] = "provenance.json" if (directory / "provenance.json").is_file() else None
     (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(f"Saved results/{directory.name}/")
 

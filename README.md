@@ -8,13 +8,19 @@ Place `snare`, `tanner`, `opencanary`, `snare-extended` and `tanner-extended` be
 
 ```sh
 docker compose --profile study build
-docker compose --profile study run --rm -e SCENARIO=steady study
+python3 -m lab.run_study steady
 docker compose --profile study down
-docker compose --profile study run --rm study
+python3 -m lab.run_study publication
 docker compose --profile study down
 ```
 
-Tearing down between runs resets backend sessions. Event volumes persist. Each run selects its own request IDs and writes a new `results/study-*/` directory. Record source revisions, local changes and image IDs when freezing a dataset. The images use local working trees.
+Tearing down between runs resets backend sessions. Event volumes persist. Each run selects its own request IDs and writes a new `results/study-*/` directory. The host runner saves provenance.json before collection. It records Git revisions and dirty flags, running container image IDs, mounted profile hashes and a comparison of the deployed SNARE/TANNER Python modules and entrypoints against the local checkouts. Review the warnings before attributing results. Calling the container study directly still works and reports a null provenance reference when host metadata is unavailable.
+
+### Session continuity during a reporting outage
+
+After the same build, run `python3 -m lab.run_study session-outage` on macOS or Linux. This extended-only experiment saves the current edition for two visitors, pauses the extended TANNER container and renews only the active visitor at about 40 seconds. After 80 seconds it reads both selections, presenting the idle visitor's expired cookie explicitly. It resumes TANNER in a finally block, checks the active selection after recovery and joins the six request IDs to the event log after a bounded drain. The archive records elapsed times, status, token continuity, backlog and missing or duplicate events. The stock deployment has no reading-list action and receives no pass/fail score for it. If the host process is forcibly killed during the pause, resume the service with `docker compose --profile study unpause extended-tanner`.
+
+The publication and steady summaries retain the reference comparison and also report observed edition distributions, HTTP successes and matches to each site's configured publication policy by phase and path. For a fixed snapshot, serving edition one after publication is consistent with that policy, even when it differs from the live reference. Session summaries give ID changes per completely observed returning visitor.
 
 ### Why use a release and a bookmark?
 
