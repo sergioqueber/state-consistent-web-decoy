@@ -3,11 +3,12 @@ import fcntl
 import json
 import os
 import tempfile
+import time
 from collections import defaultdict
 from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import HTTPCookieProcessor, Request, build_opener
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 from uuid import uuid4
 
 from .experiment import EditionParser, SESSIONS, fetch, wait_ready
@@ -90,11 +91,14 @@ def reconcile(requests, events):
 def read_events(site, ids):
     with Path(f"/events/{site}/events.jsonl").open() as stream:
         for line in stream:
+            if not line.endswith("\n"):
+                break
             event = json.loads(line)
             key = event["headers"].get("x-lab-id")
             if key in ids:
                 message = event["response_msg"]["response"]["message"]
                 yield dict(id=key, site=site, method=event["method"], path=event["path"],
+                           publication_edition=event.get("publication_edition"),
                            session=message.get("sess_uuid"))
 
 
@@ -124,6 +128,7 @@ def run(output, scenario):
     rows = []
     for phase in PHASES:
         if phase == "middle" and scenario == "publication":
+            fetch("http://extended-app:9000/publish", b"")
             for site in CONTROLS:
                 fetch(f"http://{site}-app:8000/_publish", b"")
         if phase == "restarted":
@@ -151,6 +156,14 @@ def run(output, scenario):
         if expected.setdefault(key, (edition, row["text"])) != (edition, row["text"]):
             raise ValueError(f"Inconsistent reference at {key}")
     summary = {"scenario": scenario, "visitors_per_phase": SESSIONS, "behavior": {}, "telemetry": {}}
+    deadline = time.monotonic() + 30
+    while True:
+        with urlopen("http://extended-app:9000/telemetry/pending", timeout=3) as response:
+            pending = int(response.read())
+        if pending == 0 or time.monotonic() >= deadline:
+            break
+        time.sleep(0.25)
+    summary["extended_pending_at_collection"] = pending
     for site in TARGETS:
         subset = [r for r in rows if r["site"] == site]
         summary["behavior"][site] = behavior(subset, expected)

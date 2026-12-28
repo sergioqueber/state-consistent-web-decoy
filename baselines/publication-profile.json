@@ -1,0 +1,36 @@
+{
+  "type": "snapshot-v1",
+  "routes": {
+    "/": "/index.html",
+    "/index.html": "/index.html",
+    "/release-notes": "/release-notes",
+    "/releases/1": "/releases/1"
+  },
+  "not_found": "/status_404",
+  "edition_file": "/state/edition",
+  "releases": [
+    {
+      "directory": "edition-2",
+      "routes": {
+        "/": "/",
+        "/index.html": "/",
+        "/release-notes": "/release-notes",
+        "/releases/2": "/release-notes"
+      }
+    }
+  ],
+  "emulated_routes": {
+    "/release-notes/preview": {"handler": "text-preview", "methods": ["GET", "HEAD"], "query_fields": ["text"], "emulators": ["xss"]}
+  },
+  "session_routes": {
+    "/reading-list/current": {
+      "handler": "saved-edition",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "DELETE"
+      ]
+    }
+  }
+}

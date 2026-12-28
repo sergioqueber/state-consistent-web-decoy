@@ -2,6 +2,8 @@
 
 ## Five-site study
 
+[Extended profile routing, publication state and visitor state (Mermaid diagrams)](diagrams/profile-state.md)
+
 Place `snare`, `tanner`, `opencanary`, `snare-extended` and `tanner-extended` beside this checkout. Build from the lab with Docker Compose and BuildKit. Each SNARE build has its own TANNER process, event volume and Redis. Each HTTP site uses its own nginx proxy with a shared configuration. Networks are internal.
 
 ```sh
@@ -25,7 +27,7 @@ One visit cannot distinguish a fixed snapshot from a site maintaining history. A
 
 Steady checks for changes due to repeated reads and restart alone. Publication tests freshness and history. Restart tests process-level persistence. The genuine Flask/Waitress and aiohttp sites share one template and publication model. The latter uses SNARE's aiohttp version to help assess library effects. nginx may mask application differences.
 
-Only the genuine sites currently publish. Both SNARE builds and OpenCanary serve identical frozen fixtures. This first comparison checks parity before development. The freshness gap follows from the update policy. For a causal comparison, give both SNARE deployments equivalent release inputs and refresh opportunities. The runner knows the schedule and checks against the reference. A blinded study would require separate evidence and judgments.
+In the publication scenario the genuine controls and extended SNARE advance to edition two. The extended sensor selects prepared pages using a site-wide edition file. Publishing replaces that file atomically through the internal supervisor. Earlier permanent URLs keep serving their original content. A web-process restart preserves the edition file and a scenario reset clears it. Original SNARE and OpenCanary retain their initial snapshots. This comparison measures the configured update policies. A comparison with an operator-refreshed stock snapshot requires a separate condition. The runner knows the schedule and checks against the reference. A blinded study would require separate evidence and judgments.
 
 ### Reading the results
 
