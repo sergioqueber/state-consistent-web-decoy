@@ -28,8 +28,8 @@ Run from the evaluation workspace with Docker Desktop, Python 3 and the existing
 python setup-tools.py
 python run-fingerprint-expansion.py
 python run-fingerprint-expansion.py --direct-nuclei <run-directory>
-python summarize-fingerprint-expansion.py <run-directory>
-$archive = (Resolve-Path '<run-directory>').Path
+python summarize-fingerprint-expansion.py <run-directory> --output runs/EXPANSION_REVIEW
+$archive = (Resolve-Path 'runs/EXPANSION_REVIEW').Path
 docker run --rm --network none --mount "type=bind,source=$archive,target=/archive,readonly" --entrypoint python state-consistent-web-decoy-study -m lab.verdicts /archive/reviewed.jsonl |
     Set-Content -Encoding utf8 "$archive/scores.json"
 ```

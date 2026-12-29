@@ -1,28 +1,49 @@
 """Combine the paired A/B archive and the separate C archive."""
+import argparse
 import csv
-import sys
+import hashlib
+import json
 from pathlib import Path
+
+from fingerprint_runner import parse_honeydet
 
 PHASES = ("before", "middle", "restarted")
 AB_SITES = ("reference", "aiohttp", "snare", "extended", "opencanary")
 C_SITES = ("nginx-control", "apache-control", "snare", "extended", "opencanary")
-TOKENS = {"matched": "M", "no_match": "–", "failed": "F"}
+TOKENS = {"matched": "M", "no_match": "–", "inconclusive": "I", "failed": "F"}
 
 
-def load(archive):
+def load(archive, reinterpret=False):
     with (archive / "observations.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    return {(r["route"], r["tool"], r["rule"], r["site"], r["phase"]): r for r in rows}
+    for row in rows:
+        if reinterpret and row["tool"] == "Honeydet":
+            log = archive / Path(row["log"]).name
+            stderr = log.with_suffix(".stderr")
+            row["status"], _ = parse_honeydet(
+                log.read_text(encoding="utf-8"), stderr.read_text(encoding="utf-8"), int(row["exit"]),
+            )
+    index = {(r["route"], r["tool"], r["rule"], r["site"], r["phase"]): r for r in rows}
+    if len(index) != len(rows):
+        raise ValueError(f"Duplicate observations in {archive}")
+    return index
 
 
-def main(ab, c):
-    paired, default = load(ab), load(c)
+def verdict_counts(observations):
+    counts = {status: sum(row["status"] == status for row in observations) for status in TOKENS}
+    return dict(matches=counts["matched"], no_matches=counts["no_match"],
+                completed=counts["matched"] + counts["no_match"],
+                inconclusive=counts["inconclusive"], failed=counts["failed"])
+
+
+def main(ab, c, output, reinterpret=False):
+    paired, default = load(ab, reinterpret), load(c, reinterpret)
     if len(paired) != 360 or len(default) != 120:
         raise ValueError(f"Expected 360 paired and 120 default results, got {len(paired)} and {len(default)}")
     methods = sorted({(key[1], key[2]) for key in paired})
     table = ["# Fingerprintability across three configurations", "",
              "Cells show before publication / after publication / after restart. "
-             "M = match, – = completed without a match, F = failed, N/A = no publication phase.", ""]
+             "M = match, – = confirmed negative, I = inconclusive, F = failed, N/A = no publication phase.", ""]
     all_rows = []
     controls = []
     for label, route, index, sites in (("A — nginx proxy", "nginx", paired, AB_SITES),
@@ -40,9 +61,7 @@ def main(ab, c):
                 observations = [index[route, tool, rule, control, phase] for control in sites[:2]]
                 controls.append(dict(configuration=label[0], tool=tool, rule=rule, origin=origin,
                                      mechanism=mechanism, phase=phase, controls=",".join(sites[:2]),
-                                     matches=sum(r["status"] == "matched" for r in observations),
-                                     completed=sum(r["status"] in ("matched", "no_match") for r in observations),
-                                     failed=sum(r["status"] == "failed" for r in observations)))
+                                     **verdict_counts(observations)))
             cells = []
             for site in sites:
                 statuses = []
@@ -56,16 +75,30 @@ def main(ab, c):
                 cells.append(" / ".join(statuses))
             table.append("| " + " | ".join([f"{tool} {rule}", *cells]) + " |")
         table.append("")
-    (c / "comparison-abc.md").write_text("\n".join(table), encoding="utf-8")
-    with (c / "control-matches.csv").open("w", newline="", encoding="utf-8") as handle:
+    output.mkdir(parents=True)
+    provenance = {
+        "interpretation": "honeydet-1.9.2-explicit-verdict-v1" if reinterpret else "recorded-status",
+        "inputs": [{"observations": str(archive / "observations.csv"),
+                    "sha256": hashlib.sha256((archive / "observations.csv").read_bytes()).hexdigest()}
+                   for archive in (ab, c)],
+    }
+    (output / "interpretation.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
+    (output / "comparison-abc.md").write_text("\n".join(table), encoding="utf-8")
+    with (output / "control-matches.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=controls[0].keys())
         writer.writeheader()
         writer.writerows(controls)
-    with (c / "comparison-abc.csv").open("w", newline="", encoding="utf-8") as handle:
+    with (output / "comparison-abc.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=all_rows[0].keys())
         writer.writeheader()
         writer.writerows(all_rows)
 
 
 if __name__ == "__main__":
-    main(*(Path(value) for value in sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ab", type=Path)
+    parser.add_argument("c", type=Path)
+    parser.add_argument("--output", required=True, type=Path, help="new directory for the comparison")
+    parser.add_argument("--reinterpret-honeydet", action="store_true", help="reparse archived Honeydet stdout and stderr")
+    args = parser.parse_args()
+    main(args.ab, args.c, args.output, args.reinterpret_honeydet)

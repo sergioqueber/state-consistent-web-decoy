@@ -18,7 +18,7 @@ With the earlier study and pilot images already built, run from the evaluation w
 python run-fingerprint-expansion.py --paired-routes
 docker pull httpd:2.4-alpine
 python run-fingerprint-config-c.py
-python summarize-fingerprint-configurations.py <A-B-archive> <C-archive>
+python summarize-fingerprint-configurations.py <A-B-archive> <C-archive> --output runs/COMPARISON
 ```
 
 The two archives contain each rule’s hash, pinned detector revisions, image IDs, request/response logs, execution status and processed results. A/B metadata also records the source revisions and working-tree status of the lab and sibling checkouts. C reuses the SNARE, TANNER and OpenCanary images from A/B. The scanner settings and rule sources are described in [the earlier methodology](fingerprint-expansion-method.md).
