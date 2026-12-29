@@ -86,15 +86,19 @@ services:
       <<: *baseline-build
       target: tanner
       additional_contexts: {upstream: ../tanner-extended}
-    volumes: [extended-events:/events]
+    environment: {TANNER_PROFILE: /app/publication-profile.json}
+    volumes: [extended-events:/events, ./baselines/publication-profile.json:/app/publication-profile.json:ro]
     depends_on:
       extended-redis: {condition: service_healthy}
   extended-app:
+    environment: {SNARE_PROFILE: /app/publication-profile.json, LAB_PUBLISH_SNAPSHOT: "1"}
+    tmpfs: [/state:mode=1777]
+    volumes: [./baselines/publication-profile.json:/app/publication-profile.json:ro]
     profiles: [study]
     networks: [extended-backend]
     build:
       <<: *baseline-build
-      target: snare
+      target: extended-snare
       additional_contexts: {upstream: ../snare-extended}
     depends_on:
       extended-tanner: {condition: service_healthy}

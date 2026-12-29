@@ -2,17 +2,25 @@
 
 ## Five-site study
 
+[Extended profile routing, publication state and visitor state (Mermaid diagrams)](diagrams/profile-state.md)
+
 Place `snare`, `tanner`, `opencanary`, `snare-extended` and `tanner-extended` beside this checkout. Build from the lab with Docker Compose and BuildKit. Each SNARE build has its own TANNER process, event volume and Redis. Each HTTP site uses its own nginx proxy with a shared configuration. Networks are internal.
 
 ```sh
 docker compose --profile study build
-docker compose --profile study run --rm -e SCENARIO=steady study
+python3 -m lab.run_study steady
 docker compose --profile study down
-docker compose --profile study run --rm study
+python3 -m lab.run_study publication
 docker compose --profile study down
 ```
 
-Tearing down between runs resets backend sessions. Event volumes persist. Each run selects its own request IDs and writes a new `results/study-*/` directory. Record source revisions, local changes and image IDs when freezing a dataset. The images use local working trees.
+Tearing down between runs resets backend sessions. Event volumes persist. Each run selects its own request IDs and writes a new `results/study-*/` directory. The host runner saves provenance.json before collection. It records Git revisions and dirty flags, running container image IDs, mounted profile hashes and a comparison of the deployed SNARE/TANNER Python modules and entrypoints against the local checkouts. Review the warnings before attributing results. Calling the container study directly still works and reports a null provenance reference when host metadata is unavailable.
+
+### Session continuity during a reporting outage
+
+After the same build, run `python3 -m lab.run_study session-outage` on macOS or Linux. This extended-only experiment saves the current edition for two visitors, pauses the extended TANNER container and renews only the active visitor at about 40 seconds. After 80 seconds it reads both selections, presenting the idle visitor's expired cookie explicitly. It resumes TANNER in a finally block, checks the active selection after recovery and joins the six request IDs to the event log after a bounded drain. The archive records elapsed times, status, token continuity, backlog and missing or duplicate events. The stock deployment has no reading-list action and receives no pass/fail score for it. If the host process is forcibly killed during the pause, resume the service with `docker compose --profile study unpause extended-tanner`.
+
+The publication and steady summaries retain the reference comparison and also report observed edition distributions, HTTP successes and matches to each site's configured publication policy by phase and path. For a fixed snapshot, serving edition one after publication is consistent with that policy, even when it differs from the live reference. Session summaries give ID changes per completely observed returning visitor.
 
 ### Why use a release and a bookmark?
 
@@ -25,7 +33,7 @@ One visit cannot distinguish a fixed snapshot from a site maintaining history. A
 
 Steady checks for changes due to repeated reads and restart alone. Publication tests freshness and history. Restart tests process-level persistence. The genuine Flask/Waitress and aiohttp sites share one template and publication model. The latter uses SNARE's aiohttp version to help assess library effects. nginx may mask application differences.
 
-Only the genuine sites currently publish. Both SNARE builds and OpenCanary serve identical frozen fixtures. This first comparison checks parity before development. The freshness gap follows from the update policy. For a causal comparison, give both SNARE deployments equivalent release inputs and refresh opportunities. The runner knows the schedule and checks against the reference. A blinded study would require separate evidence and judgments.
+In the publication scenario the genuine controls and extended SNARE advance to edition two. The extended sensor selects prepared pages using a site-wide edition file. Publishing replaces that file atomically through the internal supervisor. Earlier permanent URLs keep serving their original content. A web-process restart preserves the edition file and a scenario reset clears it. Original SNARE and OpenCanary retain their initial snapshots. This comparison measures the configured update policies. A comparison with an operator-refreshed stock snapshot requires a separate condition. The runner knows the schedule and checks against the reference. A blinded study would require separate evidence and judgments.
 
 ### Reading the results
 
@@ -34,7 +42,8 @@ Each phase uses six returning cookie jars and six fresh ones per site. The three
 - `requests.jsonl` records client IDs, visitor, phase, method, path, status, upstream status, edition and paragraph text. A transport failure stops the run. Only use directories with a final `summary.json`.
 - `summary.json` reports correct responses out of 12 for each site, phase and path. Correct responses have HTTP 200, the expected edition and the reference paragraph text.
 - `snare-events.jsonl` and `extended-events.jsonl` contain normalized TANNER records. A unique request header joins reads to events. Readiness traffic and previous runs are excluded. The summary counts upstream-bound requests, missing IDs, extra copies, method/path discrepancies and bookmark coverage. An absent upstream status is counted separately as edge-only. TANNER vulnerability emulators are disabled.
-- A complete returning visitor has one attributed event for each of nine requests. Stability requires one session ID across all nine. Shared IDs count session IDs attributed to multiple visitor jars. All visitors use one proxy per site and the same client software, so these results describe this network arrangement.
+- The study and outage summaries count each extra record for the same lab request in `duplicates`. Its three components are extra copies with an already observed event ID (`repeated_event_ids`), additional distinct event IDs for the request (`extra_distinct_events`), and extras whose relationship is unknown because an ID is missing (`unclassified_duplicates`). A repeated ID is consistent with a delivery retry. Old exports and stock events can lack event IDs. Coverage still counts each matched request once.
+- The publication profile starts a session on a reading-list operation. Fresh public browsing contributes anonymous events and no session ID. Per-phase/path results count responses setting any cookie across all five sites. The returning-session rate is null when no visitor has an attributable sequence. Use the reading-list outage run for active-session continuity. A complete returning visitor has one attributed event for each of nine requests. Stability requires one session ID across all nine. Shared IDs count session IDs attributed to multiple visitor jars. All visitors use one proxy per site and the same client software, so these results describe this network arrangement.
 
 ## Performance comparison
 

@@ -1,4 +1,6 @@
 """Internal lifecycle control for a lab site or an upstream HTTP process."""
+import os
+import sqlite3
 import subprocess
 import sys
 import time
@@ -42,11 +44,33 @@ def health():
 @app.post("/reset")
 def reset():
     stop()
-    if not command:
+    if not command or os.environ.get("LAB_PUBLISH_SNAPSHOT") == "1":
         for filename in ("edition", "edition.tmp"):
             (Path("/state") / filename).unlink(missing_ok=True)
     start()
     return "", 204
+
+
+@app.post("/publish")
+def publish():
+    if os.environ.get("LAB_PUBLISH_SNAPSHOT") != "1":
+        return "", 404
+    edition = Path("/state/edition")
+    pending = edition.with_suffix(".tmp")
+    pending.write_text("2")
+    pending.replace(edition)
+    return "", 204
+
+
+@app.get("/telemetry/pending")
+def pending_events():
+    if not os.environ.get("SNARE_PROFILE"):
+        return "", 404
+    db = sqlite3.connect("file:/tmp/snare/profile-state/events.sqlite?mode=ro", uri=True)
+    try:
+        return str(db.execute("SELECT COUNT(*) FROM pending").fetchone()[0])
+    finally:
+        db.close()
 
 
 @app.post("/restart")

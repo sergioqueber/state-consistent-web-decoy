@@ -53,6 +53,10 @@ python run-fingerprint-config-c.py
 python summarize-fingerprint-configurations.py runs/AB_ARCHIVE runs/C_ARCHIVE
 ```
 
+For a new-design comparison, build from the intended extended checkouts. A/B reads the publication profile and publishes edition two on the extended site and genuine controls. C uses the stock fixture with the profile inactive. Each runner writes provenance.json from the running deployment; archive it alongside metadata.json and observations.csv. A subsequent direct diagnostic has its own direct-provenance.json. Check the warnings for identical deployed code or stale images. Repository revisions alone describe the checkout and can differ from container contents.
+
+The combined CSV labels published and lab-derived rules and assigns a common mechanism to the two session-cookie checks. control-matches.csv gives genuine-control matches, completed checks and failures separately per rule, configuration and phase. A control match from an exploratory rule describes specificity. Repeated phases within one deployment are dependent observations.
+
 Replace uppercase placeholders with the archive directories printed by the runners. The A/B and C runners share detector execution, rule preparation and result archiving in `fingerprint_runner.py`. On hosts that use `python3` for Python 3, substitute it in those commands. The generated `runs/` directories contain HTTP logs and are ignored by Git. Each runner owns its Compose project and shuts it down on exit. Run each command to completion before launching another with the same project. The Docker host must allow read-only bind mounts from this checkout. Archived image IDs describe the measured build; mutable base image tags and dependency resolution can affect a fresh build.
 
 ## Sources and evidence

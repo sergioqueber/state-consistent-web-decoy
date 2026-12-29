@@ -4,10 +4,14 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LAB = ROOT.parents[1]
+sys.path.insert(0, str(LAB))
+from lab.provenance import save as save_provenance
+
 RUNS = ROOT / "runs"
 TOOLS = ROOT / ".tools"
 PROJECT = "fingerprint-eval-ab"

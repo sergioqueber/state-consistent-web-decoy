@@ -45,6 +45,9 @@ COPY lab/supervisor.py lab/supervisor.py
 USER nobody
 CMD ["python", "start-snare", "--path", "/tmp", "--page-dir", "/pages", "--tanner", "tanner", "--port", "8000", "--host-ip", "0.0.0.0", "--no-dorks", "true", "--auto-update", "false"]
 
+FROM snare AS extended-snare
+COPY --from=pages /edition-2 /app/edition-2
+
 FROM frontend AS opencanary
 RUN pip install --no-cache-dir twisted==25.5.0 passlib==1.7.4 \
     requests==2.32.5 simplejson==3.20.1 hpfeeds==3.0.0
