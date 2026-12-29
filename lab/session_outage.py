@@ -8,6 +8,7 @@ import time
 from uuid import uuid4
 
 from .provenance import ROOT
+from .study import duplicate_counts, events_by_request
 
 
 def request(path, method, cookie, request_id):
@@ -91,7 +92,7 @@ def run(directory, compose):
                   "print(json.dumps(list(read_events('extended', set(sys.argv[1:])))))")
         events = json.loads(docker("run", "--rm", "--no-deps", "study", "python", "-c", script, *ids))
         (directory / "extended-events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
-        matched = {e["id"] for e in events}
+        by_id = events_by_request(events)
         summary = dict(scenario="session-outage", scope="extended only", idle_timeout_seconds=75,
                        active_continuity=(active == renewed == current and page["status"] == 200 and
                                           selection["status"] == 200 and selection.get("body") == {"saved_edition": saved}),
@@ -99,5 +100,5 @@ def run(directory, compose):
                                     expired["status"] == 200 and expired.get("body") == {"saved_edition": None}),
                        recovery=(recovered == active and after["status"] == 200 and after.get("body") == {"saved_edition": saved}),
                        pending_during_pause=backlog, pending_at_collection=remaining, requests=len(ids),
-                       matched=len(matched), duplicates=len(events)-len(matched), missing=sorted(set(ids)-matched))
+                       matched=len(by_id), missing=sorted(set(ids)-by_id.keys()), **duplicate_counts(by_id))
         (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

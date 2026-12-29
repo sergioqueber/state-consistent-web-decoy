@@ -57,10 +57,28 @@ def visit(browser, site, path, phase, visitor):
                     edition=page.edition, text=" ".join(" ".join(page.text).split()))
 
 
-def reconcile(requests, events):
+def events_by_request(events):
     by_id = defaultdict(list)
     for event in events:
         by_id[event["id"]].append(event)
+    return by_id
+
+
+def duplicate_counts(by_id):
+    total = repeated = distinct_extras = 0
+    for records in by_id.values():
+        ids = [r["event_id"] for r in records if r.get("event_id")]
+        distinct = len(set(ids))
+        total += len(records) - 1
+        repeated += len(ids) - distinct
+        distinct_extras += max(0, distinct - 1)
+    return dict(duplicates=total, repeated_event_ids=repeated,
+                extra_distinct_events=distinct_extras,
+                unclassified_duplicates=total - repeated - distinct_extras)
+
+
+def reconcile(requests, events):
+    by_id = events_by_request(events)
     eligible = [r for r in requests if r["upstream"]]
     matched = [r for r in eligible if r["id"] in by_id]
     sessions = defaultdict(set)
@@ -83,7 +101,7 @@ def reconcile(requests, events):
                 eligible=len(eligible), matched=len(matched),
                 coverage=len(matched)/len(eligible) if eligible else None,
                 missing=[r["id"] for r in eligible if r["id"] not in by_id],
-                duplicates=sum(len(group)-1 for group in by_id.values()),
+                **duplicate_counts(by_id),
                 method_mismatches=sum(e["method"] != r["method"] for r in matched for e in by_id[r["id"]]),
                 path_mismatches=sum(e["path"] != r["path"] for r in matched for e in by_id[r["id"]]),
                 historical_matched=sum(r["path"] == PATHS[2] for r in matched),
@@ -107,7 +125,7 @@ def read_events(site, ids):
             key = event["headers"].get("x-lab-id")
             if key in ids:
                 message = event["response_msg"]["response"]["message"]
-                yield dict(id=key, site=site, method=event["method"], path=event["path"],
+                yield dict(id=key, event_id=event.get("event_id"), site=site, method=event["method"], path=event["path"],
                            publication_edition=event.get("publication_edition"),
                            anonymous=event.get("anonymous") is True, session=message.get("sess_uuid"))
 

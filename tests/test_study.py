@@ -28,10 +28,23 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(result["coverage"], 0.5)
         self.assertEqual(result["missing"], [2])
         self.assertEqual(result["duplicates"], 1)
+        self.assertEqual(result["unclassified_duplicates"], 1)
         self.assertEqual(result["edge_only"], 1)
         self.assertEqual(result["path_mismatches"], 2)
         self.assertEqual(result["method_mismatches"], 2)
         self.assertEqual(result["complete_returning"], 0)
+
+    def test_repeated_delivery_and_distinct_events_for_one_request(self):
+        row = dict(id=1, visitor="return-0", upstream=True, path="/", method="GET")
+        event = dict(id=1, session="a", path="/", method="GET")
+        records = [dict(event, event_id=value) for value in ("first", "first", "second", None)]
+        result = reconcile([row], records)
+        self.assertEqual(result["matched"], 1)
+        self.assertEqual(result["coverage"], 1.0)
+        self.assertEqual(result["duplicates"], 3)
+        self.assertEqual(result["repeated_event_ids"], 1)
+        self.assertEqual(result["extra_distinct_events"], 1)
+        self.assertEqual(result["unclassified_duplicates"], 1)
 
     def test_anonymous_observation_counts_toward_coverage(self):
         row = dict(id=1, visitor="return-0", upstream=True, path="/", method="GET")
