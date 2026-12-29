@@ -1,0 +1,11 @@
+id: lab-options-replays-homepage
+info:
+  name: OPTIONS returns the lab homepage
+  author: lab
+  severity: info
+http:
+  - method: OPTIONS
+    path: ["{{BaseURL}}/"]
+    matchers:
+      - type: dsl
+        dsl: ['status_code == 200 && contains(body, "data-release=")']

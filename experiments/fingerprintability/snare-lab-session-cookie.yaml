@@ -1,0 +1,18 @@
+id: snare-lab-session-cookie
+
+info:
+  name: SNARE lab session cookie
+  author: lab
+  severity: info
+  description: Matches the UUID-shaped session cookie issued by the lab SNARE deployments.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    redirects: false
+    matchers:
+      - type: regex
+        part: header
+        regex:
+          - '(?im)^set-cookie:[ \t]*sess_uuid=[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}(?:[;\r]|$)'
