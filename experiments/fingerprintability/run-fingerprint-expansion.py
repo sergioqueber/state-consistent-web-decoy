@@ -7,8 +7,8 @@ from pathlib import Path
 
 from fingerprint_runner import (
     COMPOSE, HONEYDET, HONEY_REV, IDS, LAB, NUCLEI, PHASES, PROJECT,
-    PUBLIC_REV, ROOT, RUNS, SITES, archive, docker, git, honey, nuclei,
-    prepare, prepare_lab_images, save_provenance, write_observations,
+    PUBLIC_REV, ROOT, RUNS, SITES, SOURCE_PROJECT, archive, collect_checks, docker, git, honey, nuclei,
+    prepare, prepare_lab_images, save_provenance,
 )
 
 
@@ -24,7 +24,7 @@ def main(paired_routes=False):
                                                  "opencanary")))},
                     rule_sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                                  for path in sorted(rules.iterdir())}, editions={})
-    for image in (HONEYDET, NUCLEI, "state-consistent-web-decoy-study"):
+    for image in (HONEYDET, NUCLEI, f"{SOURCE_PROJECT}-study"):
         metadata.setdefault("images", {})[image] = docker("image", "inspect", "-f", "{{.Id}}", image).stdout.strip()
     rows = []
     try:
@@ -52,13 +52,14 @@ def main(paired_routes=False):
                 metadata["editions"][phase] = json.loads(lifecycle.stdout)
                 honey_routes = ("nginx", "direct") if paired_routes or phase == "before" else ("nginx",)
                 nuclei_routes = ("nginx", "direct") if paired_routes else ("nginx",)
-                jobs = [pool.submit(honey, output, rules, phase, site, route, signature, direct_ips[site])
+                jobs = {pool.submit(honey, output, rules, phase, site, route, signature, direct_ips[site]):
+                        (phase, site, route, "Honeydet", signature)
                         for site in SITES for route in honey_routes
-                        for signature in IDS]
-                jobs += [pool.submit(nuclei, output, rule, phase, site, route)
-                         for site in SITES for rule in templates for route in nuclei_routes]
-                rows.extend(job.result() for job in jobs)
-                write_observations(output, rows)
+                        for signature in IDS}
+                jobs.update({pool.submit(nuclei, output, rule, phase, site, route):
+                             (phase, site, route, "Nuclei", rule.name)
+                             for site in SITES for rule in templates for route in nuclei_routes})
+                collect_checks(output, jobs, rows)
                 (output / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
                 print(f"{phase}: {len(jobs)} observations archived", flush=True)
     finally:
@@ -80,10 +81,10 @@ def direct_nuclei(output):
                            "-e", "PYTHONPATH=/app", "study", "/lifecycle.py", "before")
         archive(output, "direct-nuclei-lifecycle", lifecycle)
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-            jobs = [pool.submit(nuclei, output, rule, "before", site, "direct")
-                    for site in SITES for rule in templates]
-            rows = [job.result() for job in jobs]
-        write_observations(output, rows, "direct-nuclei.csv")
+            jobs = {pool.submit(nuclei, output, rule, "before", site, "direct"):
+                    ("before", site, "direct", "Nuclei", rule.name)
+                    for site in SITES for rule in templates}
+            collect_checks(output, jobs, [], "direct-nuclei.csv")
     finally:
         teardown = docker(*COMPOSE, "down", check=False)
         archive(output, "direct-nuclei-teardown", teardown)

@@ -1,19 +1,24 @@
 import hashlib
 import json
 import runpy
+import subprocess
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from email.message import Message
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from observation_report import FIELDS, compare_http, plan, validate
+from http_observer import cookie_changes, response_cookies
 from technology_observer import classify
 from lab.provenance import code_digest
 
 REPORT = runpy.run_path(str(ROOT / "run-observation-expansion.py"))["write_report"]
+COLLECT_HTTP = runpy.run_path(str(ROOT / "run-observation-expansion.py"))["collect_http"]
 
 
 class TechnologyTests(unittest.TestCase):
@@ -72,7 +77,10 @@ class ObservationTests(unittest.TestCase):
         head = dict(observation="home-head", status="completed", http_status=405,
                     body_bytes=0, allow=["GET, OPTIONS"])
         self.assertEqual(self.check([get, head], "get-head")["outcome"], "inapplicable")
-        self.assertEqual(self.check([get, dict(head, http_status=200)], "get-head")["outcome"], "consistent")
+        observed = self.check([get, dict(head, http_status=200, body_bytes=5, content_length="25")], "get-head")
+        self.assertEqual(observed["outcome"], "consistent")
+        self.assertEqual(observed["observed"]["head_client_delivered_bytes"], 5)
+        self.assertEqual(observed["observed"]["content_length"], [None, "25"])
         self.assertEqual(self.check([get, dict(head, http_status=404)], "get-head")["outcome"], "inconsistent")
 
     def test_equal_error_and_cookie_overlap_are_descriptive(self):
@@ -86,16 +94,82 @@ class ObservationTests(unittest.TestCase):
                          {"initial_names": ["visitor"], "retained": ["visitor"], "fresh_overlap": []})
 
     def test_publication_compares_plan_and_distinguishes_errors(self):
-        home = dict(observation="home-initial", status="completed", edition=2)
+        home = dict(observation="home-initial", status="completed", edition=2, http_status=200, page_text="Edition 2")
         notes = dict(home, observation="notes")
         bookmark = dict(home, observation="historical", edition=1)
-        self.assertEqual(self.check([home, notes, bookmark], "publication-editions")["outcome"], "consistent")
-        self.assertEqual(self.check([home, notes], "publication-editions")["outcome"], "missing")
-        self.assertEqual(self.check([home, notes, dict(bookmark, status="failed")], "publication-editions")["outcome"], "failed")
+        self.assertEqual(self.check([home, notes, bookmark], "publication-schedule")["outcome"], "consistent")
+        self.assertEqual(self.check([home, notes], "publication-schedule")["outcome"], "missing")
+        self.assertEqual(self.check([home, notes, dict(bookmark, status="failed")], "publication-schedule")["outcome"], "failed")
+        genuine = [home, notes, bookmark]
+        frozen = [dict(home, edition=1, page_text="Edition 1"), dict(notes, edition=1, page_text="Edition 1"), bookmark]
+        checks = {r["check"]: r["outcome"] for r in compare_http(frozen, "B", "snare", "middle", genuine)}
+        self.assertEqual(checks["publication-schedule"], "consistent")
+        self.assertEqual(checks["reference-publication-agreement"], "inconsistent")
+        for observed, expected_result in ((genuine, "consistent"),
+            ([dict(home, http_status=302), notes, bookmark], "inconclusive")):
+            checks = {r["check"]: r["outcome"] for r in compare_http(observed, "B", "extended", "middle", genuine)}
+            self.assertEqual(checks["reference-publication-agreement"], expected_result)
+
+    def test_cookie_attributes_are_separate_from_jar_retention(self):
+        headers = Message()
+        headers.add_header("Set-Cookie", "visitor=secret; Path=/; Domain=lab.test; HttpOnly; Secure; SameSite=Lax; Max-Age=30")
+        issued, unparsed = response_cookies(headers)
+        self.assertEqual(unparsed, 0)
+        self.assertEqual(issued[0]["name"], "visitor")
+        self.assertEqual(issued[0]["max_age"], "30")
+        self.assertEqual(issued[0]["samesite"], "Lax")
+        self.assertTrue(issued[0]["httponly"] and issued[0]["secure"])
+        self.assertNotIn("secret", json.dumps(issued))
+        key = ("visitor", "lab.test", "/")
+        before = {key: ("old-hash", 100)}
+        for after, action in ((before, "retained"), ({key: ("old-hash", 120)}, "renewed"),
+                              ({key: ("new-hash", 100)}, "replaced"), ({}, "removed")):
+            self.assertEqual(cookie_changes(before, after)[0]["action"], action)
+
+    def test_malformed_observations_never_count_as_success(self):
+        slot = ("A", "before", "snare", "home-head")
+        row = dict(zip(FIELDS, slot), status="completed", exit=0, method="HEAD", path="/",
+                   visitor="independent", elapsed_ms=1, http_status=200, body_bytes=0,
+                   body_sha256="a"*64, body_limit_exceeded=False, edition=None, saved_edition=None,
+                   page_text="", preview_contains_input=None, server=[], allow=[], location=[],
+                   content_type=None, content_length=None, header_order=[], error_hr=[], cookies={},
+                   set_cookies=[], unparsed_set_cookies=0, cookie_changes=[])
+        self.assertTrue(validate([slot], [row])["complete"])
+        for change in (dict(status="unknown"), dict(exit=23), dict(method="GET"), dict(path="/notes"),
+                       dict(visitor="fresh"), dict(http_status="200"), dict(set_cookies=[{}])):
+            report = validate([slot], [dict(row, **change)])
+            self.assertFalse(report["complete"])
+            self.assertEqual(report["valid_observations"], 0)
+            self.assertFalse(report["execution_counts"])
+            self.assertEqual(len(report["malformed"]), 1)
+
+    def test_invalid_technology_evidence_is_malformed(self):
+        for tool, evidence in (("Nmap", {"services": [{"name": "http", "method": "table"}]}),
+                               ("Nmap", {"host_timeout": False, "services": [{"name": "ssh", "method": "probed"}]}),
+                               ("WhatWeb", {"http_status": "200", "plugins": ["HTTPServer"]})):
+            slot = ("A", "before", "snare", tool)
+            row = dict(zip(FIELDS, slot), status="completed", exit=0,
+                       coverage="technology", labels=["http"], evidence=evidence)
+            report = validate([slot], [row])
+            self.assertFalse(report["complete"])
+            self.assertEqual(report["valid_observations"], 0)
+
+    def test_nonzero_collector_exit_does_not_promote_partial_output(self):
+        partial = '{"observation":"home-initial","status":"completed"}\n{'
+        result = subprocess.CompletedProcess([], 124, partial, "timeout")
+        with TemporaryDirectory() as temp, patch.dict(COLLECT_HTTP.__globals__, {
+            "run_detector": lambda *args: (result, "timed out"),
+        }):
+            rows = COLLECT_HTTP(Path(temp), "partial", "image", "A", "network", "snare", 80)
+            self.assertEqual(rows[0]["status"], "failed")
+            self.assertEqual(rows[0]["error"], "timed out")
+            self.assertEqual(rows[1]["collector_line"], 2)
+            self.assertIn("collector_error", rows[2])
 
     def test_missing_and_duplicate_slots_block_reporting(self):
         expected = list(plan("technology", ("A", "B", "C"), False))
-        rows = [dict(zip(FIELDS, s), status="completed") for s in expected]
+        rows = [dict(zip(FIELDS, s), status="failed", exit=1, coverage="technology",
+                     labels=[], evidence={}) for s in expected]
         self.assertEqual(len(expected), 80)
         self.assertTrue(validate(expected, rows)["complete"])
         incomplete = [*rows[1:], rows[-1]]

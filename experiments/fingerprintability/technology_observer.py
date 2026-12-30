@@ -3,7 +3,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
-from fingerprint_runner import archive, docker
+from fingerprint_runner import archive, docker, run_detector
 from lab.verdicts import report_labels
 
 IMAGE = "fingerprint-technology:7.93-0.5.5"
@@ -44,9 +44,28 @@ def tool_metadata():
     return {"versions": versions, "image_id": docker("image", "inspect", "-f", "{{.Id}}", IMAGE).stdout.strip()}
 
 
-def observe(output, stem, tool, network, host, port):
+def evidence(tool, raw):
     if tool == "Nmap":
-        args = ("nmap", "-n", "-Pn", "-sT", "-sV", "--version-light", "--host-timeout", "20s",
+        root = ET.parse(raw).getroot()
+        finished = root.find("./runstats/finished")
+        timeout = any(host.get("timedout") == "true" for host in root.findall("host"))
+        services = [service.attrib for port in root.findall("./host/ports/port")
+                    if port.find("./state[@state='open']") is not None
+                    for service in port.findall("./service[@method='probed']")]
+        return dict(services=services, host_timeout=timeout,
+                    elapsed=finished.get("elapsed") if finished is not None else None)
+    reports = json.loads(raw.read_text(encoding="utf-8"))
+    if not isinstance(reports, list) or len(reports) != 1:
+        raise ValueError("Expected one first-hop WhatWeb result")
+    entry = reports[0]
+    plugins = entry["plugins"]
+    return dict(http_status=entry["http_status"], plugins=sorted(plugins),
+                cookie_names=plugins.get("Cookies", {}).get("string", []))
+
+
+def observe(output, stem, tool, network, host, port, host_timeout=20):
+    if tool == "Nmap":
+        args = ("nmap", "-n", "-Pn", "-sT", "-sV", "--version-light", "--host-timeout", f"{host_timeout}s",
                 "-p", str(port), "-oX", "-", host)
         suffix = ".xml"
     else:
@@ -56,11 +75,21 @@ def observe(output, stem, tool, network, host, port):
                 'rc=$?; if test -f /tmp/report.json; then cat /tmp/report.json; fi; exit "$rc"',
                 "whatweb", f"http://{host}:{port}/")
         suffix = ".json"
-    result = docker("run", "--rm", "--network", network, "--cap-drop", "ALL",
-                    "--read-only", "--tmpfs", "/tmp", IMAGE, *args, check=False)
+    result, reason = run_detector(tool, "--network", network, "--cap-drop", "ALL",
+                                  "--read-only", "--tmpfs", "/tmp", IMAGE, *args)
     archive(output, stem, result)
     raw = output / (stem + suffix)
     raw.write_text(result.stdout, encoding="utf-8")
     status, labels = classify(tool, raw, result.stderr, result.returncode)
+    try:
+        details = evidence(tool, raw)
+    except (ValueError, KeyError, TypeError, AttributeError, ET.ParseError):
+        details = {}
+    if details.get("host_timeout"):
+        reason = "Nmap host time budget reached"
+    if status == "completed" and not details:
+        status, labels = "inconclusive", []
+    if status == "failed" and not reason:
+        reason = "Tool execution or transport failed; see archived output"
     return dict(observation=tool, status=status, labels=labels, exit=result.returncode, argv=args,
-                raw=raw.name, stderr=stem + ".stderr", coverage="technology")
+                raw=raw.name, stderr=stem + ".stderr", coverage="technology", evidence=details, reason=reason)

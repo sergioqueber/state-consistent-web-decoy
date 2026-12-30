@@ -2,6 +2,7 @@ import csv
 import json
 import runpy
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 import unittest
 from pathlib import Path
@@ -155,3 +156,51 @@ class HoneydetVerdictTests(unittest.TestCase):
     def test_control_denominator_excludes_uncertain_outcomes(self):
         counts = SUMMARIZE["verdict_counts"]([{"status": s} for s in ("matched", "no_match", "inconclusive", "failed")])
         self.assertEqual(counts, {"matches": 1, "no_matches": 1, "completed": 2, "inconclusive": 1, "failed": 1})
+
+    def test_nuclei_timeout_is_archived_without_losing_other_checks(self):
+        nuclei = RUNNER["nuclei"]
+        runner = nuclei.__globals__
+
+        def fake_docker(*args, **kwargs):
+            if args[0] == "rm":
+                return subprocess.CompletedProcess(args, 0, "", "")
+            if "http://timeout-app:8000" in args:
+                raise subprocess.TimeoutExpired(args, 2, output=b'{"unfinished":',
+                                                stderr=b"HTTP/1.1 200 OK\npartial")
+            return subprocess.CompletedProcess(args, 0, "", "Templates loaded for current scan: 1\nHTTP/1.1 200 OK\nNo results found.\n")
+
+        with TemporaryDirectory() as temp, patch.dict(runner, {"docker": fake_docker}):
+            root = Path(temp)
+            template = root / "rule.yaml"
+            template.write_text("id: sample\n", encoding="utf-8")
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                jobs = {pool.submit(nuclei, root, template, "middle", site, "direct"): site
+                        for site in ("before-timeout", "timeout", "after-timeout")}
+                rows = []
+                RUNNER["collect_checks"](root, jobs, rows)
+            with (root / "observations.csv").open(newline="", encoding="utf-8") as handle:
+                saved = {row["site"]: row for row in csv.DictReader(handle)}
+            self.assertEqual({name: row["status"] for name, row in saved.items()},
+                             {"before-timeout": "no_match", "timeout": "failed", "after-timeout": "no_match"})
+            failed = saved["timeout"]
+            self.assertEqual((failed["configuration"], failed["phase"], failed["rule"], failed["exit"]),
+                             ("B", "middle", "sample", "124"))
+            self.assertIn("timed out after 2 seconds", failed["reason"])
+            self.assertIn("partial", (root / failed["log"]).read_text())
+            self.assertEqual((root / failed["log"]).with_suffix(".stdout").read_text(), '{"unfinished":')
+            self.assertEqual(SUMMARIZE["verdict_counts"](saved.values())["no_matches"], 2)
+
+    def test_unexpected_error_preserves_other_completed_rows(self):
+        def broken():
+            raise RuntimeError("collector crashed")
+
+        with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=1) as pool:
+            root = Path(temp)
+            first = pool.submit(lambda: {"site": "first", "status": "matched"})
+            error = pool.submit(broken)
+            later = pool.submit(lambda: {"site": "later", "status": "no_match"})
+            with self.assertRaisesRegex(RuntimeError, "collector error"):
+                RUNNER["collect_checks"](root, {first: "first", error: "broken", later: "later"}, [])
+            with (root / "observations.csv").open(newline="", encoding="utf-8") as handle:
+                self.assertEqual({row["site"] for row in csv.DictReader(handle)}, {"first", "later"})
+            self.assertIn("collector crashed", (root / "collector-errors.jsonl").read_text())

@@ -71,7 +71,7 @@ def main(ab, c, output, reinterpret=False):
                         continue
                     row = index[route, tool, rule, site, phase]
                     statuses.append(TOKENS[row["status"]])
-                    all_rows.append(dict(configuration=label[0], origin=origin, mechanism=mechanism, **row))
+                    all_rows.append({**row, "configuration": label[0], "origin": origin, "mechanism": mechanism})
                 cells.append(" / ".join(statuses))
             table.append("| " + " | ".join([f"{tool} {rule}", *cells]) + " |")
         table.append("")

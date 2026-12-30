@@ -52,3 +52,35 @@ The technology run recorded all 80 slots, with 77 completed identifications and 
 1. Measure whether session identifiers need to be sent before an application route actually requires state. Compare cookie policy and isolation with independently sourced clients and functionality-matched reference services.
 2. Measure stock-fixture serialization and header differences with fixed user agents and separate nginx/Apache fixtures before deciding which metadata should be preserved. Confirm changes with the signature suite under both direct and proxied access.
 3. Keep method and preview behavior tied to a documented application contract. Add a genuine preview/reading-list reference before estimating its discrimination. Evaluate any future changes with the existing paired benchmark and visitor-state tests.
+
+## Refinement validation
+
+The archival probe budget and detector signatures are unchanged. The collector validates HTTP method, path and visitor from the original plan, plus status, exit code, response measurements and tool evidence. The report lists malformed rows separately and excludes invalid or duplicate records from completed measurements. A partial HTTP sequence with a failed collector exit produces no successful measurements. Signature checks are persisted after each completed future. Detector process timeouts preserve available stdout and stderr, record exit 124 and a reason, and let independent checks finish. Unexpected exceptions retain completed rows and have a separate error log.
+
+Publication schedule correctness evaluates the intended schedule for each deployment. Reference agreement uses genuine Flask in the same configuration and phase and compares edition markers and normalized paragraphs for the same three paths. A missing marker or a first-hop redirect makes the comparison inconclusive. An unsuccessful request or missing observation is reported separately. This check is inapplicable to C and an edition disagreement is not a detection.
+
+GET/HEAD checks compare response status, and report Content-Type, Content-Length and client-delivered HEAD bytes separately. The client can suppress HEAD response bytes; this measurement says nothing about wire framing. Cookie records capture response issuance attributes and the jar transition around each request. Value changes, expiration changes, removal and retention are separated; reissuing a cookie may leave the jar unchanged. Same-origin cookie jars do not establish isolation across independent network clients. The selected-response report includes banner and ordered-header evidence, redirects, error markup, and the read-only preview and reading-list results. The latter remain descriptive because genuine controls lack equivalent routes.
+
+### Nmap time-budget diagnostic
+
+The baseline retains the uniform 20-second host budget and the same light service probes. The direct Flask scan in B hits that budget. A separate initial-phase run on **all five B endpoints**, with the same probe flags and a uniform 45-second budget, let Flask's scan finish in 32.48 seconds. The XML shows an open TCP port and Waitress HTTP replies, but the service entry is a port-table guess rather than a probed identification. The short budget explains the timeout outcome and extending it did not confer successful service identification. The longer run is stored as a separate diagnostic and does not replace baseline outcomes.
+
+```sh
+python run-observation-expansion.py technology --configuration B --before-only --nmap-host-timeout 45
+```
+
+### Current signature evidence
+
+The corrected HTTP run validated all 480 planned requests. In A/B, original SNARE met its frozen schedule but disagreed with genuine Flask after publication and restart in both routes. STANNER agreed with Flask on all six comparable configuration/phase slots, and retained the edition-one bookmark. OpenCanary's six first-hop comparisons were inconclusive. The ten C checks were inapplicable. The baseline technology run recorded all 80 slots, with 77 completed identifications and the three direct Flask Nmap timeouts. WhatWeb described the original homepage cookie and did not report it on the initial profiled STANNER homepage in either route. This corroborates the same cookie mechanism. The HTTP trace shows profiled STANNER issuing `sess_uuid` with `HttpOnly`, `Path=/` and `Max-Age=75` on the reading-list response. Cookie continuity across independently sourced visitors remains untested.
+
+The 480-check rerun used extended SNARE `92f73e3` and extended TANNER `232a6fa` with the generalized profile in A/B and the profile inactive in C. There were 81 matched rule checks, 391 confirmed nonmatches, eight failed Honeydet 15 probes and no inconclusive signature checks. Failures occurred on direct Flask and direct OpenCanary. Matched rule checks are not independent fingerprinting mechanisms.
+
+| Mechanism | Current A/B | Current C |
+|---|---|---|
+| Homepage session cookie, Honeydet 430 and Nuclei | Both rules match original SNARE in every phase. Neither matches profiled STANNER's homepage. | Nuclei matches both; Honeydet matches original SNARE only. STANNER's Set-Cookie includes attributes, while the Honeydet pattern expects a bare value. |
+| OpenCanary redirect | Matches in every phase. | Matches in both phases. |
+| Reserialized stock error, Honeydet 437 | No matches. | Matches both SNARE builds. |
+| Cloned banner and header order, Honeydet 438 | No matches. | Matches original SNARE only. STANNER inserts Set-Cookie between Content-Length and Date in the archived response, which does not satisfy the adjacent-header pattern. |
+| Default OpenCanary footer, Honeydet 60 | No matches. | Matches OpenCanary in both phases. |
+
+None of these five mechanisms matched a genuine control. The exploratory identical-404 check matched genuine Flask and aiohttp, genuine Apache and one genuine nginx observation. The exploratory OPTIONS check matched original SNARE in A/B and both builds in C. The stock STANNER cookie and cloned error remain observable, and profiled visitor routes can still issue the cookie. The results describe these deployments and do not estimate discrimination on independent services. No performance rerun or larger independent-client experiment was added.

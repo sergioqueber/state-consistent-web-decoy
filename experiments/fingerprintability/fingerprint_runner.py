@@ -1,11 +1,14 @@
 """Shared detector setup, Docker execution, and result archiving for A/B and C."""
 import csv
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import as_completed
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
 LAB = ROOT.parents[1]
@@ -15,7 +18,7 @@ from lab.provenance import save as save_provenance
 RUNS = ROOT / "runs"
 TOOLS = ROOT / ".tools"
 PROJECT = "fingerprint-eval-ab"
-SOURCE_PROJECT = "state-consistent-web-decoy"
+SOURCE_PROJECT = os.environ.get("FINGERPRINT_SOURCE_PROJECT", "state-consistent-web-decoy")
 NUCLEI = "projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb"
 HONEYDET = "honeydet-lab:30f6936"
 HONEY_REV = "30f6936650ffd3fdfe499520dac94d3a8adaf046"
@@ -73,6 +76,24 @@ def archive(output, stem, result):
     (output / f"{stem}.stderr").write_text(result.stderr, encoding="utf-8")
 
 
+def run_detector(tool, *args):
+    name = f"fingerprint-{tool.lower()}-{uuid4().hex}"
+    try:
+        return docker("run", "--rm", "--name", name, *args, check=False), ""
+    except subprocess.TimeoutExpired as exc:
+        def partial(value):
+            return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+
+        reason = f"{tool} process timed out after {exc.timeout:g} seconds"
+        # A timed-out Docker client may have left its container running.
+        try:
+            docker("rm", "-f", name, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        result = subprocess.CompletedProcess(exc.cmd, 124, partial(exc.stdout), partial(exc.stderr) + "\n" + reason + "\n")
+        return result, reason
+
+
 def parse_honeydet(stdout, stderr, returncode):
     """Classify one allowlisted HTTP signature using Honeydet 1.9.2 output."""
     log = re.sub(r"\x1b\[[0-9;]*m", "", stdout)
@@ -106,38 +127,33 @@ def parse_honeydet(stdout, stderr, returncode):
     return "inconclusive", replies
 
 
-def honey(output, rules, phase, site, route, signature, direct_ip, *, project=PROJECT, port=None):
+def honey(output, rules, phase, site, route, signature, direct_ip, *, project=PROJECT, port=None, configuration=None):
     host = site if route == "nginx" else direct_ip
     network = "extended-backend" if route == "direct" and site == "extended" else "lab"
     stem = f"{phase}-{site}-{route}-honey-{signature}"
-    try:
-        result = docker("run", "--rm", "--network", f"{project}_{network}",
+    result, reason = run_detector("Honeydet", "--network", f"{project}_{network}",
                         *mount(rules, "/rules"), HONEYDET, "honeydet",
                         "-s", f"/rules/honey-{signature}.yaml", "-host", host,
                         "-port", str(port or (80 if route == "nginx" else 8000)),
                         "-b", "-sig-workers", "1", "-silent-probes", "0",
-                        "-timeout", "2", "-read-cap", "4", "-debug", "-r", "json", check=False)
-    except subprocess.TimeoutExpired as exc:
-        # TimeoutExpired carries bytes even in subprocess text mode.
-        stdout = (exc.stdout or b"").decode("utf-8", errors="replace")
-        stderr = (exc.stderr or b"").decode("utf-8", errors="replace")
-        result = subprocess.CompletedProcess(exc.cmd, 124, stdout, stderr + "\nHoneydet process timed out\n")
+                        "-timeout", "2", "-read-cap", "4", "-debug", "-r", "json")
     archive(output, stem, result)
     status, replies = parse_honeydet(result.stdout, result.stderr, result.returncode)
     return dict(tool="Honeydet", rule=str(signature), phase=phase, site=site, route=route,
-                status=status, http=",".join(replies), exit=result.returncode, log=stem + ".stdout")
+                status=status, http=",".join(replies), exit=result.returncode, log=stem + ".stdout",
+                configuration=configuration or ("A" if route == "nginx" else "B"), reason=reason)
 
 
-def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url=None):
+def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url=None, configuration=None):
     rule = re.search(r"(?m)^id: (\S+)", template.read_text()).group(1)
     stem = f"{phase}-{site}-{route}-{rule}"
     network = "extended-backend" if route == "direct" and site == "extended" else "lab"
     url = url or (f"http://{site}" if route == "nginx" else f"http://{site}-app:8000")
-    result = docker("run", "--rm", "--network", f"{project}_{network}", *mount(template, "/rule.yaml"),
+    result, reason = run_detector("Nuclei", "--network", f"{project}_{network}", *mount(template, "/rule.yaml"),
                     "--entrypoint", "sh", NUCLEI, "-c",
                     'mkdir -p /root/.config/nuclei && echo {} > /root/.config/nuclei/.nuclei-ignore && exec nuclei "$@"',
                     "nuclei", "-duc", "-ni", "-no-color", "-t", "/rule.yaml", "-u", url,
-                    "-jsonl", "-omit-raw", "-debug", check=False)
+                    "-jsonl", "-omit-raw", "-debug")
     archive(output, stem, result)
     (output / f"{stem}.jsonl").write_text(result.stdout, encoding="utf-8")
     log = result.stderr
@@ -154,12 +170,32 @@ def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url
     else:
         status = "inconclusive"
     return dict(tool="Nuclei", rule=rule, phase=phase, site=site, route=route, status=status,
-                http=",".join(replies), exit=result.returncode, log=stem + ".stderr")
+                http=",".join(replies), exit=result.returncode, log=stem + ".stderr",
+                configuration=configuration or ("A" if route == "nginx" else "B"), reason=reason)
 
 
 def write_observations(output, rows, filename="observations.csv"):
     """Save rule-by-site results in the same schema as the archived evaluations."""
-    with (output / filename).open("w", newline="", encoding="utf-8") as handle:
+    temporary = output / (filename + ".tmp")
+    with temporary.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
+    temporary.replace(output / filename)
+
+
+def collect_checks(output, jobs, rows, filename="observations.csv"):
+    """Checkpoint completed checks and drain independent futures before raising errors."""
+    errors = []
+    for job in as_completed(jobs):
+        try:
+            row = job.result()
+        except Exception as exc:
+            errors.append(exc)
+            with (output / "collector-errors.jsonl").open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"check": jobs[job], "error": repr(exc)}) + "\n")
+            continue
+        rows.append(row)
+        write_observations(output, rows, filename)
+    if errors:
+        raise RuntimeError(f"{len(errors)} detector collector error(s); see collector-errors.jsonl") from errors[0]

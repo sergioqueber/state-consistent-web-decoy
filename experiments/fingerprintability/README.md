@@ -88,6 +88,10 @@ python run-observation-expansion.py http
 
 These commands run from this directory after building the lab images. Use `--before-only` for a bounded initial smoke run. A/B publication runs require compatible extended sources and a functioning publication profile. For the expansion validation, the extended checkouts were [SNARE 92f73e3](https://github.com/sergioqueber/snare-extended/tree/92f73e302f0f5032796782504ffbf9ce5df1ec8f) and [TANNER 232a6fa](https://github.com/sergioqueber/tanner-extended/tree/232a6fa1e8fd7ad35317337e15bcf119624db4d5). Use the archived revisions above for reproducing the earlier comparison.
 
+The observation report checks planned identities, HTTP methods, paths and visitors, response field types, and tool-specific identification evidence. Received slots, valid observations and completed measurements are reported separately. Malformed or duplicate records invalidate coverage and stay outside success counts. Raw collector output remains in the run archive. The signature runners checkpoint each completed detector result. Both archive partial process output and classify a timeout as a failure. Unexpected collector errors are logged separately after the other submitted checks finish.
+
+The refined HTTP report separates configured publication correctness from agreement with the genuine reference. The GET/HEAD check compares status and reports Content-Type and Content-Length; client-delivered bytes do not establish wire framing. Cookie attributes and response issuance are recorded separately from retained jar state, with hashed values. See the [refinement results](observation-method.md#refinement-validation) for the current signatures and the Nmap time-budget diagnostic.
+
 ## Sources and evidence
 
 - **Nuclei 3.11.1** uses the pinned official image digest in the setup and runner. The published SNARE rule is fetched at [UnaPibaGeek/honeypots-detection b2a194f](https://github.com/UnaPibaGeek/honeypots-detection/tree/b2a194f8fccd849733938f0ccc32990d3d93ca2a), copyright Sheila A. Berta, MIT.

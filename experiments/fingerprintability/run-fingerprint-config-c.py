@@ -6,7 +6,7 @@ import json
 
 from fingerprint_runner import (
     HONEYDET, HONEY_REV, IDS, NUCLEI, PUBLIC_REV, ROOT, RUNS,
-    archive, docker, honey, nuclei, prepare, save_provenance, write_observations,
+    archive, collect_checks, docker, honey, nuclei, prepare, save_provenance,
 )
 from stock_deployment import PORTS, restart_stock, start_stock
 
@@ -51,14 +51,15 @@ def main():
                                    "ready", f"http://{site}:{port}/", check=False)
                     archive(output, f"ready-{phase}-{site}", ready)
                     ready.check_returncode()
-                jobs = [pool.submit(honey, output, rules, phase, site, "direct", sig, ips[site],
-                                    project=PROJECT, port=port) for site, port in PORTS.items()
-                        for sig in IDS]
-                jobs += [pool.submit(nuclei, output, rule, phase, site, "direct", project=PROJECT,
-                                     url=f"http://{site}:{port}") for site, port in PORTS.items()
-                         for rule in templates]
-                rows.extend(job.result() for job in jobs)
-                write_observations(output, rows)
+                jobs = {pool.submit(honey, output, rules, phase, site, "direct", sig, ips[site],
+                                    project=PROJECT, port=port, configuration="C"):
+                        (phase, site, "direct", "Honeydet", sig)
+                        for site, port in PORTS.items() for sig in IDS}
+                jobs.update({pool.submit(nuclei, output, rule, phase, site, "direct", project=PROJECT,
+                                         url=f"http://{site}:{port}", configuration="C"):
+                             (phase, site, "direct", "Nuclei", rule.name)
+                             for site, port in PORTS.items() for rule in templates})
+                collect_checks(output, jobs, rows)
                 print(f"C {phase}: {len(jobs)} observations archived", flush=True)
     finally:
         teardown = docker(*COMPOSE, "down", check=False)
