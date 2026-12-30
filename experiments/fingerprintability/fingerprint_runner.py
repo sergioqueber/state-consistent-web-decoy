@@ -31,10 +31,10 @@ def docker(*args, check=True):
                           encoding="utf-8", errors="replace", timeout=600, check=check)
 
 
-def prepare_lab_images():
+def prepare_lab_images(project=PROJECT, source=SOURCE_PROJECT):
     for service in ("study", "reference-app", "aiohttp-app", "snare-app", "extended-app",
                     "tanner", "extended-tanner", "opencanary-app"):
-        docker("image", "tag", f"{SOURCE_PROJECT}-{service}", f"{PROJECT}-{service}")
+        docker("image", "tag", f"{source}-{service}", f"{project}-{service}")
 
 
 def git(path, *args):

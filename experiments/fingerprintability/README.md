@@ -76,6 +76,18 @@ python -m unittest discover -s tests
 
 Replace uppercase placeholders with the archive directories printed by the runners. The A/B and C runners share detector execution, rule preparation and result archiving in `fingerprint_runner.py`. On hosts that use `python3` for Python 3, substitute it in those commands. The generated `runs/` directories contain HTTP logs and are ignored by Git. Each runner owns its Compose project and shuts it down on exit. Run each command to completion before launching another with the same project. The Docker host must allow read-only bind mounts from this checkout. Archived image IDs describe the measured build; mutable base image tags and dependency resolution can affect a fresh build.
 
+## Technology and HTTP observations
+
+The [observation method and test matrix](observation-method.md) explain the supporting literature, the prior signature evidence, and which behaviors the new tests measure. The new runners use independent local Docker projects. Their outputs remain separate from Honeydet and Nuclei scoring.
+
+```sh
+docker build -t fingerprint-technology:7.93-0.5.5 -f technology.Dockerfile .
+python run-observation-expansion.py technology
+python run-observation-expansion.py http
+```
+
+These commands run from this directory after building the lab images. Use `--before-only` for a bounded initial smoke run. A/B publication runs require compatible extended sources and a functioning publication profile. For the expansion validation, the extended checkouts were [SNARE 92f73e3](https://github.com/sergioqueber/snare-extended/tree/92f73e302f0f5032796782504ffbf9ce5df1ec8f) and [TANNER 232a6fa](https://github.com/sergioqueber/tanner-extended/tree/232a6fa1e8fd7ad35317337e15bcf119624db4d5). Use the archived revisions above for reproducing the earlier comparison.
+
 ## Sources and evidence
 
 - **Nuclei 3.11.1** uses the pinned official image digest in the setup and runner. The published SNARE rule is fetched at [UnaPibaGeek/honeypots-detection b2a194f](https://github.com/UnaPibaGeek/honeypots-detection/tree/b2a194f8fccd849733938f0ccc32990d3d93ca2a), copyright Sheila A. Berta, MIT.
