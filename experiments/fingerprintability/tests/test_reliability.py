@@ -157,6 +157,32 @@ class HoneydetVerdictTests(unittest.TestCase):
         counts = SUMMARIZE["verdict_counts"]([{"status": s} for s in ("matched", "no_match", "inconclusive", "failed")])
         self.assertEqual(counts, {"matches": 1, "no_matches": 1, "completed": 2, "inconclusive": 1, "failed": 1})
 
+    def test_nuclei_jsonl_is_bound_to_template_and_target(self):
+        parser = RUNNER["parse_nuclei"]
+        log = "Templates loaded for current scan: 1\nHTTP/1.1 200 OK\n"
+        target = "http://snare:8000"
+        finding = {"template-id": "sample", "host": "snare", "url": target,
+                   "matched-at": target + "/"}
+        self.assertEqual(parser(json.dumps(finding), log, 0, "sample", target)[0], "matched")
+        self.assertEqual(parser(json.dumps(dict(finding, url="/" + target)), log, 0, "sample", target)[0],
+                         "matched")
+        for bad in ([], {"url": target}, dict(finding, **{"template-id": "other"}),
+                    dict(finding, **{"matched-at": "http://other:8000/"}), dict(finding, host="other"),
+                    dict(finding, url="http://snare/"), dict(finding, url="http://snare:bad/"),
+                    dict(finding, url="/http://other:8000")):
+            with self.subTest(bad=bad):
+                self.assertEqual(parser(json.dumps(bad), log, 0, "sample", target)[0], "inconclusive")
+        for output in ("not JSON", json.dumps(finding) + "\n{"):
+            self.assertEqual(parser(output, log, 0, "sample", target)[0], "inconclusive")
+            self.assertEqual(parser(output, log, 124, "sample", target)[0], "failed")
+
+    def test_normalised_published_nuclei_probe_is_inconclusive(self):
+        rule = "snare-honeypot-detection"
+        log = "Templates loaded for current scan: 1\nGET / HTTP/1.1\nHTTP/1.1 200 OK\n"
+        log += "[INF] Scan completed in 1.0 seconds. No results found.\n"
+        self.assertEqual(RUNNER["parse_nuclei"]("", log, 0, rule, "http://snare")[0], "inconclusive")
+        self.assertEqual(RUNNER["parse_nuclei"]("", log, 0, "other-rule", "http://snare")[0], "no_match")
+
     def test_nuclei_timeout_is_archived_without_losing_other_checks(self):
         nuclei = RUNNER["nuclei"]
         runner = nuclei.__globals__
@@ -167,7 +193,7 @@ class HoneydetVerdictTests(unittest.TestCase):
             if "http://timeout-app:8000" in args:
                 raise subprocess.TimeoutExpired(args, 2, output=b'{"unfinished":',
                                                 stderr=b"HTTP/1.1 200 OK\npartial")
-            return subprocess.CompletedProcess(args, 0, "", "Templates loaded for current scan: 1\nHTTP/1.1 200 OK\nNo results found.\n")
+            return subprocess.CompletedProcess(args, 0, "", "Templates loaded for current scan: 1\nHTTP/1.1 200 OK\n[INF] Scan completed in 1 seconds. No results found.\n")
 
         with TemporaryDirectory() as temp, patch.dict(runner, {"docker": fake_docker}):
             root = Path(temp)

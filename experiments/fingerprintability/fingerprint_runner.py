@@ -8,6 +8,7 @@ import subprocess
 import sys
 from concurrent.futures import as_completed
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
@@ -144,6 +145,56 @@ def honey(output, rules, phase, site, route, signature, direct_ip, *, project=PR
                 configuration=configuration or ("A" if route == "nginx" else "B"), reason=reason)
 
 
+def http_origin(value):
+    if not isinstance(value, str) or any(c.isspace() for c in value):
+        return None
+    try:
+        url = urlsplit(value)
+        default = {"http": 80, "https": 443}.get(url.scheme)
+        if default is not None and url.hostname and url.username is None and url.password is None:
+            return url.scheme, url.hostname, url.port if url.port is not None else default
+    except ValueError:
+        pass
+    return None
+
+
+def parse_nuclei(stdout, stderr, returncode, rule, target):
+    replies = re.findall(r"(?m)^HTTP/\d\.\d (\d+)", stderr)
+    if returncode or re.search(r"Could not execute request|\[ERR\]|\[FTL\]", stderr):
+        return "failed", replies, "Detector execution failed; see archived output"
+    required = 2 if rule in ("lab-session-cookie-replay", "lab-identical-missing-path-bodies") else 1
+    if len(replies) < required or "Templates loaded for current scan: 1" not in stderr:
+        return "inconclusive", replies, "Insufficient HTTP or template-load evidence"
+    if rule == "snare-honeypot-detection" and not re.search(r"(?m)^GET / HTTP/1337\r?$", stderr):
+        return "inconclusive", replies, "The published template's intended request was not observed in the request log"
+
+    expected = http_origin(target)
+    findings = [line for line in stdout.splitlines() if line.strip()]
+    for line in findings:
+        try:
+            finding = json.loads(line)
+        except json.JSONDecodeError:
+            return "inconclusive", replies, "Malformed or partial Nuclei JSONL"
+        if not isinstance(finding, dict) or finding.get("template-id") != rule:
+            return "inconclusive", replies, "Unexpected Nuclei finding or template"
+        urls = [finding[key] for key in ("url", "matched-at") if key in finding]
+        # Nuclei 3.11.1 prefixes the input URL with one slash for some raw HTTP findings.
+        origins = [http_origin(url[1:] if isinstance(url, str) and url.startswith(("/http://", "/https://"))
+                               else url) for url in urls]
+        if not expected or not origins or any(origin != expected for origin in origins):
+            return "inconclusive", replies, "Nuclei finding target does not match the requested origin"
+        # Nuclei's host field may omit the port even for a non-default HTTP endpoint.
+        if "host" in finding:
+            host = finding["host"]
+            if not isinstance(host, str) or host.lower() not in (expected[1], f"{expected[1]}:{expected[2]}"):
+                return "inconclusive", replies, "Nuclei finding host does not match the requested host"
+    if findings:
+        return "matched", replies, ""
+    if re.search(r"(?m)^\[INF\] Scan completed[^\n]*No results found\.", stderr):
+        return "no_match", replies, ""
+    return "inconclusive", replies, "No explicit completed negative verdict"
+
+
 def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url=None, configuration=None):
     rule = re.search(r"(?m)^id: (\S+)", template.read_text()).group(1)
     stem = f"{phase}-{site}-{route}-{rule}"
@@ -156,22 +207,10 @@ def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url
                     "-jsonl", "-omit-raw", "-debug")
     archive(output, stem, result)
     (output / f"{stem}.jsonl").write_text(result.stdout, encoding="utf-8")
-    log = result.stderr
-    replies = re.findall(r"(?m)^HTTP/\d\.\d (\d+)", log)
-    required = 2 if rule in ("lab-session-cookie-replay", "lab-identical-missing-path-bodies") else 1
-    if result.returncode or re.search(r"Could not execute request|\[ERR\]|\[FTL\]", log):
-        status = "failed"
-    elif len(replies) < required or "Templates loaded for current scan: 1" not in log:
-        status = "inconclusive"
-    elif result.stdout.strip():
-        status = "matched"
-    elif "No results found." in log:
-        status = "no_match"
-    else:
-        status = "inconclusive"
+    status, replies, diagnostic = parse_nuclei(result.stdout, result.stderr, result.returncode, rule, url)
     return dict(tool="Nuclei", rule=rule, phase=phase, site=site, route=route, status=status,
                 http=",".join(replies), exit=result.returncode, log=stem + ".stderr",
-                configuration=configuration or ("A" if route == "nginx" else "B"), reason=reason)
+                configuration=configuration or ("A" if route == "nginx" else "B"), reason=reason or diagnostic)
 
 
 def write_observations(output, rows, filename="observations.csv"):
