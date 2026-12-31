@@ -98,6 +98,8 @@ def run(mode, output):
     (output / "plan.json").write_text(json.dumps(planned, indent=2), encoding="utf-8")
     rows = []
     completed = False
+    pending_count = None
+    telemetry_drained = None
 
     def command(stem, *args):
         result = docker(*compose, *args, check=False)
@@ -171,9 +173,11 @@ def run(mode, output):
             while True:
                 pending = command("pending", "exec", "-T", "extended-app", "python", "-c",
                                   "from urllib.request import urlopen; print(urlopen('http://127.0.0.1:9000/telemetry/pending', timeout=3).read().decode())")
-                if int(pending) == 0 or time.monotonic() >= deadline:
+                pending_count = int(pending)
+                if pending_count == 0 or time.monotonic() >= deadline:
                     break
                 time.sleep(0.5)
+            telemetry_drained = pending_count == 0
         events = []
         for site, service in (("snare", "tanner"), ("extended", "extended-tanner")):
             ids = [row["id"] for row in rows if row["site"] == site]
@@ -185,7 +189,8 @@ def run(mode, output):
     finally:
         coverage = completeness(planned, rows)
         coverage["telemetry_collected"] = completed
-        coverage["complete"] &= completed
+        coverage["telemetry_pending"] = pending_count
+        coverage["telemetry_drained"] = telemetry_drained
         (output / "completeness.json").write_text(json.dumps(coverage, indent=2), encoding="utf-8")
         command("teardown", "down", "--volumes")
     return coverage["complete"]

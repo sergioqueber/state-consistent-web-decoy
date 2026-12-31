@@ -15,7 +15,9 @@ def export(source, output, mode):
     output.mkdir()
     coverage = load(source / "completeness.json")
     rows = [json.loads(line) for line in (source / "requests.jsonl").read_text(encoding="utf-8").splitlines()]
-    events = load(source / "events.json")
+    event_path = source / "events.json"
+    collected = coverage.get("telemetry_collected") is True
+    events = load(event_path) if event_path.exists() or collected else []
     row_by_id = {row["id"]: row for row in rows}
     for event in events:
         event["step"] = row_by_id[event["id"]]["step"]
@@ -32,21 +34,38 @@ def export(source, output, mode):
     for service in provenance["services"].values():
         service.pop("container_id")
     linked = Counter(event["id"] for event in events)
+    missing = [row["id"] for row in rows if row["site"] != "reference-fixture" and row["id"] not in linked]
+    pending = drained = None
+    if mode == "profile":
+        if "telemetry_pending" in coverage:
+            pending = coverage["telemetry_pending"]
+            drained = coverage.get("telemetry_drained")
+        else:
+            # Earlier runs recorded only the last poll in the raw log.
+            pending_log = source / "pending.stdout"
+            if pending_log.is_file():
+                pending = int(pending_log.read_text(encoding="utf-8"))
+                drained = pending == 0
+    delivery_complete = coverage["complete"] and collected and not missing and (
+        mode == "clone" or (drained is True and pending == 0)
+    )
+    inputs = ["requests.jsonl", "provenance.json", "clients.json", "plan.json", "completeness.json"]
+    if event_path.exists():
+        inputs.append(event_path.name)
     evidence = {"raw_directory": source.name, "coverage": coverage, "provenance": provenance,
                 "executions": Counter(row["execution"] for row in rows),
                 "telemetry": {"records": len(events), "matched_slots": len(linked),
-                              "missing": [row["id"] for row in rows if row["site"] != "reference-fixture"
-                                          and row["id"] not in linked],
+                              "missing": missing, "delivery_complete": delivery_complete,
                               "duplicate_slots": [key for key, count in linked.items() if count > 1]},
                 "source_checksums": {name: hashlib.sha256((source / name).read_bytes()).hexdigest()
-                                     for name in ("requests.jsonl", "events.json", "provenance.json",
-                                                  "clients.json", "plan.json", "completeness.json")}}
+                                     for name in inputs}}
     if mode == "clone":
         manifest = (source / "cloner.stdout").read_text(encoding="utf-8").splitlines()
         evidence["clone_manifest"] = json.loads(next(line for line in reversed(manifest) if line.startswith("{")))
         evidence["source_checksums"]["cloner.stdout"] = hashlib.sha256((source / "cloner.stdout").read_bytes()).hexdigest()
     else:
-        evidence["pending_at_collection"] = int((source / "pending.stdout").read_text(encoding="utf-8"))
+        evidence["pending_at_collection"] = pending
+        evidence["telemetry"]["drained"] = drained
     for name, value in (("summary", evidence), ("clients", load(source / "clients.json")), ("telemetry", events)):
         (output / f"{name}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
