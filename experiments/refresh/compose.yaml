@@ -1,0 +1,24 @@
+services:
+  refresh-origin:
+    build: .
+    entrypoint: ["python", "-m", "lab.refresh_origin"]
+    tmpfs: [/state]
+    networks: [lab, extended-backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+  extended-app:
+    build:
+      target: snare
+    volumes:
+      - ./experiments/refresh/profile.json:/app/publication-profile.json:ro
+    depends_on:
+      refresh-origin: {condition: service_healthy}
+  extended-tanner:
+    volumes:
+      - ./experiments/refresh/profile.json:/app/publication-profile.json:ro
+  snare-app:
+    depends_on:
+      refresh-origin: {condition: service_healthy}

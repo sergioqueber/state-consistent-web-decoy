@@ -146,3 +146,24 @@ Each run saves a new `results/seed-*/` directory. The `SEED` value is retained a
 - `summary.json` reports disagreement and staleness by site. Disagreement counts pairs showing different editions out of 36 pairs per site. Staleness counts pages still showing edition 1 out of 48 page reads after publication, including the restart phase.
 
 Expect zero disagreement across all three sites, zero staleness for the reference and 100% staleness for both frozen snapshots. These measurements describe the configured publication behavior. Fingerprintability requires separate detector verdicts and false-positive observations.
+
+## Automatic refresh experiment
+
+Run `python3 -m lab.refresh_study` from the repository root with Docker and the same sibling checkouts as the publication study. The host runner creates six isolated Compose projects, one for each deployment and scenario. Each starts from edition one with a fresh origin, sensor and storage. The existing behavioural study has its own runner and results.
+
+| Deployment | Behaviour in the refresh study |
+| --- | --- |
+| Fixed stock | Original SNARE and original TANNER serve the packaged edition-one clone with their normal lab startup, request handling and session behaviour. |
+| Periodically re-cloned stock | The same upstream pair serves visitors. An external operator job in the SNARE container stages an upstream clone and restarts the SNARE process when the validated snapshot changes. TANNER keeps running. |
+| Integrated refresh | Extended SNARE polls the resources declared in the refresh profile and serves the latest accepted snapshot. It starts with the edition-one fixture and uses extended TANNER. |
+
+Each deployment runs once against a **steady origin** and once against a **publishing origin**. Both refresh mechanisms wait five seconds between completed checks. In the publication scenario only the origin receives the publish call. One required origin page is unavailable for about twelve seconds after publication. The runner restores that page and verifies the published content directly. The steady run uses the same observation windows with edition one healthy throughout.
+
+After warm-up, a returning visitor follows the homepage to release notes and saves the permanent URL actually advertised there. Each observation round runs a fresh visitor through the advertised links, revisits the original bookmark with the returning cookie jar, and probes the four snapshot paths. On extended SNARE two independent cookie jars also check the reading list before and after the window. One visitor saves edition one and the other expects an empty list. The report records selection results and whether session identifiers were preserved and distinct. Stock receives only the shared public browsing workflows.
+
+Each completed run prints the path to its Markdown report and its results directory. Reports accumulate under `results/refresh-<UTC-start>-<unique-suffix>/refresh-<UTC-start>.md`. The unique directory preserves both reports even when runs start in the same second. Each report covers all six trials and links to `summary.json` and the per-trial evidence under `<deployment>/<scenario>/`.
+
+- **Behaviour.** Workflow successes and attempts per phase are backed by `workflows.jsonl` and linked request IDs in `requests.jsonl`. A release-notes page promising a permanent edition must link to the matching edition and return matching paragraph content. A mixed homepage/notes observation is reported separately because sequential reads can straddle activation.
+- **Freshness.** Publication runs report elapsed time from publish acknowledgement and from recovery to the first complete, correct four-page observation. A null publication convergence time means the observer never verified the update in the window. The steady scenario has no convergence target.
+- **Slowdown.** Visitor median and p95 successful-request latency, HTTP errors and transport errors are grouped into before, early, late and after phases. The central observation window lasts approximately 32 seconds, including the early twelve-second interval. This is a closed-loop workload. Slow responses can reduce the number of completed rounds.
+- **Cost.** The central window counts origin requests, response codes and uncompressed response body bytes, excluding control, health and observer requests. Resource samples cover the proxy, sensor, TANNER and Redis, including the stock re-clone job where applicable. The summary records sampled peak memory and estimates stack CPU-seconds from mean sampled CPU percentage and window duration. Raw samples, deployment logs and source/image provenance accompany each trial. Compare steady and publication totals together with request counts. The steady run includes ordinary browsing and background polling.

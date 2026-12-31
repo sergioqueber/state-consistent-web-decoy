@@ -28,7 +28,7 @@ def output(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 
 
-def capture(compose, *, stock=False):
+def capture(compose, *, stock=False, sensor=None, manifest=None):
     """compose includes the docker executable and any project/file selectors."""
     result = {"sources": {}, "services": {}, "warnings": []}
     for path in (ROOT, *(ROOT.parent / name for name in
@@ -63,6 +63,14 @@ def capture(compose, *, stock=False):
         if profile:
             data = subprocess.check_output(("docker", "exec", container, "cat", profile))
             record["profile_sha256"] = hashlib.sha256(data).hexdigest()
+    if sensor is not None:
+        pair = ("snare-app", "tanner") if sensor == "snare" else ("extended-app", "extended-tanner")
+        for service in pair:
+            record = result["services"][service]
+            expected = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest else None
+            if record["profile_sha256"] != expected:
+                result["warnings"].append(f"{service}: unexpected active profile")
+        return result
     for package in ("snare", "tanner"):
         services = [s for s, repo in mapping.items() if repo.split("-")[0] == package]
         left, right = (result["services"][s] for s in services)
@@ -83,10 +91,10 @@ def capture(compose, *, stock=False):
     return result
 
 
-def save(path, compose, *, stock=False):
+def save(path, compose, **options):
     import sys
 
-    result = capture(compose, stock=stock)
+    result = capture(compose, **options)
     path.write_text(json.dumps(result, indent=2) + "\n")
     for warning in result["warnings"]:
         print("Provenance warning:", warning, file=sys.stderr)
