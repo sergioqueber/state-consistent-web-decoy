@@ -3,13 +3,14 @@ import hashlib
 import json
 import sys
 from html.parser import HTMLParser
+from http.client import HTTPException
 from http.cookiejar import LWPCookieJar
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPCookieProcessor, ProxyHandler, Request, build_opener
 
-from http_observer import NoRedirect, cookie_changes, cookie_snapshot, response_cookies
+from http_observer import NoRedirect, cookie_changes, cookie_snapshot, read_bounded, response_cookies
 
 
 class PageLinks(HTMLParser):
@@ -52,7 +53,7 @@ def observe(origin, method, path, request_id, form=None):
         except HTTPError as exc:
             response = exc
         with response:
-            body = response.read(16385)
+            body = read_bounded(response, 16385)
             content_type = response.headers.get("Content-Type")
             decoded = body[:16384].decode("utf-8", errors="replace")
             page = PageLinks()
@@ -76,7 +77,7 @@ def observe(origin, method, path, request_id, form=None):
                         links=page.links, horizontal_rule=[mark for mark in ("<hr>", "<hr/>", "<hr />") if mark in decoded],
                         json_body=payload, set_cookies=issued, unparsed_set_cookies=unparsed,
                         cookie_changes=cookie_changes(before, after))
-    except (OSError, URLError) as exc:
+    except (OSError, URLError, HTTPException) as exc:
         return dict(execution="failed", error=str(exc))
 
 

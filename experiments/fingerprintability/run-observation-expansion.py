@@ -128,7 +128,7 @@ def exercise(output, mode, configurations, before_only, rows, host_timeout=20):
                             handle.writelines(json.dumps(row) + "\n" for row in batch)
             print(f"{mode}: {','.join(configurations)} / {phase}", flush=True)
     finally:
-        result = docker(*compose, "down", check=False)
+        result = docker(*compose, "down", "--volumes", check=False)
         archive(group, "teardown", result)
         result.check_returncode()
 

@@ -1,5 +1,6 @@
 """HTTP client for a bounded, single-origin sequence inside a lab network."""
 import hashlib
+from http.client import HTTPException, IncompleteRead
 import json
 import sys
 import time
@@ -70,6 +71,15 @@ def cookie_changes(before, after):
     return changes
 
 
+def read_bounded(response, size):
+    body = response.read(size)
+    remaining = getattr(response, "length", None)
+    if len(body) < size and remaining:
+        # A bounded read may return early on a truncated Content-Length response.
+        raise IncompleteRead(body, remaining)
+    return body
+
+
 def observe(origin, method, path, client, jar):
     from lab.study import Page
 
@@ -83,7 +93,7 @@ def observe(origin, method, path, client, jar):
         except HTTPError as error:
             response = error
         with response:
-            body = response.read(MAX_BODY + 1)
+            body = read_bounded(response, MAX_BODY + 1)
             headers = response.headers
             text = body[:MAX_BODY].decode("utf-8", errors="replace")
             page = Page()
@@ -120,7 +130,7 @@ def observe(origin, method, path, client, jar):
                 cookie_changes=cookie_changes(before, after),
                 elapsed_ms=round((time.monotonic() - start) * 1000, 3),
             )
-    except (OSError, URLError) as exc:
+    except (OSError, URLError, HTTPException) as exc:
         return dict(status="failed", error=str(exc), elapsed_ms=round((time.monotonic() - start) * 1000, 3))
 
 

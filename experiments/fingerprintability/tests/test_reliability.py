@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import runpy
 import subprocess
@@ -14,6 +15,8 @@ sys.path.insert(0, str(ROOT))
 SCORE = runpy.run_path(str(ROOT / "score-behavioural-study.py"))
 RUNNER = runpy.run_path(str(ROOT / "fingerprint_runner.py"))
 SUMMARIZE = runpy.run_path(str(ROOT / "summarize-fingerprint-configurations.py"))
+EXPANSION = runpy.run_path(str(ROOT / "run-fingerprint-expansion.py"))
+EXPANSION_SUMMARY = runpy.run_path(str(ROOT / "summarize-fingerprint-expansion.py"))
 
 
 class BehaviouralCompletenessTests(unittest.TestCase):
@@ -35,7 +38,8 @@ class BehaviouralCompletenessTests(unittest.TestCase):
         edition = SCORE["edition_expected"](row["scenario"], row["site"], row["phase"])
         if row["role"] == "bookmark":
             edition = 1
-        return dict(row, status=200, edition=edition, text=f"Edition {edition}", jar={}, sha256=str(edition))
+        text = f"Edition {edition}"
+        return dict(row, status=200, edition=edition, text=text, jar={}, sha256=hashlib.sha256(text.encode()).hexdigest())
 
     def run_scorer(self):
         for path, rows in self.traces.items():
@@ -110,6 +114,99 @@ class BehaviouralCompletenessTests(unittest.TestCase):
         group = next(r for r in metrics if all(r[k] == row[k] for k in ("config", "site", "scenario")))
         self.assertEqual(group["expected_content"]["count"], 71)
         self.assertEqual(group["expected_content"]["total"], 72)
+        self.assertEqual(group["transport_failures"], 0)
+
+    def test_invalid_response_evidence_prevents_scoring(self):
+        rows = self.traces[self.ab / "ab-requests.jsonl"]
+        rows = [r for r in rows if r["config"] == "A" and r["site"] == "snare"
+                and r["scenario"] == "steady" and r["visitor"] == "return-0" and r["role"] == "current"]
+        for row in rows:
+            row.pop("sha256")  # Even equal statuses across restart do not prove preservation.
+        bad = ({"sha256": "z" * 64}, {"edition": []}, {"edition": True}, {"status": "200"},
+               {"status": True}, {"status": 600}, {"status": None}, {"text": []}, {"jar": {"cookie": []}})
+        trace = self.traces[self.ab / "ab-requests.jsonl"]
+        for row, fields in zip(trace, bad):
+            row.update(fields)
+        result, report, out = self.run_scorer()
+        self.assertEqual(result, 1)
+        self.assertEqual(len(report["traces"][0]["malformed"]), len(rows) + len(bad))
+        self.assertFalse((out / "behaviour-metrics.json").exists())
+
+    def test_transport_failure_has_a_slot_but_no_response_evidence(self):
+        rows = self.traces[self.c / "c-restarted.jsonl"]
+        row = next(r for r in rows if r["visitor"] == "return-0")
+        row.update(status=None, edition=None, text=None, error="connection reset")
+        row.pop("sha256")
+        result, report, out = self.run_scorer()
+        self.assertEqual(result, 0)
+        self.assertEqual(report["status"], "complete")
+        metrics = json.loads((out / "behaviour-metrics.json").read_text())
+        group = next(r for r in metrics if r["config"] == "C" and r["site"] == row["site"])
+        self.assertEqual(group["transport_failures"], 1)
+        self.assertEqual(group["restart_representation_preservation"]["count"], 5)
+        self.assertEqual(group["restart_representation_preservation"]["total"], 6)
+
+
+class SignatureCheckpointTests(unittest.TestCase):
+    def test_metadata_survives_collector_failure_and_tracks_phase_progress(self):
+        main = EXPANSION["main"]
+        for broken_phase, finished in (("before", []), ("middle", ["before"]),
+                                       (None, ["before", "middle", "restarted"])):
+            with self.subTest(broken_phase=broken_phase), TemporaryDirectory() as temp:
+                root = Path(temp)
+
+                def prepare(output):
+                    rules = output / "rules"
+                    rules.mkdir(parents=True)
+                    template = rules / "sample.yaml"
+                    template.write_bytes(b"id: sample\n")
+                    return rules, [template]
+
+                def docker(*args, **kwargs):
+                    if "ps" in args:
+                        stdout = args[-1]
+                    elif "NetworkSettings" in args[-2]:
+                        network = "extended-backend" if args[-1] == "extended-app" else "lab"
+                        stdout = json.dumps({f"{EXPANSION['PROJECT']}_{network}": {"IPAddress": "172.20.0.2"}})
+                    else:
+                        stdout = "{}"
+                    return subprocess.CompletedProcess(args, 0, stdout, "")
+
+                def match(output, rules, phase, site, route, signature, ip):
+                    metadata = json.loads((output / "metadata.json").read_text(encoding="utf-8"))
+                    self.assertIn(phase, metadata["editions"])
+                    self.assertEqual(metadata["status"], "incomplete")
+                    return dict(site=site, phase=phase, status="matched")
+
+                def collect_nuclei(output, rule, phase, site, route):
+                    if phase == broken_phase:
+                        raise RuntimeError("simulated failure")
+                    return dict(site=site, phase=phase, status="no_match")
+
+                with patch.dict(main.__globals__, dict(RUNS=root, SITES=("reference",), IDS=(430,),
+                                                        prepare=prepare, docker=docker, honey=match,
+                                                        nuclei=collect_nuclei, git=lambda *a: "revision",
+                                                        prepare_lab_images=lambda: None,
+                                                        save_provenance=lambda path, _: path.write_text("{}"))):
+                    if broken_phase:
+                        with self.assertRaisesRegex(RuntimeError, "collector error"):
+                            main()
+                    else:
+                        main()
+                archive = next(root.iterdir())
+                metadata = json.loads((archive / "metadata.json").read_text(encoding="utf-8"))
+                self.assertEqual(metadata["status"], "incomplete" if broken_phase else "complete")
+                self.assertEqual(metadata["completed_phases"], finished)
+                self.assertEqual(metadata["rule_sha256"], {"sample.yaml": hashlib.sha256(b"id: sample\n").hexdigest()})
+                self.assertTrue(metadata["sources"])
+                self.assertIn(EXPANSION["NUCLEI"], metadata["images"])
+                self.assertTrue((archive / "provenance.json").is_file())
+                with (archive / "observations.csv").open(newline="", encoding="utf-8") as handle:
+                    rows = list(csv.DictReader(handle))
+                if broken_phase:
+                    self.assertTrue(any(row["phase"] == broken_phase and row["status"] == "matched" for row in rows))
+                    with self.assertRaisesRegex(ValueError, "Incomplete fingerprintability experiment"):
+                        EXPANSION_SUMMARY["main"](archive, root / "summary")
 
 
 class HoneydetVerdictTests(unittest.TestCase):

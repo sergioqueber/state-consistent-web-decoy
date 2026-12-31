@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import runpy
 import subprocess
@@ -8,17 +9,23 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from email.message import Message
+from http.client import HTTPResponse
+from http.cookiejar import CookieJar
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from observation_report import FIELDS, compare_http, plan, validate
-from http_observer import cookie_changes, response_cookies
+from http_observer import cookie_changes, response_cookies, run
 from technology_observer import classify
 from lab.provenance import code_digest
 
-REPORT = runpy.run_path(str(ROOT / "run-observation-expansion.py"))["write_report"]
-COLLECT_HTTP = runpy.run_path(str(ROOT / "run-observation-expansion.py"))["collect_http"]
+OBSERVATION_RUNNER = runpy.run_path(str(ROOT / "run-observation-expansion.py"))
+REPORT = OBSERVATION_RUNNER["write_report"]
+COLLECT_HTTP = OBSERVATION_RUNNER["collect_http"]
+TARGETED = runpy.run_path(str(ROOT / "targeted" / "probe.py"))
 
 
 class TechnologyTests(unittest.TestCase):
@@ -55,6 +62,66 @@ class TechnologyTests(unittest.TestCase):
 
 
 class ObservationTests(unittest.TestCase):
+    def test_truncated_http_responses_do_not_interrupt_probes(self):
+        complete = b"Content-Length: 2\r\n\r\nok"
+        truncated = (b"Transfer-Encoding: chunked\r\n\r\n2\r\no", b"Content-Length: 2\r\n\r\no")
+
+        def response(framing):
+            wire = b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n" + framing
+            reply = HTTPResponse(SimpleNamespace(makefile=lambda *_: io.BytesIO(wire)))
+            reply.begin()
+            return reply
+
+        for middle in truncated:
+            with self.subTest(framing=middle):
+                client = Mock()
+                client.open.side_effect = [response(framing) for framing in (complete, middle, complete)]
+                probes = [("probe-" + str(i), "GET", "/", "returning") for i in range(3)]
+                with patch.dict(run.__globals__, dict(browser=lambda: (client, CookieJar()), probes=lambda _: probes)):
+                    rows = list(run("A", "http://reference"))
+                self.assertEqual([row["status"] for row in rows], ["completed", "failed", "completed"])
+                self.assertNotIn("body_sha256", rows[1])
+
+                observe = TARGETED["observe"]
+                client.open.side_effect = [response(framing) for framing in (complete, middle, complete)]
+                with TemporaryDirectory() as temp, patch.dict(
+                    observe.__globals__, dict(build_opener=lambda *args: client, Path=lambda _: Path(temp))
+                ):
+                    rows = [observe("http://reference", "GET", "/", str(i)) for i in range(3)]
+                self.assertEqual([row["execution"] for row in rows], ["completed", "failed", "completed"])
+                self.assertNotIn("body_sha256", rows[1])
+
+    def test_teardown_removes_only_the_observation_project_volumes_after_archiving(self):
+        exercise = OBSERVATION_RUNNER["exercise"]
+        for config, suffix, site in (("A", "ab", "reference"), ("C", "c", "nginx-control")):
+            with self.subTest(configuration=config), TemporaryDirectory() as temp:
+                root = Path(temp)
+                output = root / "observation-http-test"
+                output.mkdir()
+                rows = []
+                teardown = []
+
+                def docker(*args, **kwargs):
+                    if "down" in args:
+                        self.assertTrue((output / suffix / "provenance.json").is_file())
+                        self.assertIn("completed", (output / "observations.jsonl").read_text())
+                        teardown.append(args)
+                    stdout = "true" if args[0] == "network" else ""
+                    return subprocess.CompletedProcess(args, 0, stdout, "")
+
+                with patch.dict(exercise.__globals__, dict(
+                    SITES={"A": ("reference",), "C": ("nginx-control",)}, docker=docker,
+                    start_stock=Mock(), prepare_lab_images=Mock(), apply_lifecycle=Mock(),
+                    collect_http=lambda *args: [{"status": "completed"}],
+                    save_provenance=lambda path, *_args, **_kwargs: path.write_text("{}"),
+                )):
+                    exercise(output, "http", (config,), True, rows)
+
+                self.assertEqual(rows[0]["site"], site)
+                self.assertEqual(len(teardown), 1)
+                self.assertEqual(teardown[0][:3], ("compose", "-p", f"fingerprint-observe-http-{suffix}-test"))
+                self.assertEqual(teardown[0][-2:], ("down", "--volumes"))
+
     def test_digest_uses_platform_independent_relative_paths(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

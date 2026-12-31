@@ -23,9 +23,16 @@ def main(paired_routes=False):
                                                 ("snare", "tanner", "snare-extended", "tanner-extended",
                                                  "opencanary")))},
                     rule_sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-                                 for path in sorted(rules.iterdir())}, editions={})
+                                 for path in sorted(rules.iterdir())}, editions={},
+                    expected_phases=PHASES, completed_phases=[], status="incomplete")
     for image in (HONEYDET, NUCLEI, f"{SOURCE_PROJECT}-study"):
         metadata.setdefault("images", {})[image] = docker("image", "inspect", "-f", "{{.Id}}", image).stdout.strip()
+    def checkpoint():
+        temporary = output / "metadata.json.tmp"
+        temporary.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+        temporary.replace(output / "metadata.json")
+
+    checkpoint()
     rows = []
     try:
         prepare_lab_images()
@@ -50,6 +57,7 @@ def main(paired_routes=False):
                                    "-e", "PYTHONPATH=/app", "study", "/lifecycle.py", phase)
                 archive(output, f"lifecycle-{phase}", lifecycle)
                 metadata["editions"][phase] = json.loads(lifecycle.stdout)
+                checkpoint()
                 honey_routes = ("nginx", "direct") if paired_routes or phase == "before" else ("nginx",)
                 nuclei_routes = ("nginx", "direct") if paired_routes else ("nginx",)
                 jobs = {pool.submit(honey, output, rules, phase, site, route, signature, direct_ips[site]):
@@ -60,12 +68,15 @@ def main(paired_routes=False):
                              (phase, site, route, "Nuclei", rule.name)
                              for site in SITES for rule in templates for route in nuclei_routes})
                 collect_checks(output, jobs, rows)
-                (output / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+                metadata["completed_phases"].append(phase)
+                checkpoint()
                 print(f"{phase}: {len(jobs)} observations archived", flush=True)
     finally:
         teardown = docker(*COMPOSE, "down", check=False)
         archive(output, "teardown", teardown)
         teardown.check_returncode()
+    metadata["status"] = "complete"
+    checkpoint()
     print(output, flush=True)
 
 

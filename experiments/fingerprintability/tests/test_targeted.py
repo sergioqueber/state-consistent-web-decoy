@@ -1,5 +1,6 @@
 import json
 import runpy
+import sys
 import unittest
 from pathlib import Path
 from subprocess import CompletedProcess
@@ -7,6 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 RUNNER = runpy.run_path(str(ROOT / "run-targeted-investigation.py"))
 SUMMARISER = runpy.run_path(str(ROOT / "summarize-targeted.py"))
 FIELDS = ("site", "client", "step", "method", "path", "form")
