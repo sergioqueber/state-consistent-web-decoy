@@ -1,0 +1,8 @@
+services:
+  fixture-clone:
+    entrypoint: ["python", "/targeted/clone.py"]
+    volumes: ["${TARGETED_DIR:?set by run-targeted-investigation.py}/clone.py:/targeted/clone.py:ro"]
+  snare: &cloned
+    command: ["python", "start-snare", "--path", "/tmp", "--page-dir", "/fixture/snare/pages/reference-fixture", "--tanner", "tanner", "--port", "8000", "--host-ip", "0.0.0.0", "--no-dorks", "true", "--auto-update", "false"]
+  extended:
+    <<: *cloned

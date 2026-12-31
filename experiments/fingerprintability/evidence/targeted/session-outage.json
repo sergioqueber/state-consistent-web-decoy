@@ -1,0 +1,118 @@
+{
+  "scenario": "session-outage",
+  "scope": "extended only",
+  "idle_timeout_seconds": 75,
+  "active_continuity": true,
+  "idle_expiry": true,
+  "recovery": true,
+  "pending_during_pause": 3,
+  "pending_at_collection": 0,
+  "requests": 6,
+  "matched": 6,
+  "missing": [],
+  "duplicates": 3,
+  "repeated_event_ids": 3,
+  "extra_distinct_events": 0,
+  "unclassified_duplicates": 0,
+  "raw_directory": "study-session-outage-cbi98088",
+  "provenance": {
+    "sources": {
+      "state-consistent-web-decoy": {
+        "commit": "a07ed5743bdb0de678a3b78b5e5928d4844a08c68d1d5062bd203112a2bfa753",
+        "dirty": true
+      },
+      "snare": {
+        "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+        "dirty": true
+      },
+      "snare-extended": {
+        "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+        "dirty": true
+      },
+      "tanner": {
+        "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+        "dirty": true
+      },
+      "tanner-extended": {
+        "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+        "dirty": true
+      },
+      "opencanary": {
+        "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+        "dirty": true
+      }
+    },
+    "services": {
+      "aiohttp": {
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "aiohttp-app": {
+        "image_id": "sha256:30cc84581a2685febe3d37fad4f838af450647ed5c692edbeff3c2de72aa5c71"
+      },
+      "extended": {
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "extended-app": {
+        "image_id": "sha256:1faaea1b5320a6c32a605ce1a7dc8d3f5d12079fdf035fc08e393288f4540daf",
+        "repository": "snare-extended",
+        "running_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+        "checkout_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+        "profile_path": "/app/publication-profile.json",
+        "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+      },
+      "extended-redis": {
+        "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      },
+      "extended-tanner": {
+        "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+        "repository": "tanner-extended",
+        "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+        "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+        "profile_path": "/app/publication-profile.json",
+        "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+      },
+      "opencanary": {
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "opencanary-app": {
+        "image_id": "sha256:97a11c50fb27e6a7608b9c587196cdccebcf0aef79d17ddb14f67cd9ec019035"
+      },
+      "reference": {
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "reference-app": {
+        "image_id": "sha256:c091250bb6db5474e809d80ec06966c3966b812c406ee7571218e7f6856431d7"
+      },
+      "snare": {
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      },
+      "snare-app": {
+        "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+        "repository": "snare",
+        "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+        "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "tanner": {
+        "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+        "repository": "tanner",
+        "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+        "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "tanner-redis": {
+        "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      }
+    },
+    "warnings": [],
+    "checkout_profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+  },
+  "source_checksums": {
+    "extended-events.jsonl": "e40669c3efa0d00948fbf08bb76a6af4ad88a0d92d2e4c340c68c75cc12e9ea1",
+    "provenance.json": "612b6b313e1b3c20da03d2877b29b0f1203ee6e5ca818d3c993a7e12fe15ee81",
+    "requests.jsonl": "ce7a072682ffc5ce7d621c8506ef7de928da0dbbde89d0d04cfc4b4d23d84eac",
+    "summary.json": "450c5f475b78c56c5a0fe494bfd966a0d7761015a1130ae5b501ab517ac8d8d0"
+  }
+}
