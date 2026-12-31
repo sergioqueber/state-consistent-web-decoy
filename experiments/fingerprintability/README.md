@@ -50,12 +50,29 @@ cd experiments/fingerprintability
 python setup-tools.py
 python run-fingerprint-expansion.py --paired-routes
 python run-fingerprint-config-c.py
-python summarize-fingerprint-configurations.py runs/AB_ARCHIVE runs/C_ARCHIVE
+python summarize-fingerprint-configurations.py runs/AB_ARCHIVE runs/C_ARCHIVE --output runs/COMPARISON
 ```
 
 For a new-design comparison, build from the intended extended checkouts. A/B reads the publication profile and publishes edition two on the extended site and genuine controls. C uses the stock fixture with the profile inactive. Each runner writes provenance.json from the running deployment; archive it alongside metadata.json and observations.csv. A subsequent direct diagnostic has its own direct-provenance.json. Check the warnings for identical deployed code or stale images. Repository revisions alone describe the checkout and can differ from container contents.
 
-The combined CSV labels published and lab-derived rules and assigns a common mechanism to the two session-cookie checks. control-matches.csv gives genuine-control matches, completed checks and failures separately per rule, configuration and phase. A control match from an exploratory rule describes specificity. Repeated phases within one deployment are dependent observations.
+The combined CSV labels published and lab-derived rules and assigns a common mechanism to the two session-cookie checks. `control-matches.csv` counts matches, confirmed negatives, inconclusive checks and failures per rule, configuration and phase. Only matches and confirmed negatives count as completed verdicts. A control match from an exploratory rule describes specificity. Repeated phases within one deployment are dependent observations.
+
+## Verdicts and archived observations
+
+Honeydet 1.9.2 writes its JSON result after verbose probe logs. A confirmed match needs an HTTP reply and an explicit `IsHoneypot: true` result. A confirmed negative needs an HTTP reply, a recorded nonmatching comparison, and an explicit `IsHoneypot: false` result. An empty, absent or unusable report is inconclusive, even if a response was captured. A nonzero exit, timeout or logged transport failure is failed. Honeydet can emit a fallback false result after a timeout, so that result alone is insufficient. The Nuclei runner similarly separates an ambiguous result from an explicit completed no-match.
+
+Published observations retain their original labels. To audit older Honeydet evidence, pass `--reinterpret-honeydet` to the comparison command and supply the original A/B and C run directories containing stdout and stderr logs. The command writes to a new output directory, records its interpretation mode and input CSV hashes, and leaves original observations intact. The processed CSVs alone lack the evidence needed for reclassification.
+
+## Validate the archived behavioural pilot
+
+The behavioural runner remains on the archive branch. The optional offline scorer uses the archived protocol's fixed schedule, five application slots in A/B, five static sites in C, two Flask session controls, twelve visitor slots and the planned edition-one bookmark. It expects 3,288 observations in the A/B trace (including session controls) and 60 in each C snapshot. New protocols need their own declared plan.
+
+```sh
+python score-behavioural-study.py /path/to/behavioural-ab /path/to/behavioural-c --output runs/BEHAVIOURAL_REVIEW
+python -m unittest discover -s tests
+```
+
+`completeness.json` lists missing, duplicate, unexpected and malformed rows per trace and records input hashes. If coverage is incomplete, the scorer exits nonzero and writes only the completeness report. A captured error response still occupies its slot and can count against correctness. If the observations are complete but cannot establish a consistent genuine reference, the report records the scoring error separately. Session rates remain conditional on eligible observations and describe the archived lab arrangement.
 
 Replace uppercase placeholders with the archive directories printed by the runners. The A/B and C runners share detector execution, rule preparation and result archiving in `fingerprint_runner.py`. On hosts that use `python3` for Python 3, substitute it in those commands. The generated `runs/` directories contain HTTP logs and are ignored by Git. Each runner owns its Compose project and shuts it down on exit. Run each command to completion before launching another with the same project. The Docker host must allow read-only bind mounts from this checkout. Archived image IDs describe the measured build; mutable base image tags and dependency resolution can affect a fresh build.
 

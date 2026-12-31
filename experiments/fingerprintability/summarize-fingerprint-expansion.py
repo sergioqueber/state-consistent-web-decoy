@@ -1,16 +1,17 @@
 """Generate the comparison table and archive for the lab's existing scorer."""
+import argparse
 import csv
 import json
-import sys
+import shutil
 from pathlib import Path
 
 SITES = ("reference", "aiohttp", "snare", "extended", "opencanary")
 PHASES = ("before", "middle", "restarted")
 LABELS = ("snare-lab-session-cookie", "opencanary-lab-http-redirect")
-TOKENS = {"matched": "M", "no_match": "–", "failed": "F", "prerequisite_absent": "P"}
+TOKENS = {"matched": "M", "no_match": "–", "inconclusive": "I", "failed": "F", "prerequisite_absent": "P"}
 
 
-def main(path):
+def main(path, output):
     with (path / "observations.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     index = {(r["tool"], r["rule"], r["phase"], r["site"], r["route"]): r for r in rows}
@@ -18,7 +19,7 @@ def main(path):
         raise ValueError("Duplicate observations")
     methods = sorted({(r["tool"], r["rule"]) for r in rows})
     table = ["Phase order is before publication / after publication / after restart.",
-             "M = match, – = completed without a match, F = failed, P = replay prerequisite absent.",
+             "M = match, – = confirmed negative, I = inconclusive, F = failed, P = replay prerequisite absent.",
              "", "| Tool and rule | Flask | aiohttp | Original SNARE | Extended SNARE | OpenCanary |",
              "|---|---|---|---|---|---|"]
     for tool, rule in methods:
@@ -41,7 +42,9 @@ def main(path):
         for rule in sorted({rule for rule, site in direct}):
             cells = [TOKENS[direct[rule, site]] for site in SITES]
             table.append("| " + " | ".join([rule, *cells]) + " |")
-    (path / "comparison.md").write_text("\n".join(table) + "\n", encoding="utf-8")
+    output.mkdir(parents=True)
+    (output / "source.json").write_text(json.dumps({"archive": str(path)}, indent=2), encoding="utf-8")
+    (output / "comparison.md").write_text("\n".join(table) + "\n", encoding="utf-8")
 
     hashes = json.loads((path / "metadata.json").read_text())["rule_sha256"]
     revision = "+".join(hashes[label + ".yaml"] for label in LABELS)
@@ -53,20 +56,30 @@ def main(path):
             results = [index["Nuclei", label, phase, site, "nginx"] for label in LABELS]
             failed = next((r for r in results if r["status"] == "failed"), None)
             if failed:
-                visits.append(dict(status="failed", raw=failed["log"], labels=[]))
+                log = Path(failed["log"]).name
+                shutil.copyfile(path / log, output / log)
+                visits.append(dict(status="failed", raw=log, labels=[]))
+                continue
+            if any(r["status"] not in ("matched", "no_match") for r in results):
+                # The lab verdict schema uses "missing" for an unavailable verdict.
+                visits.append(dict(status="missing", reason="inconclusive reference check", labels=[]))
                 continue
             reports = [(path / r["log"]).with_suffix(".jsonl").read_text() for r in results]
             combined = f"{phase}-{site}-reference-detectors.jsonl"
-            (path / combined).write_text("".join(reports), encoding="utf-8")
+            (output / combined).write_text("".join(reports), encoding="utf-8")
             visits.append(dict(status="completed", raw=combined))
         manifest.append(dict(tool="Nuclei", version="3.11.1", revision=revision,
                              settings="Two reference detectors, one fresh process per template and site per phase",
                              scenario=path.name, site=site, coverage="verified",
                              explicit_labels=expected, visits=visits))
-    with (path / "reviewed.jsonl").open("w", encoding="utf-8") as handle:
+    with (output / "reviewed.jsonl").open("w", encoding="utf-8") as handle:
         for record in manifest:
             print(json.dumps(record), file=handle)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--output", required=True, type=Path, help="new directory for the comparison")
+    args = parser.parse_args()
+    main(args.archive, args.output)
