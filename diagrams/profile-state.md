@@ -25,6 +25,8 @@ The publication profile starts a visitor on the first permitted reading-list ope
 
 TANNER reports the original visitor ID as sess_uuid and its own reporting segment as telemetry_session. Delivery retries may duplicate an observation. Replaying a historical observation has no effect on a reading list. The study waits up to 30 seconds for the outbox and records the remaining count at collection.
 
+The lab uses local clone fallback for the permanent /releases/1 bookmark. The homepage, moving release notes, and future /releases/2 remain declared publication routes. The fallback path shares session renewal, header handling and observation recording with the declared routes.
+
 The sensor database survives process restarts in the study container. Removing the container discards it. Upgrading a sensor from the earlier backend-owned reading-list design starts fresh visitor sessions because the old saved editions existed only in TANNER memory. Pending telemetry is retained.
 
 The reading-list route is an extended-only capability. Use it for functional and session-isolation checks. A fair blinded comparison of this interaction needs equivalent advertised functionality on the genuine control. The existing publication workload measures site history and does not exercise this route. Report detector verdicts independently.

@@ -1,11 +1,12 @@
 {
   "type": "snapshot-v1",
+  "application": "publication",
+  "fallback": "clone",
   "session_start": "session-route",
   "routes": {
     "/": "/index.html",
     "/index.html": "/index.html",
-    "/release-notes": "/release-notes",
-    "/releases/1": "/releases/1"
+    "/release-notes": "/release-notes"
   },
   "not_found": "/status_404",
   "edition_file": "/state/edition",
