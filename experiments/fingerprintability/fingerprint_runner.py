@@ -73,27 +73,57 @@ def archive(output, stem, result):
     (output / f"{stem}.stderr").write_text(result.stderr, encoding="utf-8")
 
 
+def parse_honeydet(stdout, stderr, returncode):
+    """Classify one allowlisted HTTP signature using Honeydet 1.9.2 output."""
+    log = re.sub(r"\x1b\[[0-9;]*m", "", stdout)
+    replies = re.findall(r"^\[Debug\] Full Response received: HTTP/\d\.\d (\d+)", log, re.M)
+    diagnostic = re.compile(
+        r"^\[Debug\] (?:Error (?:reading response|sending request)|Unable to (?:connect|reconnect)"
+        r"|Regex match error)|^\[Verbose\] [^\n]*\bunreachable=true\)",
+        re.M,
+    )
+    if returncode or diagnostic.search(log) or diagnostic.search(stderr):
+        return "failed", replies
+
+    # A transport reply and a process exit of zero do not imply a detector verdict.
+    # The pinned version may emit a fallback false object even on a failed probe.
+    if not replies or not log.strip():
+        return "inconclusive", replies
+    try:
+        report = json.loads(log.strip().splitlines()[-1])
+    except json.JSONDecodeError:
+        return "inconclusive", replies
+    if not isinstance(report, list) or len(report) != 1 or not isinstance(report[0], dict):
+        return "inconclusive", replies
+    verdict = report[0].get("IsHoneypot")
+    if verdict is True:
+        return "matched", replies
+    if verdict is False and re.search(
+        r"^\[Debug\] (?:Regex match result: false|Comparing string: Response contains Output\? false)$",
+        log, re.M,
+    ):
+        return "no_match", replies
+    return "inconclusive", replies
+
+
 def honey(output, rules, phase, site, route, signature, direct_ip, *, project=PROJECT, port=None):
     host = site if route == "nginx" else direct_ip
     network = "extended-backend" if route == "direct" and site == "extended" else "lab"
     stem = f"{phase}-{site}-{route}-honey-{signature}"
-    result = docker("run", "--rm", "--network", f"{project}_{network}",
-                    *mount(rules, "/rules"), HONEYDET, "honeydet",
-                    "-s", f"/rules/honey-{signature}.yaml", "-host", host,
-                    "-port", str(port or (80 if route == "nginx" else 8000)),
-                    "-b", "-sig-workers", "1", "-silent-probes", "0",
-                    "-timeout", "2", "-read-cap", "4", "-debug", "-r", "json", check=False)
+    try:
+        result = docker("run", "--rm", "--network", f"{project}_{network}",
+                        *mount(rules, "/rules"), HONEYDET, "honeydet",
+                        "-s", f"/rules/honey-{signature}.yaml", "-host", host,
+                        "-port", str(port or (80 if route == "nginx" else 8000)),
+                        "-b", "-sig-workers", "1", "-silent-probes", "0",
+                        "-timeout", "2", "-read-cap", "4", "-debug", "-r", "json", check=False)
+    except subprocess.TimeoutExpired as exc:
+        # TimeoutExpired carries bytes even in subprocess text mode.
+        stdout = (exc.stdout or b"").decode("utf-8", errors="replace")
+        stderr = (exc.stderr or b"").decode("utf-8", errors="replace")
+        result = subprocess.CompletedProcess(exc.cmd, 124, stdout, stderr + "\nHoneydet process timed out\n")
     archive(output, stem, result)
-    report = None
-    for line in reversed(result.stdout.splitlines()):
-        if line.startswith("[{") or line in ("null", "[]"):
-            report = json.loads(line)
-            break
-    replies = re.findall(r"Full Response received: HTTP/\d\.\d (\d+)", result.stdout)
-    matched = any(item.get("IsHoneypot") for item in (report or []))
-    error = re.search(r"Error (?:reading response|sending request)|Regex match error", result.stdout)
-    status = ("failed" if result.returncode or report is None or not replies or error
-              else "matched" if matched else "no_match")
+    status, replies = parse_honeydet(result.stdout, result.stderr, result.returncode)
     return dict(tool="Honeydet", rule=str(signature), phase=phase, site=site, route=route,
                 status=status, http=",".join(replies), exit=result.returncode, log=stem + ".stdout")
 
@@ -112,13 +142,17 @@ def nuclei(output, template, phase, site, route="nginx", *, project=PROJECT, url
     (output / f"{stem}.jsonl").write_text(result.stdout, encoding="utf-8")
     log = result.stderr
     replies = re.findall(r"(?m)^HTTP/\d\.\d (\d+)", log)
-    valid = (result.returncode == 0 and replies and
-             "Templates loaded for current scan: 1" in log and
-             not re.search(r"Could not execute request|\[ERR\]|\[FTL\]", log))
-    if rule in ("lab-session-cookie-replay", "lab-identical-missing-path-bodies") and len(replies) < 2:
+    required = 2 if rule in ("lab-session-cookie-replay", "lab-identical-missing-path-bodies") else 1
+    if result.returncode or re.search(r"Could not execute request|\[ERR\]|\[FTL\]", log):
         status = "failed"
+    elif len(replies) < required or "Templates loaded for current scan: 1" not in log:
+        status = "inconclusive"
+    elif result.stdout.strip():
+        status = "matched"
+    elif "No results found." in log:
+        status = "no_match"
     else:
-        status = ("failed" if not valid else "matched" if result.stdout.strip() else "no_match")
+        status = "inconclusive"
     return dict(tool="Nuclei", rule=rule, phase=phase, site=site, route=route, status=status,
                 http=",".join(replies), exit=result.returncode, log=stem + ".stderr")
 
