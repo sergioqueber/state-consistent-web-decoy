@@ -58,6 +58,9 @@ def write_report(bundle, started, finished, summary):
                     visitor, workflow = check.split("/", 1)
                     rows.append((phase, visitor, workflow, counts["passed"], counts["attempts"]))
             lines.extend(table(("Phase", "Visitor", "Workflow", "Passed", "Attempts"), rows))
+            rows = [(phase, v["requests"], v["new_ids"]) for phase, v in data["returning_session_ids"].items()]
+            lines.extend(table(("Phase", "Returning visitor requests", "New session IDs issued"), rows))
+            lines.extend(["A preserved session receives one ID and no new ones afterwards.", ""])
             continuity = data["session_continuity"]
             if continuity is not None:
                 lines.extend(table(("Session check", "Result"), [

@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from lab.refresh_study import returning_session_ids
 from lab.site import create_app
 from lab.study import reconcile
 from lab.verdicts import score
@@ -53,6 +54,15 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(result["coverage"], 1.0)
         self.assertEqual(result["anonymous_requests"], 1)
         self.assertIsNone(result["stable_returning_rate"])
+
+    def test_returning_session_ids_counts_only_first_issue(self):
+        rows = [dict(visitor="returning", phase="before"),
+                dict(visitor="returning", phase="before", issued_session_sha256="a"),
+                dict(visitor="returning", phase="after", issued_session_sha256="a"),
+                dict(visitor="returning", phase="after", issued_session_sha256="b"),
+                dict(visitor="fresh", phase="after", issued_session_sha256="c")]
+        self.assertEqual(returning_session_ids(rows),
+                         {"before": dict(requests=2, new_ids=1), "after": dict(requests=2, new_ids=1)})
 
     def test_detection_and_false_positive_denominators(self):
         generic = dict(status="completed", labels=["nginx"])

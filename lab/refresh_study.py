@@ -14,6 +14,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from http.cookiejar import CookieJar
+from http.cookies import SimpleCookie
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from uuid import uuid4
@@ -56,6 +57,12 @@ def probe(visitor, site, path, method="GET"):
             response = error
         with response:
             row["status"] = response.status
+            # Stock can keep same-named cookies on several paths, so read what was issued, not the jar.
+            cookies = SimpleCookie()
+            for header in response.headers.get_all("Set-Cookie", []):
+                cookies.load(header)
+            if "sess_uuid" in cookies:
+                row["issued_session_sha256"] = hashlib.sha256(cookies["sess_uuid"].value.encode()).hexdigest()
             body = response.read().decode("utf-8", errors="replace")
             if response.headers.get_content_type() == "application/json":
                 row["body"] = json.loads(body)
@@ -72,6 +79,20 @@ def probe(visitor, site, path, method="GET"):
 def correct(row, reference):
     return (row["status"] == reference["status"] == 200 and row["edition"] == reference["edition"]
             and row.get("paragraphs") == reference.get("paragraphs"))
+
+
+def returning_session_ids(requests):
+    seen, phases = set(), {}
+    for row in requests:
+        if row["visitor"] != "returning":
+            continue
+        counts = phases.setdefault(row["phase"], dict(requests=0, new_ids=0))
+        counts["requests"] += 1
+        issued = row.get("issued_session_sha256")
+        if issued and issued not in seen:
+            seen.add(issued)
+            counts["new_ids"] += 1
+    return phases
 
 
 def latency(rows):
@@ -222,6 +243,7 @@ def client(condition, scenario, output):
                 stale_moving_reads=stale if publish else None, moving_reads=moving_reads,
                 mixed_home_notes_rounds=mixed, interrupted_rounds_with_content_change=blocked_changes if publish else None,
                 workflows_by_phase=counts, session_continuity=continuity, distinct_visitor_sessions=isolation,
+                returning_session_ids=returning_session_ids(requests),
                 visitor_latency_by_phase={p: latency([r for r in requests if r["phase"] == p and r["visitor"] != "snapshot"])
                                           for p in ("before", "early", "late", "after")},
                 origin_traffic_delta=delta,
