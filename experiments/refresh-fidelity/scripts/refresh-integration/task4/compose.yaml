@@ -1,0 +1,79 @@
+services:
+  sensor:
+    image: ${TASK4_SENSOR}
+    pull_policy: never
+    environment:
+      SNARE_PROFILE: /fixture/profile.json
+      TASK4_TRACE: ${TASK4_TRACE:-0}
+    entrypoint: [python, /tools/sensor.py]
+    volumes:
+      - ${TASK4_TOOLS}:/tools:ro
+      - ${TASK4_RUN}/fixture:/fixture:ro
+    depends_on:
+      tanner: {condition: service_healthy}
+      origin: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:9000/health', timeout=1)"]
+      interval: 1s
+      timeout: 2s
+      retries: 20
+    cpus: 1
+    mem_limit: 384m
+  tanner:
+    image: ${TASK4_TANNER}
+    pull_policy: never
+    environment: {TANNER_PROFILE: /fixture/profile.json}
+    volumes:
+      - ${TASK4_RUN}/fixture:/fixture:ro
+      - event-log:/events
+    depends_on:
+      tanner-redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/version', timeout=1)"]
+      interval: 1s
+      timeout: 2s
+      retries: 20
+    cpus: 1
+    mem_limit: 384m
+  tanner-redis:
+    image: ${TASK4_REDIS}
+    pull_policy: never
+    command: [redis-server, --save, "", --appendonly, "no"]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 1s
+      timeout: 2s
+      retries: 20
+    cpus: 1
+    mem_limit: 256m
+  origin:
+    image: ${TASK4_STUDY}
+    pull_policy: never
+    user: "0:0"
+    entrypoint: [python, /tools/origin.py]
+    volumes:
+      - ${TASK4_TOOLS}:/tools:ro
+      - ${TASK4_RUN}/fixture:/fixture:ro
+      - ${TASK4_RUN}:/evidence
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/control', timeout=1)"]
+      interval: 1s
+      timeout: 2s
+      retries: 20
+    cpus: 1
+    mem_limit: 256m
+  client:
+    image: ${TASK4_STUDY}
+    pull_policy: never
+    user: "0:0"
+    entrypoint: [python, /tools/client.py]
+    volumes:
+      - ${TASK4_TOOLS}:/tools:ro
+      - ${TASK4_RUN}/fixture:/fixture:ro
+      - ${TASK4_RUN}:/evidence
+    cpus: 1
+    mem_limit: 256m
+networks:
+  default: {internal: true}
+volumes:
+  event-log:
