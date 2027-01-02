@@ -1,0 +1,165 @@
+{
+  "complete": true,
+  "plan": [
+    "cold-public",
+    "save",
+    "offline-public",
+    "offline-head",
+    "offline-session",
+    "expired-passive",
+    "recovered-head"
+  ],
+  "observed": 7,
+  "origin_unreachable": true,
+  "response_rows": [
+    {
+      "step": "cold-public",
+      "status": 200,
+      "body_bytes": 9,
+      "sha256": "b04e5ea201bb040cae53f693f6a38a3e00b62da6039ca248fecd59b7fc842894",
+      "etag": "\"stanner-9ea9fb7f7dea870611b90746cb6e5b93ee8feced942b4c8d3ef4da7fe7241c88\"",
+      "cache_control": "no-cache",
+      "content_length": "9",
+      "cookie": false
+    },
+    {
+      "step": "save",
+      "status": 200,
+      "body_bytes": 20,
+      "sha256": "60a89862207f973314e0b7bfda0c09fc322aaed0dcb653ea499ffd8e0a007e1e",
+      "etag": null,
+      "cache_control": "no-store",
+      "content_length": "20",
+      "cookie": true
+    },
+    {
+      "step": "offline-public",
+      "status": 200,
+      "body_bytes": 9,
+      "sha256": "b04e5ea201bb040cae53f693f6a38a3e00b62da6039ca248fecd59b7fc842894",
+      "etag": "\"stanner-9ea9fb7f7dea870611b90746cb6e5b93ee8feced942b4c8d3ef4da7fe7241c88\"",
+      "cache_control": "no-cache",
+      "content_length": "9",
+      "cookie": false
+    },
+    {
+      "step": "offline-head",
+      "status": 304,
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "etag": "\"stanner-9ea9fb7f7dea870611b90746cb6e5b93ee8feced942b4c8d3ef4da7fe7241c88\"",
+      "cache_control": "no-cache",
+      "content_length": null,
+      "cookie": false
+    },
+    {
+      "step": "offline-session",
+      "status": 200,
+      "body_bytes": 20,
+      "sha256": "60a89862207f973314e0b7bfda0c09fc322aaed0dcb653ea499ffd8e0a007e1e",
+      "etag": null,
+      "cache_control": "no-store",
+      "content_length": "20",
+      "cookie": true
+    },
+    {
+      "step": "expired-passive",
+      "status": 304,
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "etag": "\"stanner-9ea9fb7f7dea870611b90746cb6e5b93ee8feced942b4c8d3ef4da7fe7241c88\"",
+      "cache_control": "no-cache",
+      "content_length": null,
+      "cookie": false
+    },
+    {
+      "step": "recovered-head",
+      "status": 304,
+      "body_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "etag": "\"stanner-9ea9fb7f7dea870611b90746cb6e5b93ee8feced942b4c8d3ef4da7fe7241c88\"",
+      "cache_control": "no-cache",
+      "content_length": null,
+      "cookie": false
+    }
+  ],
+  "origin_requests": [
+    {
+      "target": "/asset",
+      "validator": null,
+      "status": 200
+    },
+    {
+      "target": "/asset",
+      "validator": "\"origin-revision-two\"",
+      "status": 304
+    }
+  ],
+  "events": [
+    {
+      "path": "/asset",
+      "status": 200,
+      "anonymous": true,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": "/asset"
+    },
+    {
+      "path": "/saved",
+      "status": 200,
+      "anonymous": null,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": null
+    },
+    {
+      "path": "/asset",
+      "status": 200,
+      "anonymous": null,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": "/asset"
+    },
+    {
+      "path": "/asset",
+      "status": 304,
+      "anonymous": null,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": "/asset"
+    },
+    {
+      "path": "/saved",
+      "status": 200,
+      "anonymous": null,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": null
+    },
+    {
+      "path": "/asset",
+      "status": 304,
+      "anonymous": true,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": "/asset"
+    },
+    {
+      "path": "/asset",
+      "status": 304,
+      "anonymous": true,
+      "snapshot_generation": 2,
+      "publication_edition": 2,
+      "origin_revision": "2",
+      "refresh_resource": "/asset"
+    }
+  ],
+  "source_commit": "716aa0713d5affa1c3120ff7643438d4e7c06c9d",
+  "image": "sha256:d68b35f390c82f796cfc2a28986f93223fbf3cb06f4d3e449e4347e5bf00404e"
+}

@@ -1,0 +1,721 @@
+{
+  "clone_baseline": {
+    "raw_directory": "targeted-clone-y2atint8",
+    "observations": 49,
+    "sha256": {
+      "requests.jsonl": "fd5f32bdd2a9d5f9ddbe02854e2647337aed2ff457d6a4afb953aef72dfcac2f",
+      "completeness.json": "1b61c57511d90be9a44cdad7775226b3263d267c123e49f5435bbc6b2d7746d2",
+      "provenance.json": "9b8a78ee3672e541dacb757ead9cf0ea2282b4b7cd7598ccc3815993e0bd894f"
+    },
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+          "dirty": false
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended": {
+          "image_id": "sha256:1faaea1b5320a6c32a605ce1a7dc8d3f5d12079fdf035fc08e393288f4540daf",
+          "repository": "snare-extended",
+          "running_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+          "checkout_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        }
+      }
+    }
+  },
+  "clone_candidate": {
+    "raw_directory": "targeted-clone-lmjuh5j6",
+    "observations": 49,
+    "sha256": {
+      "requests.jsonl": "beb41ba13862787880bb19a463b8001539a75f7cc96b11f5e9bb4b03c9686ce4",
+      "completeness.json": "1b61c57511d90be9a44cdad7775226b3263d267c123e49f5435bbc6b2d7746d2",
+      "provenance.json": "1c44c85da86ce1034711e387a49a6bce0f42789803b6791bed4588da59170cdf"
+    },
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended": {
+          "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+          "repository": "snare-extended",
+          "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "checkout_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        }
+      }
+    }
+  },
+  "clone_control_observations_unchanged": 33,
+  "clone_candidate_changes": [
+    {
+      "step": "get-/only-slash/",
+      "before": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      },
+      "after": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      }
+    }
+  ],
+  "selected_matrix": [
+    {
+      "path": "/only-slash/",
+      "genuine": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      }
+    },
+    {
+      "path": "/only-slash",
+      "genuine": {
+        "execution": "completed",
+        "status": 308,
+        "media_type": "text/html; charset=utf-8",
+        "location": "http://reference-fixture:8000/only-slash/",
+        "body_sha256": "d152f9ecab924f90e627678c65be3ad0cf969dff155dee62bb82f854bf6f1ac4",
+        "visible_text": "Redirecting... Redirecting... You should be redirected automatically to the target URL: http://reference-fixture:8000/only-slash/ . If not, click the link."
+      },
+      "original": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 404,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87",
+        "visible_text": "Missing resource No such resource"
+      }
+    },
+    {
+      "path": "/directory/",
+      "genuine": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      }
+    },
+    {
+      "path": "/directory",
+      "genuine": {
+        "execution": "completed",
+        "status": 308,
+        "media_type": "text/html; charset=utf-8",
+        "location": "http://reference-fixture:8000/directory/",
+        "body_sha256": "52207b30d3236a68d2c3b96efff9a36c8f198c50bd3a4e6e4b13691515ce29bb",
+        "visible_text": "Redirecting... Redirecting... You should be redirected automatically to the target URL: http://reference-fixture:8000/directory/ . If not, click the link."
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721",
+        "visible_text": "Directory resource"
+      }
+    },
+    {
+      "path": "/colors?shade=red",
+      "genuine": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634",
+        "visible_text": "Color red"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634",
+        "visible_text": "Color red"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634",
+        "visible_text": "Color red"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634",
+        "visible_text": "Color red"
+      }
+    },
+    {
+      "path": "/colors?shade=blue",
+      "genuine": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103",
+        "visible_text": "Color blue"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103",
+        "visible_text": "Color blue"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103",
+        "visible_text": "Color blue"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103",
+        "visible_text": "Color blue"
+      }
+    },
+    {
+      "path": "/colors?shade=green",
+      "genuine": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "4ec9c71f026f16525df4d0481daf1ac5e513589f26c00edc9168f1fb9c74ae18",
+        "visible_text": "Color green"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130",
+        "visible_text": "Color default"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130",
+        "visible_text": "Color default"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130",
+        "visible_text": "Color default"
+      }
+    },
+    {
+      "path": "/accepted",
+      "genuine": {
+        "execution": "completed",
+        "status": 202,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13",
+        "visible_text": "Accepted reference response"
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13",
+        "visible_text": "Accepted reference response"
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13",
+        "visible_text": "Accepted reference response"
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/html; charset=utf-8",
+        "location": null,
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13",
+        "visible_text": "Accepted reference response"
+      }
+    },
+    {
+      "path": "/go",
+      "genuine": {
+        "execution": "completed",
+        "status": 302,
+        "media_type": "text/html; charset=utf-8",
+        "location": "/asset.txt",
+        "body_sha256": "09bcc9bed70d4394d54f17433adc4bbcec66a1350271256e6e3daedc2ffce9f5",
+        "visible_text": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /asset.txt . If not, click the link."
+      },
+      "original": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/plain",
+        "location": null,
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378",
+        "visible_text": ""
+      },
+      "stanner_baseline": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/plain",
+        "location": null,
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378",
+        "visible_text": ""
+      },
+      "stanner_candidate": {
+        "execution": "completed",
+        "status": 200,
+        "media_type": "text/plain",
+        "location": null,
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378",
+        "visible_text": ""
+      }
+    }
+  ],
+  "profile_candidate": {
+    "raw_directory": "targeted-profile-4lbyq9aq",
+    "observations": 22,
+    "sha256": {
+      "requests.jsonl": "f1e8d80139516d7c4e62b1a05d583b332d0b4edff69b2d79a83d76a12b294507",
+      "completeness.json": "afe5a0b9418fd8af3983f9009aec408b7e25a4426a67e7d6681aa9da700e48dc",
+      "provenance.json": "c24a8efa019bcf36a07532c8b1613abf570282ed74b0baa3e19f369215ce984a"
+    },
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended-app": {
+          "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+          "repository": "snare-extended",
+          "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "checkout_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        }
+      }
+    },
+    "telemetry_pending": 0,
+    "telemetry_drained": true,
+    "observed_profile_actions": {
+      "preview": {
+        "text": "field-guide",
+        "publication_edition": 1,
+        "saved_edition": null
+      },
+      "returning-selection": {
+        "saved_edition": 1
+      },
+      "independent-selection": {
+        "saved_edition": null
+      },
+      "after-restart": {
+        "saved_edition": 1
+      }
+    }
+  },
+  "publication_candidate": {
+    "raw_directory": "observation-http-szuk9ibp",
+    "observations": 480,
+    "sha256": {
+      "observations.jsonl": "510d19d3e0ce63bb5d8e59f1479972f1fbc88a37167e63302cecbcdef8dc0766",
+      "completeness.json": "a11a2e1c2d66fbedd0ca49cd0c6abb241d0cd8d72cb21b3db21fc02cbd90f0a1",
+      "ab/provenance.json": "df1f89354e66656581bb05ecd460b825ca65a3dc7ae347c3f60dac72262e6f04"
+    },
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended-app": {
+          "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+          "repository": "snare-extended",
+          "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "checkout_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        }
+      }
+    },
+    "c_provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended": {
+          "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+          "repository": "snare-extended",
+          "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "checkout_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        }
+      }
+    },
+    "execution_counts": {
+      "completed": 480
+    },
+    "comparison_counts": {
+      "consistent": 84,
+      "observed": 160,
+      "inconclusive": 12,
+      "inconsistent": 4,
+      "inapplicable": 20
+    },
+    "baseline_outcome_comparison": {
+      "archive": "observation-http-xtn67wq9",
+      "baseline_sha256": "c2adaf9afc732c636e155fabb3b98e4f05a74d9e75bcc11f7c541a4c10ba023e",
+      "candidate_sha256": "88004ca5a882325f8ab276ec22336d0df0eee7ef84a2e322f572b02428902dcb",
+      "identical_outcomes": 280
+    }
+  }
+}

@@ -1,0 +1,1277 @@
+{
+  "clone_runs": {
+    "sergio": {
+      "raw_directory": "response-clone-428b7ce6a162",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "provenance": {
+        "sources": {
+          "state-consistent-web-decoy": {
+            "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+            "dirty": false
+          },
+          "snare": {
+            "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+            "dirty": false
+          },
+          "snare-extended": {
+            "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+            "dirty": true
+          },
+          "tanner": {
+            "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+            "dirty": false
+          },
+          "tanner-extended": {
+            "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+            "dirty": false
+          },
+          "opencanary": {
+            "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+            "dirty": false
+          }
+        },
+        "services": {
+          "client-one": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "client-two": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "extended": {
+            "image_id": "sha256:1faaea1b5320a6c32a605ce1a7dc8d3f5d12079fdf035fc08e393288f4540daf",
+            "repository": "snare-extended",
+            "running_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+            "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "extended-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          },
+          "extended-tanner": {
+            "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+            "repository": "tanner-extended",
+            "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "reference-fixture": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "snare": {
+            "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+            "repository": "snare",
+            "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner": {
+            "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+            "repository": "tanner",
+            "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          }
+        },
+        "warnings": [
+          "extended: deployed Python source differs from checkout"
+        ]
+      },
+      "inputs": {
+        "image_prefix": "fingerprint-expansion-images",
+        "fixture_sha256": {
+          "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+          "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+          "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+          "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+          "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+          "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+        },
+        "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+      },
+      "storage": {
+        "capture_entries": 14,
+        "body_bytes": 842,
+        "metadata_bytes": 2038
+      },
+      "elapsed": {
+        "wall_seconds_including_container_startup": 3.2200800999999046
+      },
+      "archive_hashes": {
+        "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+        "requests.jsonl": "6bcf8385e11a8c69f51296750f47f77f9b6582a148f5efc1dfc29b8f381a4852",
+        "events.json": "32ab8a45368469b5a7381b34b981ee3cb98c2fdff3851ff42d213bca3676200d",
+        "extended-cloner.stdout": "bf8248168671b5213dc18419da3a3915f11584667a51163b8c69c27fd49df3f6"
+      },
+      "captured_statuses": {
+        "/accepted": null,
+        "/asset.txt": null,
+        "/colors": null,
+        "/colors?shade=blue": null,
+        "/colors?shade=red": null,
+        "/directory": null,
+        "/directory/": null,
+        "/form": null,
+        "/go": null,
+        "/index.html": null,
+        "/missing-item": null,
+        "/only-slash": null,
+        "/only-slash/": null,
+        "/status_404": null
+      }
+    },
+    "task1": {
+      "raw_directory": "response-clone-ed006a5ef4d6",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "provenance": {
+        "sources": {
+          "state-consistent-web-decoy": {
+            "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+            "dirty": false
+          },
+          "snare": {
+            "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+            "dirty": false
+          },
+          "snare-extended": {
+            "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+            "dirty": true
+          },
+          "tanner": {
+            "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+            "dirty": false
+          },
+          "tanner-extended": {
+            "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+            "dirty": false
+          },
+          "opencanary": {
+            "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+            "dirty": false
+          }
+        },
+        "services": {
+          "client-one": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "client-two": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "extended": {
+            "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+            "repository": "snare-extended",
+            "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+            "checkout_python_sha256": "dc6202bafea3e4607d72abcef9567e0957b25a7efa8e509ed249817f25c764c3",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "extended-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          },
+          "extended-tanner": {
+            "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+            "repository": "tanner-extended",
+            "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "reference-fixture": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "snare": {
+            "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+            "repository": "snare",
+            "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner": {
+            "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+            "repository": "tanner",
+            "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          }
+        },
+        "warnings": [
+          "extended: deployed Python source differs from checkout"
+        ]
+      },
+      "inputs": {
+        "image_prefix": "fidelity-final",
+        "fixture_sha256": {
+          "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+          "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+          "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+          "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+          "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+          "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+        },
+        "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+      },
+      "storage": {
+        "capture_entries": 14,
+        "body_bytes": 842,
+        "metadata_bytes": 2028
+      },
+      "elapsed": {
+        "wall_seconds_including_container_startup": 1.6339514999999665
+      },
+      "archive_hashes": {
+        "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+        "requests.jsonl": "56d68e0760179aa5e703e108fd8a3ba888b536ca870912ad0880882964ec998e",
+        "events.json": "8ea85906cdfb3f1bdebac59c49fe86754054caf59acc9272c76f1190da63226f",
+        "extended-cloner.stdout": "47b5da3891de8fbe937b2d99432838b9cdbdcf7de715fd4a352e818fd776414c"
+      },
+      "captured_statuses": {
+        "/": null,
+        "/accepted": null,
+        "/asset.txt": null,
+        "/colors": null,
+        "/colors?shade=blue": null,
+        "/colors?shade=red": null,
+        "/directory": null,
+        "/directory/": null,
+        "/form": null,
+        "/go": null,
+        "/missing-item": null,
+        "/only-slash": null,
+        "/only-slash/": null,
+        "/status_404": null
+      }
+    },
+    "task2": {
+      "raw_directory": "response-clone-1e7c46e2f1f6",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "provenance": {
+        "sources": {
+          "state-consistent-web-decoy": {
+            "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+            "dirty": false
+          },
+          "snare": {
+            "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+            "dirty": false
+          },
+          "snare-extended": {
+            "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+            "dirty": true
+          },
+          "tanner": {
+            "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+            "dirty": false
+          },
+          "tanner-extended": {
+            "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+            "dirty": false
+          },
+          "opencanary": {
+            "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+            "dirty": false
+          }
+        },
+        "services": {
+          "client-one": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "client-two": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "extended": {
+            "image_id": "sha256:c718f2046931bcd11e21150f9f4393039d3aa5a8a117c9f953022c2121d83e81",
+            "repository": "snare-extended",
+            "running_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+            "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "extended-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          },
+          "extended-tanner": {
+            "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+            "repository": "tanner-extended",
+            "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "reference-fixture": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "snare": {
+            "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+            "repository": "snare",
+            "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner": {
+            "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+            "repository": "tanner",
+            "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          }
+        },
+        "warnings": []
+      },
+      "inputs": {
+        "image_prefix": "fidelity-task2",
+        "fixture_sha256": {
+          "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+          "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+          "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+          "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+          "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+          "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+        },
+        "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+      },
+      "storage": {
+        "capture_entries": 14,
+        "body_bytes": 774,
+        "metadata_bytes": 2311
+      },
+      "elapsed": {
+        "wall_seconds_including_container_startup": 3.081081999989692
+      },
+      "archive_hashes": {
+        "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+        "requests.jsonl": "6e8d1b46cd2fa2e0e7a818385d2b13cb0a6a709b8b405dde0b197f7053583d9c",
+        "events.json": "226be1900ec5563cca87fbdddfde65fb01c16abea37767ea5d316620f5a76133",
+        "extended-cloner.stdout": "220a86c1648afa5278286f4ebafdb191e7fdf668399391dd3496df97f998836b"
+      },
+      "captured_statuses": {
+        "/": 200,
+        "/accepted": 202,
+        "/asset.txt": 200,
+        "/colors": 200,
+        "/colors?shade=blue": 200,
+        "/colors?shade=red": 200,
+        "/directory": 308,
+        "/directory/": 200,
+        "/form": 200,
+        "/go": 302,
+        "/missing-item": 404,
+        "/only-slash": 308,
+        "/only-slash/": 200,
+        "/status_404": 404
+      }
+    }
+  },
+  "responses": {
+    "get-/": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "aab9684e880b44fb1f76efbb83e6c197cb2a571c42a52d0641760b8f448612f9"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "aab9684e880b44fb1f76efbb83e6c197cb2a571c42a52d0641760b8f448612f9"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "aab9684e880b44fb1f76efbb83e6c197cb2a571c42a52d0641760b8f448612f9"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "aab9684e880b44fb1f76efbb83e6c197cb2a571c42a52d0641760b8f448612f9"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "aab9684e880b44fb1f76efbb83e6c197cb2a571c42a52d0641760b8f448612f9"
+      }
+    },
+    "get-/only-slash/": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      }
+    },
+    "get-/only-slash": {
+      "genuine": {
+        "status": 308,
+        "location": "http://reference-fixture:8000/only-slash/",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "d152f9ecab924f90e627678c65be3ad0cf969dff155dee62bb82f854bf6f1ac4"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task2": {
+        "status": 308,
+        "location": "/only-slash/",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "get-/directory/": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      }
+    },
+    "get-/directory": {
+      "genuine": {
+        "status": 308,
+        "location": "http://reference-fixture:8000/directory/",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "52207b30d3236a68d2c3b96efff9a36c8f198c50bd3a4e6e4b13691515ce29bb"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+      },
+      "task2": {
+        "status": 308,
+        "location": "/directory/",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "get-/colors": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      }
+    },
+    "get-/colors?shade=red": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+      }
+    },
+    "get-/colors?shade=blue": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+      }
+    },
+    "get-/colors?shade=green": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "4ec9c71f026f16525df4d0481daf1ac5e513589f26c00edc9168f1fb9c74ae18"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+      }
+    },
+    "get-/asset.txt": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      }
+    },
+    "get-/accepted": {
+      "genuine": {
+        "status": 202,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+      },
+      "task2": {
+        "status": 202,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+      }
+    },
+    "get-/go": {
+      "genuine": {
+        "status": 302,
+        "location": "/asset.txt",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "09bcc9bed70d4394d54f17433adc4bbcec66a1350271256e6e3daedc2ffce9f5"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/plain",
+        "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+      },
+      "task2": {
+        "status": 302,
+        "location": "/asset.txt",
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "get-/missing-item": {
+      "genuine": {
+        "status": 404,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "5533573694bd170474b045fb31c5e6b75b181f3211eb664b1d145874b259484c"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6f5e574c4d3c17b89f27a009da57938eb6d8be42f0fdb7d823431a3dcecef443"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6f5e574c4d3c17b89f27a009da57938eb6d8be42f0fdb7d823431a3dcecef443"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6f5e574c4d3c17b89f27a009da57938eb6d8be42f0fdb7d823431a3dcecef443"
+      },
+      "task2": {
+        "status": 404,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "6f5e574c4d3c17b89f27a009da57938eb6d8be42f0fdb7d823431a3dcecef443"
+      }
+    },
+    "get-/form": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "0b3c7c37f21b9165e9fc52172ad3f8a3f9200c348e63ad22be94c647001bc281"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      }
+    },
+    "urlencoded": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "application/json",
+        "body_sha256": "af571ece4c2dabb79cc826a29f362d99f498d32521a9dcc4d399fec3e17b1fc5"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      }
+    },
+    "multipart-text": {
+      "genuine": {
+        "status": 200,
+        "location": null,
+        "media_type": "application/json",
+        "body_sha256": "af571ece4c2dabb79cc826a29f362d99f498d32521a9dcc4d399fec3e17b1fc5"
+      },
+      "original": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "sergio": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task1": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      },
+      "task2": {
+        "status": 200,
+        "location": null,
+        "media_type": "text/html; charset=utf-8",
+        "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+      }
+    }
+  },
+  "task2_legacy_telemetry": {
+    "get-/": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/only-slash/": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/only-slash": {
+      "status": 308,
+      "basis": "capture_candidate"
+    },
+    "get-/directory/": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/directory": {
+      "status": 308,
+      "basis": "capture_candidate"
+    },
+    "get-/colors": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/colors?shade=red": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/colors?shade=blue": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/colors?shade=green": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/asset.txt": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "get-/accepted": {
+      "status": 202,
+      "basis": "capture_candidate"
+    },
+    "get-/go": {
+      "status": 302,
+      "basis": "capture_candidate"
+    },
+    "get-/missing-item": {
+      "status": 404,
+      "basis": "capture_candidate"
+    },
+    "get-/form": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "urlencoded": {
+      "status": 200,
+      "basis": "capture_candidate"
+    },
+    "multipart-text": {
+      "status": 200,
+      "basis": "capture_candidate"
+    }
+  },
+  "profile": {
+    "raw_directory": "targeted-profile-8i67adfn",
+    "coverage": {
+      "complete": true,
+      "planned": 22,
+      "observed": 22,
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "invalid": [],
+      "telemetry_collected": true,
+      "telemetry_pending": 0,
+      "telemetry_drained": true
+    },
+    "evidence_sha256": "92b18f5d6e768b73852a7b81536e61b8b2a70324775d1d2bf58cbf56619dae7d",
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "client-one": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "client-two": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "extended-app": {
+          "image_id": "sha256:c718f2046931bcd11e21150f9f4393039d3aa5a8a117c9f953022c2121d83e81",
+          "repository": "snare-extended",
+          "running_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "reference-fixture": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "publication": {
+    "raw_directory": "observation-http-5c2dimnc",
+    "baseline_directory": "observation-http-szuk9ibp",
+    "planned": 480,
+    "observed": 480,
+    "execution_counts": {
+      "completed": 480
+    },
+    "comparison_counts": {
+      "consistent": 84,
+      "observed": 160,
+      "inconclusive": 12,
+      "inconsistent": 4,
+      "inapplicable": 20
+    },
+    "per_check_outcomes_unchanged": true,
+    "baseline_comparisons_sha256": "88004ca5a882325f8ab276ec22336d0df0eee7ef84a2e322f572b02428902dcb",
+    "comparisons_sha256": "0ea5ae49b77b2c29d3181d873c340ddba906b7c3c4473bd99cb2f64d275834a7",
+    "ab_provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "aiohttp": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "aiohttp-app": {
+          "image_id": "sha256:30cc84581a2685febe3d37fad4f838af450647ed5c692edbeff3c2de72aa5c71"
+        },
+        "extended": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "extended-app": {
+          "image_id": "sha256:c718f2046931bcd11e21150f9f4393039d3aa5a8a117c9f953022c2121d83e81",
+          "repository": "snare-extended",
+          "running_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "opencanary": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "opencanary-app": {
+          "image_id": "sha256:97a11c50fb27e6a7608b9c587196cdccebcf0aef79d17ddb14f67cd9ec019035"
+        },
+        "reference": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "reference-app": {
+          "image_id": "sha256:c091250bb6db5474e809d80ec06966c3966b812c406ee7571218e7f6856431d7"
+        },
+        "snare": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    },
+    "c_provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "865f6d9bd6b5a6967effb5ef55a75960246b8957",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "apache-control": {
+          "image_id": "sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34"
+        },
+        "extended": {
+          "image_id": "sha256:c718f2046931bcd11e21150f9f4393039d3aa5a8a117c9f953022c2121d83e81",
+          "repository": "snare-extended",
+          "running_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "nginx-control": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "opencanary": {
+          "image_id": "sha256:97a11c50fb27e6a7608b9c587196cdccebcf0aef79d17ddb14f67cd9ec019035"
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    }
+  }
+}

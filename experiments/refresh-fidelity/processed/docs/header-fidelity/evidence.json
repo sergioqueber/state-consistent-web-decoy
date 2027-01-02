@@ -1,0 +1,2117 @@
+{
+  "wire_comparison": {
+    "task3": {
+      "observed": 8,
+      "planned": [
+        [
+          "GET",
+          "/asset"
+        ],
+        [
+          "GET",
+          "/gzip"
+        ],
+        [
+          "GET",
+          "/nominated"
+        ],
+        [
+          "GET",
+          "/error"
+        ],
+        [
+          "GET",
+          "/empty"
+        ],
+        [
+          "GET",
+          "/go"
+        ],
+        [
+          "HEAD",
+          "/gzip"
+        ],
+        [
+          "HEAD",
+          "/asset"
+        ]
+      ],
+      "manifest_bytes": 1840,
+      "wire_sha256": "ebc64cf08dee7dd387af83c0efcafc576f22f331ccd991140efc48ebdb7c1a28",
+      "manifest_header_names": {
+        "/": [
+          "Content-Type",
+          "Server"
+        ],
+        "/status_404": [
+          "Content-Type",
+          "Server"
+        ],
+        "/asset": [
+          "Content-Type",
+          "Content-Disposition",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Server"
+        ],
+        "/gzip": [
+          "Content-Type",
+          "Content-Language",
+          "Content-Language",
+          "Server",
+          "Last-Modified",
+          "Vary",
+          "Set-Cookie",
+          "WWW-Authenticate",
+          "X-Fixture-Internal",
+          "Access-Control-Allow-Origin"
+        ],
+        "/nominated": [
+          "Content-Language",
+          "X-Fixture-Internal",
+          "Content-Type",
+          "Server"
+        ],
+        "/error": [
+          "Content-Type",
+          "Server"
+        ],
+        "/empty": [
+          "Content-Language",
+          "Server"
+        ],
+        "/go": [
+          "Server",
+          "Location"
+        ]
+      },
+      "genuine": [
+        {
+          "method": "GET",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 9,
+          "body_sha256": "165c8289c6132b3578c89a53594eea75adf281df5085499381c2e3c4667d6fc2"
+        },
+        {
+          "method": "GET",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "content-language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Date",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Content-Encoding",
+              "gzip"
+            ],
+            [
+              "Cache-Control",
+              "public, max-age=60"
+            ],
+            [
+              "ETag",
+              "\"fixture\""
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Expires",
+              "Sat, 01 Jan 2050 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "81"
+            ]
+          ],
+          "body_length": 81,
+          "body_sha256": "a6fd9497f32de0d62f8c899baf81274de5d47956d95f1b8d65068bf12c926208"
+        },
+        {
+          "method": "GET",
+          "path": "/nominated",
+          "status": 200,
+          "headers": [
+            [
+              "Connection",
+              "Content-Language, X-Fixture-Internal"
+            ],
+            [
+              "Content-Language",
+              "fr"
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Content-Length",
+              "10"
+            ],
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 10,
+          "body_sha256": "fc5d6641e893d4bb6d436be957abc7aa59eb5b3a53498beefc6e4d86ad42c598"
+        },
+        {
+          "method": "GET",
+          "path": "/error",
+          "status": 404,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html"
+            ],
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 21,
+          "body_sha256": "f36f0a0a50606377402533c98a4aa80f33dc00ba4142108b0a00aac5cbc2c372"
+        },
+        {
+          "method": "GET",
+          "path": "/empty",
+          "status": 204,
+          "headers": [
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/go",
+          "status": 308,
+          "headers": [
+            [
+              "Location",
+              "/asset"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "content-language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Date",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Content-Encoding",
+              "gzip"
+            ],
+            [
+              "Cache-Control",
+              "public, max-age=60"
+            ],
+            [
+              "ETag",
+              "\"fixture\""
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Expires",
+              "Sat, 01 Jan 2050 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "81"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "replay": [
+        {
+          "method": "GET",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 9,
+          "body_sha256": "165c8289c6132b3578c89a53594eea75adf281df5085499381c2e3c4667d6fc2"
+        },
+        {
+          "method": "GET",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Content-Language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "45"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 45,
+          "body_sha256": "4aa959a627f596a900b93a427c4f43ba59af6bf87d2c8baedb564e33786df835"
+        },
+        {
+          "method": "GET",
+          "path": "/nominated",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Language",
+              "fr"
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "10"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 10,
+          "body_sha256": "fc5d6641e893d4bb6d436be957abc7aa59eb5b3a53498beefc6e4d86ad42c598"
+        },
+        {
+          "method": "GET",
+          "path": "/error",
+          "status": 404,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 21,
+          "body_sha256": "f36f0a0a50606377402533c98a4aa80f33dc00ba4142108b0a00aac5cbc2c372"
+        },
+        {
+          "method": "GET",
+          "path": "/empty",
+          "status": 204,
+          "headers": [
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/go",
+          "status": 308,
+          "headers": [
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Location",
+              "/asset"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Content-Language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "45"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 15:51:12 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "task4": {
+      "observed": 8,
+      "planned": [
+        [
+          "GET",
+          "/asset"
+        ],
+        [
+          "GET",
+          "/gzip"
+        ],
+        [
+          "GET",
+          "/nominated"
+        ],
+        [
+          "GET",
+          "/error"
+        ],
+        [
+          "GET",
+          "/empty"
+        ],
+        [
+          "GET",
+          "/go"
+        ],
+        [
+          "HEAD",
+          "/gzip"
+        ],
+        [
+          "HEAD",
+          "/asset"
+        ]
+      ],
+      "manifest_bytes": 1502,
+      "wire_sha256": "1a5dc2264bc967e66df6fcdf0d562875c5f7ff1318388df2b5a0120361bd50bb",
+      "manifest_header_names": {
+        "/": [
+          "Content-Type",
+          "Server"
+        ],
+        "/status_404": [
+          "Content-Type",
+          "Server"
+        ],
+        "/asset": [
+          "Content-Type",
+          "Content-Disposition",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Server"
+        ],
+        "/gzip": [
+          "Content-Type",
+          "Content-Language",
+          "Content-Language",
+          "Server"
+        ],
+        "/nominated": [
+          "Content-Type",
+          "Server"
+        ],
+        "/error": [
+          "Content-Type",
+          "Server"
+        ],
+        "/empty": [
+          "Content-Language",
+          "Server"
+        ],
+        "/go": [
+          "Server",
+          "Location"
+        ]
+      },
+      "genuine": [
+        {
+          "method": "GET",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 9,
+          "body_sha256": "165c8289c6132b3578c89a53594eea75adf281df5085499381c2e3c4667d6fc2"
+        },
+        {
+          "method": "GET",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "content-language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Date",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Content-Encoding",
+              "gzip"
+            ],
+            [
+              "Cache-Control",
+              "public, max-age=60"
+            ],
+            [
+              "ETag",
+              "\"fixture\""
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Expires",
+              "Sat, 01 Jan 2050 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "81"
+            ]
+          ],
+          "body_length": 81,
+          "body_sha256": "d3e0fc2edb831affcba37b08e60c8ebf92ebf9b6649b261d623549f42861f9d4"
+        },
+        {
+          "method": "GET",
+          "path": "/nominated",
+          "status": 200,
+          "headers": [
+            [
+              "Connection",
+              "Content-Language, X-Fixture-Internal"
+            ],
+            [
+              "Content-Language",
+              "fr"
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Content-Length",
+              "10"
+            ],
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 10,
+          "body_sha256": "fc5d6641e893d4bb6d436be957abc7aa59eb5b3a53498beefc6e4d86ad42c598"
+        },
+        {
+          "method": "GET",
+          "path": "/error",
+          "status": 404,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html"
+            ],
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 21,
+          "body_sha256": "f36f0a0a50606377402533c98a4aa80f33dc00ba4142108b0a00aac5cbc2c372"
+        },
+        {
+          "method": "GET",
+          "path": "/empty",
+          "status": 204,
+          "headers": [
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/go",
+          "status": 308,
+          "headers": [
+            [
+              "Location",
+              "/asset"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "content-language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Date",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Content-Encoding",
+              "gzip"
+            ],
+            [
+              "Cache-Control",
+              "public, max-age=60"
+            ],
+            [
+              "ETag",
+              "\"fixture\""
+            ],
+            [
+              "Last-Modified",
+              "Sat, 01 Jan 2000 00:00:00 GMT"
+            ],
+            [
+              "Expires",
+              "Sat, 01 Jan 2050 00:00:00 GMT"
+            ],
+            [
+              "Vary",
+              "Accept-Encoding"
+            ],
+            [
+              "Set-Cookie",
+              "fixture-cookie=<redacted>"
+            ],
+            [
+              "WWW-Authenticate",
+              "Basic realm=\"synthetic\""
+            ],
+            [
+              "X-Fixture-Internal",
+              "synthetic"
+            ],
+            [
+              "Access-Control-Allow-Origin",
+              "https://example.invalid"
+            ],
+            [
+              "Content-Length",
+              "81"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "replay": [
+        {
+          "method": "GET",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 9,
+          "body_sha256": "165c8289c6132b3578c89a53594eea75adf281df5085499381c2e3c4667d6fc2"
+        },
+        {
+          "method": "GET",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Content-Language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Content-Length",
+              "45"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 45,
+          "body_sha256": "4aa959a627f596a900b93a427c4f43ba59af6bf87d2c8baedb564e33786df835"
+        },
+        {
+          "method": "GET",
+          "path": "/nominated",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "10"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 10,
+          "body_sha256": "fc5d6641e893d4bb6d436be957abc7aa59eb5b3a53498beefc6e4d86ad42c598"
+        },
+        {
+          "method": "GET",
+          "path": "/error",
+          "status": 404,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 21,
+          "body_sha256": "f36f0a0a50606377402533c98a4aa80f33dc00ba4142108b0a00aac5cbc2c372"
+        },
+        {
+          "method": "GET",
+          "path": "/empty",
+          "status": 204,
+          "headers": [
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/go",
+          "status": 308,
+          "headers": [
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Location",
+              "/asset"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/gzip",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "text/html; charset=windows-1252"
+            ],
+            [
+              "Content-Language",
+              "es"
+            ],
+            [
+              "Content-Language",
+              "en"
+            ],
+            [
+              "Server",
+              "HeaderFixture/1"
+            ],
+            [
+              "Content-Length",
+              "45"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/asset",
+          "status": 200,
+          "headers": [
+            [
+              "Content-Type",
+              "application/octet-stream"
+            ],
+            [
+              "Content-Disposition",
+              "attachment; filename=\"asset.bin\""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Server",
+              "Python/3.10 aiohttp/3.12.15"
+            ],
+            [
+              "Content-Length",
+              "9"
+            ],
+            [
+              "Set-Cookie",
+              "sess_uuid=<redacted>"
+            ],
+            [
+              "Date",
+              "Fri, 01 Jan 2027 16:02:42 GMT"
+            ]
+          ],
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "matched_clone_runs": {
+    "task3": {
+      "raw_directory": "response-clone-e88c84569034",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "provenance": {
+        "sources": {
+          "state-consistent-web-decoy": {
+            "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+            "dirty": false
+          },
+          "snare": {
+            "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+            "dirty": false
+          },
+          "snare-extended": {
+            "commit": "d7534a45d190e29becdd975a94426ba8c49311b6",
+            "dirty": true
+          },
+          "tanner": {
+            "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+            "dirty": false
+          },
+          "tanner-extended": {
+            "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+            "dirty": false
+          },
+          "opencanary": {
+            "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+            "dirty": false
+          }
+        },
+        "services": {
+          "client-one": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "client-two": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "extended": {
+            "image_id": "sha256:3b7dedd421938be973487b13b948ad409ade65bdc5e227e3e1202e918dd6e80b",
+            "repository": "snare-extended",
+            "running_python_sha256": "6bf90d05aab0a37a97b7120467cda463cf01b4555bccf12a185cdeebd34fa55d",
+            "checkout_python_sha256": "6bf90d05aab0a37a97b7120467cda463cf01b4555bccf12a185cdeebd34fa55d",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "extended-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          },
+          "extended-tanner": {
+            "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+            "repository": "tanner-extended",
+            "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "reference-fixture": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "snare": {
+            "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+            "repository": "snare",
+            "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner": {
+            "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+            "repository": "tanner",
+            "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          }
+        },
+        "warnings": []
+      },
+      "inputs": {
+        "image_prefix": "fidelity-task3",
+        "fixture_sha256": {
+          "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+          "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+          "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+          "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+          "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+          "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+        },
+        "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+      },
+      "storage": {
+        "capture_entries": 14,
+        "body_bytes": 769,
+        "metadata_bytes": 2311
+      },
+      "elapsed": {
+        "wall_seconds_including_container_startup": 2.1041567999927793
+      },
+      "archive_hashes": {
+        "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+        "requests.jsonl": "014a74070896afc818df770320196ff5ed143fac55f5838863393d6bd51d13dd",
+        "events.json": "dfd8d3ca657f70a7cac03d654a8485574798405ab9ab21015ad8e0994d1c4357",
+        "extended-cloner.stdout": "cfd5947e0ada8e9d0feff4d084f32d2d9e9757a45728741a71e367d74fdc760c"
+      },
+      "captured_statuses": {
+        "/": 200,
+        "/accepted": 202,
+        "/asset.txt": 200,
+        "/colors": 200,
+        "/colors?shade=blue": 200,
+        "/colors?shade=red": 200,
+        "/directory": 308,
+        "/directory/": 200,
+        "/form": 200,
+        "/go": 302,
+        "/missing-item": 404,
+        "/only-slash": 308,
+        "/only-slash/": 200,
+        "/status_404": 404
+      }
+    },
+    "task4": {
+      "raw_directory": "response-clone-345f1cbca9c4",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "provenance": {
+        "sources": {
+          "state-consistent-web-decoy": {
+            "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+            "dirty": false
+          },
+          "snare": {
+            "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+            "dirty": false
+          },
+          "snare-extended": {
+            "commit": "3159b0fb6238f372311ca0049c7ebd3162af14a7",
+            "dirty": true
+          },
+          "tanner": {
+            "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+            "dirty": false
+          },
+          "tanner-extended": {
+            "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+            "dirty": false
+          },
+          "opencanary": {
+            "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+            "dirty": false
+          }
+        },
+        "services": {
+          "client-one": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "client-two": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "extended": {
+            "image_id": "sha256:3f6fc5892978629b464e7d3312ca0ef7208c25b7e19e9a103c77e8f329e4102a",
+            "repository": "snare-extended",
+            "running_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+            "checkout_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "extended-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          },
+          "extended-tanner": {
+            "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+            "repository": "tanner-extended",
+            "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "reference-fixture": {
+            "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+          },
+          "snare": {
+            "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+            "repository": "snare",
+            "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner": {
+            "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+            "repository": "tanner",
+            "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+            "profile_path": null,
+            "profile_sha256": null
+          },
+          "tanner-redis": {
+            "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+          }
+        },
+        "warnings": []
+      },
+      "inputs": {
+        "image_prefix": "fidelity-task4",
+        "fixture_sha256": {
+          "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+          "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+          "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+          "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+          "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+          "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+        },
+        "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+      },
+      "storage": {
+        "capture_entries": 14,
+        "body_bytes": 769,
+        "metadata_bytes": 2283
+      },
+      "elapsed": {
+        "wall_seconds_including_container_startup": 1.7269154000096023
+      },
+      "archive_hashes": {
+        "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+        "requests.jsonl": "d3e1744f0007d54c66500a381543a394a6e68330e41f74f4515969dc4e3fb9ce",
+        "events.json": "d93e83abc039a2bbb3753a0420684ea8da1d08f9a6d19bb87a811845ac72eb8b",
+        "extended-cloner.stdout": "904ea38d8f2f0e35bab77a8e12430c0ab34a371985f7051c71e0d5be7b35d79d"
+      },
+      "captured_statuses": {
+        "/": 200,
+        "/accepted": 202,
+        "/asset.txt": 200,
+        "/colors": 200,
+        "/colors?shade=blue": 200,
+        "/colors?shade=red": 200,
+        "/directory": 308,
+        "/directory/": 200,
+        "/form": 200,
+        "/go": 302,
+        "/missing-item": 404,
+        "/only-slash": 308,
+        "/only-slash/": 200,
+        "/status_404": 404
+      }
+    }
+  },
+  "matched_clone_status_location_media_and_body_unchanged": true,
+  "earlier_independent_conditions": {
+    "sergio": {
+      "run": "response-clone-428b7ce6a162",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "extended_service": {
+        "image_id": "sha256:1faaea1b5320a6c32a605ce1a7dc8d3f5d12079fdf035fc08e393288f4540daf",
+        "repository": "snare-extended",
+        "running_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+        "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+        "profile_path": null,
+        "profile_sha256": null
+      }
+    },
+    "task1": {
+      "run": "response-clone-ed006a5ef4d6",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "extended_service": {
+        "image_id": "sha256:246cf5da7c7a0000ef0bd9262a6543206e2e24e3aafde69abcbd0740ca71da63",
+        "repository": "snare-extended",
+        "running_python_sha256": "a2cf88401de18056649be69022983f41c557f1b63c362470c91b284fbc5cddd7",
+        "checkout_python_sha256": "dc6202bafea3e4607d72abcef9567e0957b25a7efa8e509ed249817f25c764c3",
+        "profile_path": null,
+        "profile_sha256": null
+      }
+    },
+    "task2": {
+      "run": "response-clone-1e7c46e2f1f6",
+      "coverage": {
+        "complete": true,
+        "planned": 49,
+        "observed": 49,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "invalid": [],
+        "telemetry_collected": true,
+        "telemetry_pending": null,
+        "telemetry_drained": null
+      },
+      "extended_service": {
+        "image_id": "sha256:c718f2046931bcd11e21150f9f4393039d3aa5a8a117c9f953022c2121d83e81",
+        "repository": "snare-extended",
+        "running_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+        "checkout_python_sha256": "79fa96384ec303a87455b28f8cab24058f817d9bae1057142838164d94a095e7",
+        "profile_path": null,
+        "profile_sha256": null
+      }
+    }
+  },
+  "profile": {
+    "run": "targeted-profile-ez6cdcos",
+    "coverage": {
+      "complete": true,
+      "planned": 22,
+      "observed": 22,
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "invalid": [],
+      "telemetry_collected": true,
+      "telemetry_pending": 0,
+      "telemetry_drained": true
+    },
+    "requests_sha256": "db91150257e9d5230f1dbf1c2df9085619348b42de72ae3451ef3375521d9f12",
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "3159b0fb6238f372311ca0049c7ebd3162af14a7",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "client-one": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "client-two": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "extended-app": {
+          "image_id": "sha256:3f6fc5892978629b464e7d3312ca0ef7208c25b7e19e9a103c77e8f329e4102a",
+          "repository": "snare-extended",
+          "running_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "checkout_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "reference-fixture": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "publication": {
+    "run": "observation-http-7dek0vx3",
+    "baseline": "observation-http-lgodr44f",
+    "coverage": {
+      "planned": 480,
+      "observed": 480,
+      "execution_counts": {
+        "completed": 480
+      },
+      "comparison_counts": {
+        "consistent": 84,
+        "observed": 160,
+        "inconclusive": 12,
+        "inconsistent": 4,
+        "inapplicable": 20
+      }
+    },
+    "compared_outcomes": 280,
+    "outcome_changes": [],
+    "ab_provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "3159b0fb6238f372311ca0049c7ebd3162af14a7",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "aiohttp": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "aiohttp-app": {
+          "image_id": "sha256:30cc84581a2685febe3d37fad4f838af450647ed5c692edbeff3c2de72aa5c71"
+        },
+        "extended": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "extended-app": {
+          "image_id": "sha256:3f6fc5892978629b464e7d3312ca0ef7208c25b7e19e9a103c77e8f329e4102a",
+          "repository": "snare-extended",
+          "running_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "checkout_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "opencanary": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "opencanary-app": {
+          "image_id": "sha256:97a11c50fb27e6a7608b9c587196cdccebcf0aef79d17ddb14f67cd9ec019035"
+        },
+        "reference": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "reference-app": {
+          "image_id": "sha256:c091250bb6db5474e809d80ec06966c3966b812c406ee7571218e7f6856431d7"
+        },
+        "snare": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    },
+    "c_provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "3159b0fb6238f372311ca0049c7ebd3162af14a7",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "apache-control": {
+          "image_id": "sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34"
+        },
+        "extended": {
+          "image_id": "sha256:3f6fc5892978629b464e7d3312ca0ef7208c25b7e19e9a103c77e8f329e4102a",
+          "repository": "snare-extended",
+          "running_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "checkout_python_sha256": "34fcc9eea343394c30da89574ea2c0cb2326c8f2095dbc2cf5b7ed7a1ca5a20b",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "nginx-control": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+        },
+        "opencanary": {
+          "image_id": "sha256:97a11c50fb27e6a7608b9c587196cdccebcf0aef79d17ddb14f67cd9ec019035"
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "benchmark": {
+    "task3": {
+      "capture": {
+        "wall_ns_samples": [
+          2555.5165,
+          2559.0515,
+          3564.488,
+          4304.0245,
+          4305.529,
+          4621.007,
+          4598.0035
+        ],
+        "wall_ns_median": 4304.0245,
+        "cpu_ns_median": 4298.6775,
+        "python_peak_allocated_bytes": 2760
+      },
+      "replay": {
+        "wall_ns_samples": [
+          12708.575,
+          13670.325,
+          13036.7675,
+          9200.357,
+          12792.3055,
+          12658.891,
+          12873.7045
+        ],
+        "wall_ns_median": 12792.3055,
+        "cpu_ns_median": 12789.0795,
+        "python_peak_allocated_bytes": 1674
+      },
+      "stored_fields": 10
+    },
+    "task4": {
+      "capture": {
+        "wall_ns_samples": [
+          29523.095,
+          27413.0935,
+          26895.1065,
+          25172.8785,
+          27356.1365,
+          24387.101,
+          27853.2585
+        ],
+        "wall_ns_median": 27356.1365,
+        "cpu_ns_median": 27354.628,
+        "python_peak_allocated_bytes": 3679
+      },
+      "replay": {
+        "wall_ns_samples": [
+          18571.559,
+          12460.317,
+          10380.098,
+          10401.5135,
+          14370.397,
+          14535.2895,
+          18796.5135
+        ],
+        "wall_ns_median": 14370.397,
+        "cpu_ns_median": 14366.2335,
+        "python_peak_allocated_bytes": 2642
+      },
+      "stored_fields": 4
+    }
+  }
+}

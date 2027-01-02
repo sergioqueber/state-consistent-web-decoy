@@ -1,0 +1,122 @@
+{
+  "bundles": [
+    {
+      "bytes": 29636905,
+      "path": "raw/integration-runs.tar.gz",
+      "sha256": "567f46510af5d27870d16806b0c997b7fed168194ce65d57642140284b4b1596"
+    },
+    {
+      "bytes": 1103714,
+      "path": "raw/http-fidelity-runs.tar.gz",
+      "sha256": "c8d1ba400323cabc0e9ca6502ac307cb7246609f3e93c1d5d7ba10bfa51140ff"
+    }
+  ],
+  "checked_named_runs": 35,
+  "extended_tanner_commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+  "historical_lab_commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+  "integration_pr": "https://github.com/sergioqueber/snare-extended/pull/4",
+  "lab_base_commit": "48ec1fdbcd8c839ff754bf6a1c776e641bb2cbee357bbe369fe9ea5c100fbe71",
+  "missing_named_runs": [],
+  "processed": [
+    {
+      "bytes": 53131,
+      "path": "processed/docs/cache-fidelity/evidence.json",
+      "sha256": "0a00a490effccfd4f4bcff60a238c62f2fe988b167815b04225c4a5925b044cf",
+      "source_path": "docs/cache-fidelity/evidence.json"
+    },
+    {
+      "bytes": 61038,
+      "path": "processed/docs/header-fidelity/evidence.json",
+      "sha256": "d966fd7fba9631d58b50a18218d3019c846974c58cccce75abf9a07a2151c36b",
+      "source_path": "docs/header-fidelity/evidence.json"
+    },
+    {
+      "bytes": 65105,
+      "path": "processed/docs/html-fidelity/evidence.json",
+      "sha256": "1a7e97145ead79e5797006b709c753b356f531bb00c1bbc81ff9752ccacce469",
+      "source_path": "docs/html-fidelity/evidence.json"
+    },
+    {
+      "bytes": 187735,
+      "path": "processed/docs/query-fidelity/evidence.json",
+      "sha256": "bb3228643b621b82e71f0000cb7d73167f2641ac842dcb1264ed38fcdb8f3ce0",
+      "source_path": "docs/query-fidelity/evidence.json"
+    },
+    {
+      "bytes": 48642,
+      "path": "processed/docs/refresh-integration/task1-evidence.json",
+      "sha256": "8245a7e6a5f1a1563279660e69b4053f91d85dfbd45efc8da7912be5de747386",
+      "source_path": "docs/refresh-integration/task1-evidence.json"
+    },
+    {
+      "bytes": 125321,
+      "path": "processed/docs/refresh-integration/task2-evidence.json",
+      "sha256": "1988b1126849b10200c1a8cdec455be0b655d816892d8a8d783ef46282448d7f",
+      "source_path": "docs/refresh-integration/task2-evidence.json"
+    },
+    {
+      "bytes": 4426,
+      "path": "processed/docs/refresh-integration/task2-offline-evidence.json",
+      "sha256": "44c009b183751007ec63ed358afa658dca0fa181fd4442ba656cfab28e05c776",
+      "source_path": "docs/refresh-integration/task2-offline-evidence.json"
+    },
+    {
+      "bytes": 48400,
+      "path": "processed/docs/refresh-integration/task3-evidence.json",
+      "sha256": "2f57baf5b1130548c00e789c0097d15baffceb6144ced678c506c36c7ecdacad",
+      "source_path": "docs/refresh-integration/task3-evidence.json"
+    },
+    {
+      "bytes": 39342,
+      "path": "processed/docs/refresh-integration/task4/latency.svg",
+      "sha256": "7ec0ac46d6bd811dd32eb5dbe5f906c88de937106e04260e9c33ab8e8a96ad75",
+      "source_path": "docs/refresh-integration/task4/latency.svg"
+    },
+    {
+      "bytes": 36716,
+      "path": "processed/docs/refresh-integration/task4/provenance.json",
+      "sha256": "7e71a666f9603fef9a1bf202f425450fe0abd6e6cf4ac50f8476ebe3ae481b0c",
+      "source_path": "docs/refresh-integration/task4/provenance.json"
+    },
+    {
+      "bytes": 851133,
+      "path": "processed/docs/refresh-integration/task4/results.json",
+      "sha256": "d97fcddfc436fc7d8a43112395b0831ee9754218819256fc8ac4cef623c90e4b",
+      "source_path": "docs/refresh-integration/task4/results.json"
+    },
+    {
+      "bytes": 54671,
+      "path": "processed/docs/refresh-integration/task4/scaling.svg",
+      "sha256": "b67280b69e012634d01d356366b67edd20348f7898478701d28ed54d03f0429b",
+      "source_path": "docs/refresh-integration/task4/scaling.svg"
+    },
+    {
+      "bytes": 42959,
+      "path": "processed/docs/refresh-integration/task4/throughput.svg",
+      "sha256": "d2cdf269df4a73527775a3cc6cd73de202034497525f528f851aa1215335dc42",
+      "source_path": "docs/refresh-integration/task4/throughput.svg"
+    },
+    {
+      "bytes": 48477,
+      "path": "processed/docs/response-fidelity/evidence.json",
+      "sha256": "d63733fe6f67a13b7e17a9ed5f8b1e9a4c346f750ad3754dab6d81d94eb7ab9d",
+      "source_path": "docs/response-fidelity/evidence.json"
+    },
+    {
+      "bytes": 28476,
+      "path": "processed/docs/url-resolution-evidence.json",
+      "sha256": "83d23505bb0f4b4e1755e22047f115b506b69cce8fabf06ca228d6781ec205fe",
+      "source_path": "docs/url-resolution-evidence.json"
+    }
+  ],
+  "raw_manifest": {
+    "bytes": 108465014,
+    "files": 7421,
+    "path": "raw-files.jsonl",
+    "sha256": "664747f14184a91b2acd0bae767664f541d2b5445bd9b9bef77aee30dbfa9086"
+  },
+  "refresh_lab_commit": "1611631137ca5a3fd794bb9952dd3b3b665d79bb18e94250346f7377e2b6cde0",
+  "schema": 1,
+  "snare_commit": "2794c66f00c62858c1b0a25ea5a0392559d1f5e5",
+  "snare_repo": "https://github.com/sergioqueber/snare-extended"
+}

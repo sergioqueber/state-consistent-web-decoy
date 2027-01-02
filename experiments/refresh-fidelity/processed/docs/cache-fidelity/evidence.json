@@ -1,0 +1,1607 @@
+{
+  "measure_sha256": "72c85b04d54ff10c596f600d78fca8cc244f5513823551dc863440e891f5e38d",
+  "archives": {
+    "clone_before": {
+      "run": "response-clone-345f1cbca9c4",
+      "complete": true,
+      "planned": 49,
+      "observed": 49,
+      "telemetry_collected": true,
+      "telemetry_pending": null,
+      "telemetry_drained": null
+    },
+    "clone_after": {
+      "run": "response-clone-6070fee1f6b9",
+      "complete": true,
+      "planned": 49,
+      "observed": 49,
+      "telemetry_collected": true,
+      "telemetry_pending": null,
+      "telemetry_drained": null
+    },
+    "http_before": {
+      "run": "observation-http-7dek0vx3",
+      "complete": true,
+      "planned": 480,
+      "observed": 480,
+      "comparison_counts": {
+        "consistent": 84,
+        "observed": 160,
+        "inconclusive": 12,
+        "inconsistent": 4,
+        "inapplicable": 20
+      }
+    },
+    "http_after": {
+      "run": "observation-http-2hg20vup",
+      "complete": true,
+      "planned": 480,
+      "observed": 480,
+      "comparison_counts": {
+        "consistent": 84,
+        "observed": 160,
+        "inconclusive": 12,
+        "inconsistent": 4,
+        "inapplicable": 20
+      }
+    },
+    "profile": {
+      "run": "targeted-profile-lf9jxbqa",
+      "complete": true,
+      "planned": 22,
+      "observed": 22,
+      "telemetry_collected": true,
+      "telemetry_pending": 0,
+      "telemetry_drained": true
+    }
+  },
+  "wire": {
+    "task4": {
+      "plan": [
+        "public-initial",
+        "public-repeat",
+        "public-conditional-get",
+        "public-conditional-head",
+        "public-date",
+        "transformed-initial",
+        "transformed-conditional",
+        "private-initial",
+        "restart-conditional",
+        "changed-old-validator",
+        "changed-current-validator"
+      ],
+      "observed": 11,
+      "genuine": [
+        {
+          "step": "public-initial",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-repeat",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-conditional-get",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-conditional-head",
+          "path": "/asset",
+          "method": "HEAD",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-date",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-Modified-Since": "Fri, 01 Jan 2021 00:00:00 GMT"
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "transformed-initial",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 55,
+          "body_sha256": "8409be82cff6b01c3190ad7dcadbc994daac6439340d12b924fd39d93ec336e3",
+          "headers": {
+            "ETag": "\"html-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "55",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        },
+        {
+          "step": "transformed-conditional",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"html-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"html-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "private-initial",
+          "path": "/private",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 15,
+          "body_sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": "private, no-store",
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "15",
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        },
+        {
+          "step": "restart-conditional",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "changed-old-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "205b1fac78e969b6912dc58dfd80fdc6c7c4ad91ec0c351b898f63dc85069c3f",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "changed-current-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-2\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        }
+      ],
+      "replay": [
+        {
+          "step": "public-initial",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-repeat",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-conditional-get",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-conditional-head",
+          "path": "/asset",
+          "method": "HEAD",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-date",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-Modified-Since": "Fri, 01 Jan 2021 00:00:00 GMT"
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "transformed-initial",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 33,
+          "body_sha256": "7f82d55b370522b9102599c7eb71ac12bc0e1f33e2a85a06f71c3fa9d499e694",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "33",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        },
+        {
+          "step": "transformed-conditional",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"html-1\""
+          },
+          "status": 200,
+          "body_bytes": 33,
+          "body_sha256": "7f82d55b370522b9102599c7eb71ac12bc0e1f33e2a85a06f71c3fa9d499e694",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "33",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        },
+        {
+          "step": "private-initial",
+          "path": "/private",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 15,
+          "body_sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "15",
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        },
+        {
+          "step": "restart-conditional",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "changed-old-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "205b1fac78e969b6912dc58dfd80fdc6c7c4ad91ec0c351b898f63dc85069c3f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "changed-current-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-2\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "205b1fac78e969b6912dc58dfd80fdc6c7c4ad91ec0c351b898f63dc85069c3f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": null,
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        }
+      ],
+      "manifests": [
+        {
+          "/": {
+            "hash": "6666cd76f96956469e7be39d750cc7d9",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/status_404": {
+            "hash": "bacfa45149ffbe8dbff34609bf56d748",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 404
+          },
+          "/asset": {
+            "hash": "5fa114b027ddb2f4cca5b8433a15a6b8",
+            "headers": [
+              {
+                "Content-Type": "application/octet-stream"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/transformed": {
+            "hash": "5dc76d6b1f8533ef0c720d1ac6b33e67",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/private": {
+            "hash": "770b76f7b7b90b1c020ff5111c7b62af",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          }
+        },
+        {
+          "/": {
+            "hash": "6666cd76f96956469e7be39d750cc7d9",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/status_404": {
+            "hash": "bacfa45149ffbe8dbff34609bf56d748",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 404
+          },
+          "/asset": {
+            "hash": "5fa114b027ddb2f4cca5b8433a15a6b8",
+            "headers": [
+              {
+                "Content-Type": "application/octet-stream"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/transformed": {
+            "hash": "5dc76d6b1f8533ef0c720d1ac6b33e67",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/private": {
+            "hash": "770b76f7b7b90b1c020ff5111c7b62af",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          }
+        }
+      ],
+      "manifest_bytes": [
+        875,
+        875
+      ]
+    },
+    "task5": {
+      "plan": [
+        "public-initial",
+        "public-repeat",
+        "public-conditional-get",
+        "public-conditional-head",
+        "public-date",
+        "transformed-initial",
+        "transformed-conditional",
+        "private-initial",
+        "restart-conditional",
+        "changed-old-validator",
+        "changed-current-validator"
+      ],
+      "observed": 11,
+      "genuine": [
+        {
+          "step": "public-initial",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-repeat",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-conditional-get",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-conditional-head",
+          "path": "/asset",
+          "method": "HEAD",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-date",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-Modified-Since": "Fri, 01 Jan 2021 00:00:00 GMT"
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "transformed-initial",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 55,
+          "body_sha256": "c7b7311c3270b065a0b9eabc1a80aec462b70e399909fbb0b82660a271797251",
+          "headers": {
+            "ETag": "\"html-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "55",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        },
+        {
+          "step": "transformed-conditional",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"html-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"html-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "private-initial",
+          "path": "/private",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 15,
+          "body_sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": "private, no-store",
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "15",
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        },
+        {
+          "step": "restart-conditional",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "changed-old-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "205b1fac78e969b6912dc58dfd80fdc6c7c4ad91ec0c351b898f63dc85069c3f",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "changed-current-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-2\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        }
+      ],
+      "replay": [
+        {
+          "step": "public-initial",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-repeat",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "c7c89f6be96beaff59d2e449246adcc836633ec5c6c568dd4e1d492e0525c271",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "public-conditional-get",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-conditional-head",
+          "path": "/asset",
+          "method": "HEAD",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "public-date",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-Modified-Since": "Fri, 01 Jan 2021 00:00:00 GMT"
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "transformed-initial",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 33,
+          "body_sha256": "7f82d55b370522b9102599c7eb71ac12bc0e1f33e2a85a06f71c3fa9d499e694",
+          "headers": {
+            "ETag": "\"stanner-6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "33",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        },
+        {
+          "step": "transformed-conditional",
+          "path": "/transformed",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"stanner-6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"stanner-6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "private-initial",
+          "path": "/private",
+          "method": "GET",
+          "request_headers": {},
+          "status": 200,
+          "body_bytes": 15,
+          "body_sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f",
+          "headers": {
+            "ETag": null,
+            "Cache-Control": "private, no-store",
+            "Last-Modified": null,
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "15",
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        },
+        {
+          "step": "restart-conditional",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-1\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        },
+        {
+          "step": "changed-old-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-1\""
+          },
+          "status": 200,
+          "body_bytes": 10,
+          "body_sha256": "205b1fac78e969b6912dc58dfd80fdc6c7c4ad91ec0c351b898f63dc85069c3f",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": "10",
+            "Content-Type": "application/octet-stream"
+          }
+        },
+        {
+          "step": "changed-current-validator",
+          "path": "/asset",
+          "method": "GET",
+          "request_headers": {
+            "If-None-Match": "\"source-2\""
+          },
+          "status": 304,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "ETag": "\"source-2\"",
+            "Cache-Control": "public, max-age=60",
+            "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT",
+            "Expires": null,
+            "Vary": null,
+            "Content-Length": null,
+            "Content-Type": null
+          }
+        }
+      ],
+      "manifests": [
+        {
+          "/": {
+            "hash": "6666cd76f96956469e7be39d750cc7d9",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/status_404": {
+            "hash": "bacfa45149ffbe8dbff34609bf56d748",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 404
+          },
+          "/asset": {
+            "hash": "5fa114b027ddb2f4cca5b8433a15a6b8",
+            "headers": [
+              {
+                "Content-Type": "application/octet-stream"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "digest": "f5a83b703e848000f42e3c16a32557ab123645852726589cbf4d8752a985b79d",
+              "Cache-Control": "public, max-age=60",
+              "ETag": "\"source-1\"",
+              "Last-Modified": "Fri, 01 Jan 2021 00:00:00 GMT"
+            }
+          },
+          "/transformed": {
+            "hash": "5dc76d6b1f8533ef0c720d1ac6b33e67",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "digest": "6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183",
+              "Cache-Control": "public, max-age=60",
+              "ETag": "\"stanner-6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183\""
+            }
+          },
+          "/private": {
+            "hash": "770b76f7b7b90b1c020ff5111c7b62af",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "Cache-Control": "private, no-store"
+            }
+          }
+        },
+        {
+          "/": {
+            "hash": "6666cd76f96956469e7be39d750cc7d9",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200
+          },
+          "/status_404": {
+            "hash": "bacfa45149ffbe8dbff34609bf56d748",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 404
+          },
+          "/asset": {
+            "hash": "5fa114b027ddb2f4cca5b8433a15a6b8",
+            "headers": [
+              {
+                "Content-Type": "application/octet-stream"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "digest": "624373268112a9e678df00a54add4791cfda88d69758f081112f72cf825a89e8",
+              "Cache-Control": "public, max-age=60",
+              "ETag": "\"source-2\"",
+              "Last-Modified": "Sat, 02 Jan 2021 00:00:00 GMT"
+            }
+          },
+          "/transformed": {
+            "hash": "5dc76d6b1f8533ef0c720d1ac6b33e67",
+            "headers": [
+              {
+                "Content-Type": "text/html; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "digest": "6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183",
+              "Cache-Control": "public, max-age=60",
+              "ETag": "\"stanner-6a2d32b1c7c96f4bbcc34426cb0832390bbf1cefabe28a92b567d99c0b73e183\""
+            }
+          },
+          "/private": {
+            "hash": "770b76f7b7b90b1c020ff5111c7b62af",
+            "headers": [
+              {
+                "Content-Type": "text/plain; charset=utf-8"
+              },
+              {
+                "Server": "Python/3.10 aiohttp/3.12.15"
+              }
+            ],
+            "status": 200,
+            "cache": {
+              "Cache-Control": "private, no-store"
+            }
+          }
+        }
+      ],
+      "manifest_bytes": [
+        1342,
+        1342
+      ]
+    }
+  },
+  "clone_comparison": {
+    "compared": 49,
+    "changed": [
+      {
+        "slot": [
+          "extended",
+          "client-one",
+          "get-/asset.txt"
+        ],
+        "changes": {
+          "cache_control": [
+            null,
+            "public, max-age=60"
+          ],
+          "etag": [
+            null,
+            "\"asset-v1\""
+          ]
+        }
+      }
+    ]
+  },
+  "http_comparison": {
+    "compared": 280,
+    "changed": []
+  },
+  "profile_and_clone_provenance": {
+    "profile": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "5e0d02a56b5200b4afdabfa15874265228ab4801",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "client-one": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "47722678861cfbe4637ce8e2b9c766adee73942ab0e23ed41a93dc6bfb1128eb"
+        },
+        "client-two": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "b3de0ab5cdd48997f640be8b81d59d0d0382bea60896693958a6be422c379de3"
+        },
+        "extended-app": {
+          "image_id": "sha256:3fb01f5dc621eb806e268173be848afea9c67274c35d0366ddd1390315171baf",
+          "container_id": "c44ac3758bed48c6a72b3fa26c4ae09c9e6afe6bd6d3989d7f90887a94748724",
+          "repository": "snare-extended",
+          "running_python_sha256": "9a20da6d6c68ae5270059fc8ad807ff488a72311e6eada2745923b68fd734f04",
+          "checkout_python_sha256": "9a20da6d6c68ae5270059fc8ad807ff488a72311e6eada2745923b68fd734f04",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "container_id": "6b4eece4f708265d4919e54bd74a51b24b5eb91a9bcb7d03332de24dc1e93a51"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "container_id": "dccf08e1d0bb4fb21fa9771839adacd2719b1e4078b3b55cab921f7678535209",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+        },
+        "reference-fixture": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "5b503d9390864bce6dd0453567710563d5b7a45b33fb1737823358f49a9a52ef"
+        },
+        "snare-app": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "container_id": "7fe852e8ed365289089735a9c1f0a8de833406d774f663cc60c555ed2f94d8e4",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "container_id": "8edb015fc30bcc0dcf0286e1f1dec80b7401c627899a2b75d2b4f54b6332c7a4",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "container_id": "54046f2e59df7f2d6cfd97d7f00a2b800af774ed6de8be45296c160f28bde9ee"
+        }
+      },
+      "warnings": [],
+      "checkout_profile_sha256": "299c67b5b50c07fdbc8fa49b54cfba3d885eb626857e261cd819dea55b4c9860"
+    },
+    "clone_after": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "662ac40f7d85bb17c228d8330662b5a9a28f5e73a32ef63f2e6b5cf8edbae29b",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "5e0d02a56b5200b4afdabfa15874265228ab4801",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "client-one": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "fdf53f0d062f3c6c95c90d5d743b35d143e927e92be28f942f58891367228be4"
+        },
+        "client-two": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "e6672dfd0b8dd2b896b3fc5125397fa338176cfe6438552ff0ee66bc0f9bd4f1"
+        },
+        "extended": {
+          "image_id": "sha256:3fb01f5dc621eb806e268173be848afea9c67274c35d0366ddd1390315171baf",
+          "container_id": "7c4e82435614862aa0b5b6e9c142c301d676ceb879b72ff5409fb3bbcf123e25",
+          "repository": "snare-extended",
+          "running_python_sha256": "9a20da6d6c68ae5270059fc8ad807ff488a72311e6eada2745923b68fd734f04",
+          "checkout_python_sha256": "9a20da6d6c68ae5270059fc8ad807ff488a72311e6eada2745923b68fd734f04",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "container_id": "9172a0659de6647016c5195e3bbfdd9559e01ef080f54a41bcb284482bba6dc3"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "container_id": "a3f93db1c11eaf596d35e27be6e08f6b3d45fcf2c0d23518299a0bf0a4b54008",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "reference-fixture": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "db6feb3bee0ed9757ab08804fdc680eecda4077e99fcfa99231e1e8c9fcf192e"
+        },
+        "snare": {
+          "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+          "container_id": "6a9b68df7b3094322ad71bade7751ed0bf16848d5dabc5ca920068f69efd2482",
+          "repository": "snare",
+          "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner": {
+          "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+          "container_id": "c1cd217dfc264d35d9051d8325a87adbb6f579b871bc105cbefe4d0ffca33cf4",
+          "repository": "tanner",
+          "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+          "profile_path": null,
+          "profile_sha256": null
+        },
+        "tanner-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "container_id": "59e14ebaba0191c8bd7660e146d5a12ef01f746ff2f92ec0ef31524101117977"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "clone_settings": {
+    "image_prefix": "fidelity-task5",
+    "fixture_sha256": {
+      "clone-compose.yaml": "6516dee2ba7ec5ad65b7ebb85b7401bc338a7ffff6bd471bd5c34ddc9be313cd",
+      "clone.py": "f61ff0006f24fd410615afb2d8629b80305cb6e5367003ddb637144bdaee0d20",
+      "compose.yaml": "80b794d6eb8a13ca7d11f3290f865526d52a203e0824102ae2f7cb22526d9c30",
+      "extended-clone.py": "771a509c467b5ac530742270e6001ef5d444575aa6c955e366a511cb1428d87d",
+      "probe.py": "10ff262bea872ab860542a789f594f4e929be7596bdbbc43fe4497fe614c774e",
+      "reference.py": "301ec271eb79d1b70c62ff7c4df8ebdb98d55bed179de99169de439e17f8f8c0"
+    },
+    "comparison_script_sha256": "985a484b0d9756be0129a23b52f2444ca8964e344684d675122f888b0d575fd9"
+  },
+  "benchmark": {
+    "repeats": 7,
+    "operations_per_sample": 2000,
+    "cases": {
+      "1024": {
+        "capture": {
+          "microseconds_per_call": [
+            17.39674000418745,
+            11.977289999776985,
+            12.259920498763677,
+            12.42675050161779,
+            14.761744998395443,
+            15.726280500530265,
+            15.461157498066314
+          ],
+          "peak_traced_allocation_bytes": 2020
+        },
+        "prepare": {
+          "microseconds_per_call": [
+            7.264468003995717,
+            6.533292500535026,
+            8.315705497807357,
+            7.690643993555568,
+            6.099582999013364,
+            6.031309996615164,
+            6.02087150036823
+          ],
+          "peak_traced_allocation_bytes": 1596
+        },
+        "ordinary": {
+          "microseconds_per_call": [
+            3.3940270004677586,
+            3.2854115052032284,
+            3.485963497951161,
+            3.1491349946008995,
+            3.234886004065629,
+            4.818214998522308,
+            3.1675009959144518
+          ],
+          "peak_traced_allocation_bytes": 968
+        },
+        "conditional": {
+          "microseconds_per_call": [
+            7.99494500097353,
+            7.629642495885491,
+            8.0210364976665,
+            7.885715494921897,
+            7.581946003483608,
+            7.2647449997020885,
+            7.510539500799496
+          ],
+          "peak_traced_allocation_bytes": 1410
+        }
+      },
+      "65536": {
+        "capture": {
+          "microseconds_per_call": [
+            47.59058850322617,
+            46.49202349537518,
+            46.15968700090889,
+            43.9641409975593,
+            46.748884495173115,
+            46.71529599727364,
+            46.31855949992314
+          ],
+          "peak_traced_allocation_bytes": 2020
+        },
+        "prepare": {
+          "microseconds_per_call": [
+            42.234777502017096,
+            41.277990996604785,
+            40.7715300025302,
+            41.68828450201545,
+            40.62166500079911,
+            43.261841499770526,
+            41.338180999446195
+          ],
+          "peak_traced_allocation_bytes": 1596
+        },
+        "ordinary": {
+          "microseconds_per_call": [
+            3.070967497478705,
+            3.5592569984146394,
+            3.110293997451663,
+            2.896810503443703,
+            2.119609998771921,
+            2.1038400009274483,
+            2.2122085065348074
+          ],
+          "peak_traced_allocation_bytes": 968
+        },
+        "conditional": {
+          "microseconds_per_call": [
+            7.249252994370181,
+            7.695397500356194,
+            7.690707498113625,
+            7.69932250113925,
+            7.487098999263253,
+            7.530101996962912,
+            8.309775505040307
+          ],
+          "peak_traced_allocation_bytes": 1410
+        }
+      },
+      "1048576": {
+        "capture": {
+          "microseconds_per_call": [
+            600.9710104990518,
+            595.0963524956023,
+            606.4298499986762,
+            591.9568085009814,
+            588.1903975023306,
+            604.7619375021895,
+            633.2451679991209
+          ],
+          "peak_traced_allocation_bytes": 2020
+        },
+        "prepare": {
+          "microseconds_per_call": [
+            600.8456759955152,
+            582.8118240024196,
+            579.4364995017531,
+            630.5114665010478,
+            584.1837240004679,
+            601.8202740015113,
+            588.4151865029708
+          ],
+          "peak_traced_allocation_bytes": 1596
+        },
+        "ordinary": {
+          "microseconds_per_call": [
+            3.54406850237865,
+            3.9052604988683015,
+            3.3179259989992715,
+            3.424621005251538,
+            3.8394270013668574,
+            3.5461055013001896,
+            3.2695899935788475
+          ],
+          "peak_traced_allocation_bytes": 968
+        },
+        "conditional": {
+          "microseconds_per_call": [
+            6.492308995802887,
+            6.548609002493322,
+            8.23163000313798,
+            7.768437506456394,
+            7.793644996127114,
+            5.876512499526143,
+            7.3181874977308325
+          ],
+          "peak_traced_allocation_bytes": 1410
+        }
+      }
+    }
+  }
+}

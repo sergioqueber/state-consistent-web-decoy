@@ -1,0 +1,2130 @@
+{
+  "targeted": {
+    "observations": [
+      {
+        "step": "initial",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/plain\""
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial",
+        "target": "/unchanged",
+        "method": "GET",
+        "status": 200,
+        "sha256": "e49e00a973bc4431e9c2dc38af5de0e14587f32b7c079d44dcc16f571162bd20",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/html; charset=windows-1252"
+          ],
+          [
+            "Etag",
+            "\"1:/unchanged\""
+          ],
+          [
+            "Content-Length",
+            "37"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial",
+        "target": "/localized",
+        "method": "GET",
+        "status": 200,
+        "sha256": "a83acbb8d2891de38299421191bb0fa57b3d1d52b27ebcbdf4cf910ad764fbab",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/html"
+          ],
+          [
+            "Etag",
+            "\"stanner-1d8465a7035b7b5051a3dfcf6992422a88d1b6a70cd762030477b8ef86ff2c63\""
+          ],
+          [
+            "Content-Length",
+            "46"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial",
+        "target": "/binary",
+        "method": "GET",
+        "status": 200,
+        "sha256": "26cd058a1c8cbaf2ccaea1a7c3028ca3b9c9d5b98186ab97f8722a45774dc370",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Disposition",
+            "attachment; filename=\"asset.bin\""
+          ],
+          [
+            "Etag",
+            "\"1:/binary\""
+          ],
+          [
+            "Content-Length",
+            "3"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial",
+        "target": "/compressed",
+        "method": "GET",
+        "status": 200,
+        "sha256": "5572fffe9b4dddd8c1a31cfd5d1198fee3e2549a77a29b3a6d77436d03a802f3",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "X-Content-Type-Options",
+            "nosniff"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "12"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial",
+        "target": "/optional",
+        "method": "GET",
+        "status": 200,
+        "sha256": "90c5f8f087538155e230db013be33a2c6f11fb5070b8f4651fc7b13aa13334aa",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/optional\""
+          ],
+          [
+            "Content-Length",
+            "11"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial-compatible",
+        "target": "/redirect",
+        "method": "GET",
+        "status": 302,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "headers": [
+          [
+            "Location",
+            "/plain"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "initial-compatible",
+        "target": "/variant?q=%61",
+        "method": "GET",
+        "status": 200,
+        "sha256": "f5cf2a02865c8fc3cf5beede7e195df01ac5493075bae5aff7d3ffef2cd352e2",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/variant?q=%61\""
+          ],
+          [
+            "Content-Length",
+            "16"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "save",
+        "target": "/saved",
+        "method": "POST",
+        "status": 200,
+        "sha256": "a4db9036f9563b4a2064e983b0d69ffbaddf85c8affb79d967150063a5a40468",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Cache-Control",
+            "no-store"
+          ],
+          [
+            "Content-Length",
+            "20"
+          ]
+        ],
+        "cookie": true
+      },
+      {
+        "step": "passive-before",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/plain\""
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/unchanged",
+        "method": "GET",
+        "status": 200,
+        "sha256": "e49e00a973bc4431e9c2dc38af5de0e14587f32b7c079d44dcc16f571162bd20",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/html; charset=windows-1252"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "37"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/localized",
+        "method": "GET",
+        "status": 200,
+        "sha256": "a83acbb8d2891de38299421191bb0fa57b3d1d52b27ebcbdf4cf910ad764fbab",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/html"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "46"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/binary",
+        "method": "GET",
+        "status": 200,
+        "sha256": "26cd058a1c8cbaf2ccaea1a7c3028ca3b9c9d5b98186ab97f8722a45774dc370",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Disposition",
+            "attachment; filename=\"asset.bin\""
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "3"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/compressed",
+        "method": "GET",
+        "status": 200,
+        "sha256": "5572fffe9b4dddd8c1a31cfd5d1198fee3e2549a77a29b3a6d77436d03a802f3",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "X-Content-Type-Options",
+            "nosniff"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "12"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "first-refresh",
+        "target": "/optional",
+        "method": "GET",
+        "status": 200,
+        "sha256": "90c5f8f087538155e230db013be33a2c6f11fb5070b8f4651fc7b13aa13334aa",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "11"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "passive-after",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "interim-no-304",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "rejected",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "rejected",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "rejected",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "rejected",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "in-flight",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "in-flight",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "in-flight",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "in-flight",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "activated",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "6288ca2c2c0cc5b28d2c2efdeb76f31b347a2381023391cd45e8466cee858ab3",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "optional-removed",
+        "target": "/optional",
+        "method": "GET",
+        "status": 404,
+        "sha256": "ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+        "headers": [
+          [
+            "Content-Type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "7"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "session-after",
+        "target": "/saved",
+        "method": "GET",
+        "status": 200,
+        "sha256": "a4db9036f9563b4a2064e983b0d69ffbaddf85c8affb79d967150063a5a40468",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Cache-Control",
+            "no-store"
+          ],
+          [
+            "Content-Length",
+            "20"
+          ]
+        ],
+        "cookie": true
+      },
+      {
+        "step": "independent",
+        "target": "/saved",
+        "method": "GET",
+        "status": 200,
+        "sha256": "3c8e0a894d1ad36cb3200bd4c11e94e2b03a9739c077e5dbf747ea729a9cd2e7",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Cache-Control",
+            "no-store"
+          ],
+          [
+            "Content-Length",
+            "23"
+          ]
+        ],
+        "cookie": true
+      },
+      {
+        "step": "variant-after",
+        "target": "/variant?q=%61",
+        "method": "GET",
+        "status": 200,
+        "sha256": "f5cf2a02865c8fc3cf5beede7e195df01ac5493075bae5aff7d3ffef2cd352e2",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/variant?q=%61\""
+          ],
+          [
+            "Content-Length",
+            "16"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "method-guard",
+        "target": "/variant?q=%61",
+        "method": "POST",
+        "status": 405,
+        "sha256": "371b26886bee5e559d5016b17b1479cb7a9154865da5a0f11563580ea99ff033",
+        "headers": [
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Allow",
+            "GET, HEAD"
+          ],
+          [
+            "Content-Length",
+            "18"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "restored",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "6288ca2c2c0cc5b28d2c2efdeb76f31b347a2381023391cd45e8466cee858ab3",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Cache-Control",
+            "private, no-store"
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "restored-optional",
+        "target": "/optional",
+        "method": "GET",
+        "status": 404,
+        "sha256": "ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+        "headers": [
+          [
+            "Content-Type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "7"
+          ]
+        ],
+        "cookie": false
+      },
+      {
+        "step": "invalid-storage-base",
+        "target": "/plain",
+        "method": "GET",
+        "status": 200,
+        "sha256": "4a175ab41dad899952102a6c22135e39eeb2e515cf8dfe5246799fe4cb8ec3af",
+        "headers": [
+          [
+            "Content-Language",
+            "es"
+          ],
+          [
+            "Content-Type",
+            "text/plain"
+          ],
+          [
+            "Etag",
+            "\"1:/plain\""
+          ],
+          [
+            "Content-Length",
+            "8"
+          ]
+        ],
+        "cookie": false
+      }
+    ],
+    "origin": [
+      {
+        "target": "/",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/status_404",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/plain",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/unchanged",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/localized",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/binary",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/compressed",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/optional",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/variant",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/variant?q=%61",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/redirect",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/plain",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/unchanged",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/localized",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/binary",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/compressed",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/optional",
+        "etag": null,
+        "revision": 1
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 1
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 1
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 1
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 1
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 1
+      },
+      {
+        "target": "/optional",
+        "etag": "\"1:/optional\"",
+        "revision": 1
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 2
+      },
+      {
+        "target": "/optional",
+        "etag": "\"1:/optional\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": "\"1:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"1:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"1:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"1:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/compressed",
+        "etag": "\"1:/compressed\"",
+        "revision": 2
+      },
+      {
+        "target": "/optional",
+        "etag": "\"1:/optional\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": "\"2:/plain\"",
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": "\"2:/unchanged\"",
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": "\"2:/localized\"",
+        "revision": 2
+      },
+      {
+        "target": "/binary",
+        "etag": "\"2:/binary\"",
+        "revision": 2
+      },
+      {
+        "target": "/plain",
+        "etag": null,
+        "revision": 2
+      },
+      {
+        "target": "/unchanged",
+        "etag": null,
+        "revision": 2
+      },
+      {
+        "target": "/localized",
+        "etag": null,
+        "revision": 2
+      }
+    ],
+    "manifest": {
+      "/": {
+        "hash": "6666cd76f96956469e7be39d750cc7d9",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/html"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "1dafb8e84e43eaed8be6bfe98a024947a7c01f6bc485a9e01c25aff89c8b2132",
+          "ETag": "\"1:/\""
+        }
+      },
+      "/status_404": {
+        "hash": "bacfa45149ffbe8dbff34609bf56d748",
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 404
+      },
+      "/plain": {
+        "hash": "4f02d9ef3cc9d34baee23b1b8f32bd96",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/plain"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "d89cf0d63430e241aabd771c76aaefe9a9085983a67618e6ad979c9c5031ca40",
+          "ETag": "\"1:/plain\""
+        }
+      },
+      "/unchanged": {
+        "hash": "edc59df19d8a913263a56b59b7155e75",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/html; charset=windows-1252"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "2abac511941b9210c07216582eb7ce508af526beb8c0ac2440e3c2d31a813642",
+          "ETag": "\"1:/unchanged\""
+        }
+      },
+      "/localized": {
+        "hash": "a2959861c7884db8c2980204e8f5065e",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/html"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "1d8465a7035b7b5051a3dfcf6992422a88d1b6a70cd762030477b8ef86ff2c63",
+          "ETag": "\"stanner-1d8465a7035b7b5051a3dfcf6992422a88d1b6a70cd762030477b8ef86ff2c63\""
+        }
+      },
+      "/binary": {
+        "hash": "2a4c679af17c33c54f38fd81b8b2890e",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "application/octet-stream"
+          },
+          {
+            "Content-Disposition": "attachment; filename=\"asset.bin\""
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "a1067366c2f1e5fa1f8755a1bb72a86551c80c6ee69624c28b903337938bf10b",
+          "ETag": "\"1:/binary\""
+        }
+      },
+      "/compressed": {
+        "hash": "7ac406b5d32bf8e3314ed655fc5188fa",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/plain"
+          },
+          {
+            "X-Content-Type-Options": "nosniff"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "Cache-Control": "private, no-store"
+        }
+      },
+      "/optional": {
+        "hash": "faa31c52591968b20c2c57d4d8eb5bd0",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/plain"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "812f1c55d4bc32c688c8fac45d70bf2f4b80aac954eb2b2846aa7d2c03d181ca",
+          "ETag": "\"1:/optional\""
+        }
+      },
+      "/variant": {
+        "hash": "d81235670495efd86535a8f789790b0d",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/plain"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "32b283d52a0ddd71f955fec25bfc6f23bbe543e6784fab21f57c11a7acc15c24",
+          "ETag": "\"1:/variant\""
+        }
+      },
+      "/variant?q=%61": {
+        "hash": "33b24032430605b09fb30ae2336ade83",
+        "headers": [
+          {
+            "Content-Language": "es"
+          },
+          {
+            "Content-Type": "text/plain"
+          },
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          }
+        ],
+        "status": 200,
+        "cache": {
+          "digest": "0b8aaa6cbba725be404f45df5adb2d9d5c7b1af6e0c03166dfa05ee68f60438a",
+          "ETag": "\"1:/variant?q=%61\""
+        }
+      },
+      "/redirect": {
+        "hash": "49bed6e01f5aef54351d661dfb999e98",
+        "headers": [
+          {
+            "Server": "Python/3.10 aiohttp/3.12.15"
+          },
+          {
+            "Location": "/plain"
+          }
+        ],
+        "status": 302
+      }
+    },
+    "profile": {
+      "type": "snapshot-v1",
+      "fallback": "clone",
+      "session_start": "session-route",
+      "not_found": "/status_404",
+      "routes": {
+        "/plain": "/plain",
+        "/unchanged": "/unchanged",
+        "/localized": "/localized",
+        "/binary": "/binary",
+        "/compressed": "/compressed",
+        "/optional": "/optional",
+        "/redirect": "/redirect"
+      },
+      "session_routes": {
+        "/saved": {
+          "handler": "saved-edition",
+          "methods": [
+            "GET",
+            "POST"
+          ]
+        }
+      },
+      "refresh": {
+        "origin": "http://127.0.0.1:37119",
+        "interval_seconds": 3600,
+        "version_header": "X-Revision",
+        "resources": {
+          "/plain": "/plain",
+          "/unchanged": "/unchanged",
+          "/localized": "/localized",
+          "/binary": "/binary",
+          "/compressed": "/compressed",
+          "/optional": "/optional"
+        },
+        "optional_routes": [
+          "/optional"
+        ]
+      }
+    },
+    "plan": [
+      [
+        "initial",
+        "/plain",
+        "GET"
+      ],
+      [
+        "initial",
+        "/unchanged",
+        "GET"
+      ],
+      [
+        "initial",
+        "/localized",
+        "GET"
+      ],
+      [
+        "initial",
+        "/binary",
+        "GET"
+      ],
+      [
+        "initial",
+        "/compressed",
+        "GET"
+      ],
+      [
+        "initial",
+        "/optional",
+        "GET"
+      ],
+      [
+        "initial-compatible",
+        "/redirect",
+        "GET"
+      ],
+      [
+        "initial-compatible",
+        "/variant?q=%61",
+        "GET"
+      ],
+      [
+        "save",
+        "/saved",
+        "POST"
+      ],
+      [
+        "passive-before",
+        "/plain",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/plain",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/unchanged",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/localized",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/binary",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/compressed",
+        "GET"
+      ],
+      [
+        "first-refresh",
+        "/optional",
+        "GET"
+      ],
+      [
+        "passive-after",
+        "/plain",
+        "GET"
+      ],
+      [
+        "interim-no-304",
+        "/plain",
+        "GET"
+      ],
+      [
+        "rejected",
+        "/plain",
+        "GET"
+      ],
+      [
+        "rejected",
+        "/plain",
+        "GET"
+      ],
+      [
+        "rejected",
+        "/plain",
+        "GET"
+      ],
+      [
+        "rejected",
+        "/plain",
+        "GET"
+      ],
+      [
+        "in-flight",
+        "/plain",
+        "GET"
+      ],
+      [
+        "in-flight",
+        "/plain",
+        "GET"
+      ],
+      [
+        "in-flight",
+        "/plain",
+        "GET"
+      ],
+      [
+        "in-flight",
+        "/plain",
+        "GET"
+      ],
+      [
+        "activated",
+        "/plain",
+        "GET"
+      ],
+      [
+        "optional-removed",
+        "/optional",
+        "GET"
+      ],
+      [
+        "session-after",
+        "/saved",
+        "GET"
+      ],
+      [
+        "independent",
+        "/saved",
+        "GET"
+      ],
+      [
+        "variant-after",
+        "/variant?q=%61",
+        "GET"
+      ],
+      [
+        "method-guard",
+        "/variant?q=%61",
+        "POST"
+      ],
+      [
+        "restored",
+        "/plain",
+        "GET"
+      ],
+      [
+        "restored-optional",
+        "/optional",
+        "GET"
+      ],
+      [
+        "invalid-storage-base",
+        "/plain",
+        "GET"
+      ]
+    ],
+    "events": [
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/unchanged",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/localized",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/binary",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/compressed",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/optional",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/redirect",
+        "status": 302,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/variant?q=%61",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/saved",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": null
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": null
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/unchanged",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/localized",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/binary",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/compressed",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/optional",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": null
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/optional",
+        "status": 404,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/saved",
+        "status": 200,
+        "publication_edition": 2,
+        "anonymous": null
+      },
+      {
+        "path": "/saved",
+        "status": 200,
+        "publication_edition": 2,
+        "anonymous": null
+      },
+      {
+        "path": "/variant?q=%61",
+        "status": 200,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/variant?q=%61",
+        "status": 405,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/optional",
+        "status": 404,
+        "publication_edition": 2,
+        "anonymous": true
+      },
+      {
+        "path": "/plain",
+        "status": 200,
+        "publication_edition": 1,
+        "anonymous": true
+      }
+    ],
+    "planned": 35,
+    "observed": 35,
+    "complete": true
+  },
+  "live_refresh": {
+    "archive": "refresh-task1-ce1cd533db1c",
+    "settings": {
+      "state": "complete",
+      "project": "refresh-task1-ce1cd533db1c",
+      "sources": {
+        "lab": "1611631137ca5a3fd794bb9952dd3b3b665d79bb18e94250346f7377e2b6cde0",
+        "snare-extended": "2d72f2306ff5333c2bf4ff4edd67b77d950976c2",
+        "tanner-extended": "232a6fa1e8fd7ad35317337e15bcf119624db4d5"
+      },
+      "images": {
+        "snare-extended": "sha256:2970aac53d715bd37390fe290764f5b31d45cbf07cfcffba662afe9188ca7ced",
+        "tanner-extended": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+        "study": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+      },
+      "state_after": {
+        "pending": 0,
+        "generation": 2
+      }
+    },
+    "metrics": {
+      "condition": "automatic",
+      "scenario": "publication",
+      "observed_seconds": 32.11094907599909,
+      "measurement_start_unix": 1798840463.1765394,
+      "measurement_end_unix": 1798840495.287489,
+      "origin_recovered_s": 12.221065297999303,
+      "first_complete_s": 15.040395628006081,
+      "post_recovery_convergence_s": 2.8193303300067782,
+      "stale_moving_reads": 30,
+      "moving_reads": 68,
+      "mixed_home_notes_rounds": 0,
+      "interrupted_rounds_with_content_change": 0,
+      "workflows_by_phase": {
+        "before": {
+          "returning/advertised-link": {
+            "attempts": 1,
+            "passed": 1
+          },
+          "returning/reading-list": {
+            "attempts": 1,
+            "passed": 1
+          },
+          "independent/reading-list": {
+            "attempts": 1,
+            "passed": 1
+          },
+          "fresh/advertised-link": {
+            "attempts": 6,
+            "passed": 6
+          },
+          "returning/bookmark": {
+            "attempts": 6,
+            "passed": 6
+          }
+        },
+        "early": {
+          "fresh/advertised-link": {
+            "attempts": 13,
+            "passed": 13
+          },
+          "returning/bookmark": {
+            "attempts": 13,
+            "passed": 13
+          }
+        },
+        "late": {
+          "fresh/advertised-link": {
+            "attempts": 21,
+            "passed": 21
+          },
+          "returning/bookmark": {
+            "attempts": 21,
+            "passed": 21
+          }
+        },
+        "after": {
+          "fresh/advertised-link": {
+            "attempts": 6,
+            "passed": 6
+          },
+          "returning/bookmark": {
+            "attempts": 6,
+            "passed": 6
+          },
+          "returning/reading-list": {
+            "attempts": 1,
+            "passed": 1
+          },
+          "independent/reading-list": {
+            "attempts": 1,
+            "passed": 1
+          }
+        }
+      },
+      "session_continuity": {
+        "returning": true,
+        "independent": true
+      },
+      "distinct_visitor_sessions": true,
+      "returning_session_ids": {
+        "before": {
+          "requests": 10,
+          "new_ids": 1
+        },
+        "early": {
+          "requests": 13,
+          "new_ids": 0
+        },
+        "late": {
+          "requests": 21,
+          "new_ids": 0
+        },
+        "after": {
+          "requests": 7,
+          "new_ids": 0
+        }
+      },
+      "visitor_latency_by_phase": {
+        "before": {
+          "requests": 29,
+          "successes": 29,
+          "transport_errors": 0,
+          "http_errors": 0,
+          "median_success_ms": 48.5583499976201,
+          "p95_success_ms": 83.45369200105779
+        },
+        "early": {
+          "requests": 52,
+          "successes": 52,
+          "transport_errors": 0,
+          "http_errors": 0,
+          "median_success_ms": 31.536658003460616,
+          "p95_success_ms": 104.03811799187679
+        },
+        "late": {
+          "requests": 84,
+          "successes": 84,
+          "transport_errors": 0,
+          "http_errors": 0,
+          "median_success_ms": 31.155667500570416,
+          "p95_success_ms": 142.09827299055178
+        },
+        "after": {
+          "requests": 26,
+          "successes": 26,
+          "transport_errors": 0,
+          "http_errors": 0,
+          "median_success_ms": 27.271723498415668,
+          "p95_success_ms": 202.0718589919852
+        }
+      },
+      "origin_traffic_delta": {
+        "200": 5,
+        "304": 13,
+        "404": 0,
+        "503": 2,
+        "body_bytes": 1597,
+        "requests": 20
+      },
+      "interrupted_origin_503s": 2
+    },
+    "provenance": {
+      "sources": {
+        "state-consistent-web-decoy": {
+          "commit": "1611631137ca5a3fd794bb9952dd3b3b665d79bb18e94250346f7377e2b6cde0",
+          "dirty": false
+        },
+        "snare": {
+          "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+          "dirty": false
+        },
+        "snare-extended": {
+          "commit": "2d72f2306ff5333c2bf4ff4edd67b77d950976c2",
+          "dirty": true
+        },
+        "tanner": {
+          "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+          "dirty": false
+        },
+        "tanner-extended": {
+          "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+          "dirty": false
+        },
+        "opencanary": {
+          "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+          "dirty": false
+        }
+      },
+      "services": {
+        "extended": {
+          "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+          "container_id": "8f27ced1a1998dda09000d89be98ce3c107fb993bfd6332286571ec4998bb3a0"
+        },
+        "extended-app": {
+          "image_id": "sha256:2970aac53d715bd37390fe290764f5b31d45cbf07cfcffba662afe9188ca7ced",
+          "container_id": "0f786a0634ea7f4a9550ec8ab4748138325669e78b38487b1a6f0597b6d3b804",
+          "repository": "snare-extended",
+          "running_python_sha256": "54f05b8937dc4de22a157531e7247aae6b399c65f22463c0177d4761f233c590",
+          "checkout_python_sha256": "54f05b8937dc4de22a157531e7247aae6b399c65f22463c0177d4761f233c590",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "dddbf60b8ea39bc124c2dd2ec2367203d59683877b8b3b13686b047f71d86fa4"
+        },
+        "extended-redis": {
+          "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+          "container_id": "8d594ca223f7934c3f27e361ae34d681687d64bcde82cb9d3b1dbf6144296e5e"
+        },
+        "extended-tanner": {
+          "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+          "container_id": "20dad4d69d89ae9633cd19a4517cbc506928b9b3521e5f037d44831f7f03b430",
+          "repository": "tanner-extended",
+          "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+          "profile_path": "/app/publication-profile.json",
+          "profile_sha256": "dddbf60b8ea39bc124c2dd2ec2367203d59683877b8b3b13686b047f71d86fa4"
+        },
+        "refresh-origin": {
+          "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19",
+          "container_id": "a164c12e7db347ef70047f882ba5c9653681b28f079c7a4932de54d6f97ba9d7"
+        }
+      },
+      "warnings": []
+    }
+  },
+  "historical_profile": {
+    "archive": "targeted-profile-0r1v395j",
+    "complete": true,
+    "planned": 22,
+    "observed": 22,
+    "telemetry_collected": true,
+    "telemetry_pending": 0,
+    "telemetry_drained": true
+  },
+  "historical_http": {
+    "archive": "observation-http-8sh9pzp3",
+    "complete": true,
+    "planned": 480,
+    "observed": 480,
+    "comparison_counts": {
+      "consistent": 84,
+      "observed": 160,
+      "inconclusive": 12,
+      "inconsistent": 4,
+      "inapplicable": 20
+    },
+    "comparison": {
+      "compared": 280,
+      "changed": []
+    }
+  },
+  "historical_clone": {
+    "archive": "response-clone-ead3e9d13983",
+    "complete": true,
+    "planned": 49,
+    "observed": 49,
+    "telemetry_collected": true,
+    "telemetry_pending": null,
+    "telemetry_drained": null,
+    "comparison": {
+      "compared": 49,
+      "changed": []
+    }
+  },
+  "benchmark": {
+    "samples": 7,
+    "calls_per_sample": 2000,
+    "cases": {
+      "html-unchanged": {
+        "microseconds": [
+          75.50979049847228,
+          72.89313749788562,
+          70.72043749940349,
+          85.34462100215023,
+          69.70458100113319,
+          63.4173170037684,
+          71.062704497308
+        ],
+        "median_microseconds": 71.062704497308
+      },
+      "html-localized": {
+        "microseconds": [
+          70.05571499757934,
+          76.04884749889607,
+          71.24071649741381,
+          73.370004996832,
+          74.42482849728549,
+          74.16279950120952,
+          74.28729499952169
+        ],
+        "median_microseconds": 74.16279950120952
+      },
+      "binary": {
+        "microseconds": [
+          11.989539001660887,
+          13.785408504190855,
+          10.411427494545933,
+          8.874328996171243,
+          14.928705495549366,
+          16.598709997197147,
+          13.034254501690157
+        ],
+        "median_microseconds": 13.034254501690157
+      },
+      "one-route-activation": {
+        "microseconds": [
+          0.603889006015379,
+          0.5698679960914887,
+          0.5701725021935999,
+          0.5794770040665753,
+          0.5703014976461418,
+          0.5670350001309998,
+          0.5763520020991564
+        ],
+        "median_microseconds": 0.5703014976461418
+      }
+    }
+  }
+}
