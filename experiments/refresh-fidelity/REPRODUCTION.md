@@ -73,3 +73,19 @@ application tests or previously recorded experimental results.
 
 File integrity has been verified. A complete experimental
 campaign has not been rerun as part of this relocation.
+
+## Committed archive verification
+
+Of the 75 originally copied experimental files, 15 were
+generated Python bytecode caches and were intentionally excluded.
+
+The archive contains 60 experimental files and four additional
+performance evidence files covered by the corrected manifest.
+
+Of these 64 files, 45 were byte-identical to their local originals
+and 19 differed only in line endings.
+
+The manifest records SHA256 checksums and sizes of committed Git
+blob contents, rather than platform-specific checkout contents.
+
+All 59 tracked SNARE relocation candidates are present in the archive.
