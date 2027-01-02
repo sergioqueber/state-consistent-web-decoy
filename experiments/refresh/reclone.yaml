@@ -1,0 +1,6 @@
+services:
+  snare-app:
+    entrypoint: ["python", "/refresh-stock.py"]
+    volumes:
+      - ./experiments/refresh/stock.py:/refresh-stock.py:ro
+    command: ["python", "start-snare", "--path", "/tmp", "--page-dir", "/pages", "--tanner", "tanner", "--port", "8000", "--host-ip", "0.0.0.0", "--no-dorks", "true", "--auto-update", "false"]

@@ -1,0 +1,15 @@
+{
+  "type": "snapshot-v1",
+  "application": "publication",
+  "session_start": "session-route",
+  "routes": {"/": "/index.html", "/release-notes": "/release-notes", "/releases/1": "/releases/1"},
+  "not_found": "/status_404",
+  "session_routes": {"/reading-list/current": {"handler": "saved-edition", "methods": ["POST", "GET"]}},
+  "refresh": {
+    "origin": "http://refresh-origin:8000",
+    "interval_seconds": 5,
+    "version_header": "X-Source-Revision",
+    "resources": {"/": "/", "/release-notes": "/release-notes", "/releases/1": "/releases/1", "/releases/2": "/releases/2"},
+    "optional_routes": ["/releases/2"]
+  }
+}
