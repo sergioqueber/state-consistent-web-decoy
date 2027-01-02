@@ -5,8 +5,6 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
-from .study import CONTROLS, PHASES, TARGETS
-
 TOOLS = ("Nuclei", "Nmap", "WhatWeb")
 
 
@@ -16,6 +14,8 @@ def fraction(values):
 
 
 def score(records):
+    from .study import CONTROLS, TARGETS
+
     groups = defaultdict(list)
     seen = set()
     for item in records:
@@ -70,7 +70,7 @@ def report_labels(tool, raw):
     """Extract exact labels from a reviewed, single-target visit archive."""
     if tool == "Nuclei":
         labels = []
-        for line in raw.read_text().splitlines():
+        for line in raw.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 finding = json.loads(line)
                 labels.append(finding["template-id"])
@@ -95,7 +95,7 @@ def report_labels(tool, raw):
             raise ValueError(f"Missing service observations: {raw}")
         return sorted(set(labels))
     if tool == "WhatWeb":
-        reports = json.loads(raw.read_text())
+        reports = json.loads(raw.read_text(encoding="utf-8"))
         if not isinstance(reports, list) or not reports:
             raise ValueError(f"Expected a WhatWeb JSON array: {raw}")
         labels = set()
@@ -129,6 +129,8 @@ def load_reports(path):
 
 
 def manifest(scenario):
+    from .study import PHASES, TARGETS
+
     extensions = {"Nuclei": "jsonl", "Nmap": "xml", "WhatWeb": "json"}
     for tool in TOOLS:
         for site in TARGETS:

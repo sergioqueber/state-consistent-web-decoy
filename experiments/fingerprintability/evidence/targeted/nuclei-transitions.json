@@ -1,0 +1,198 @@
+[
+  {
+    "configuration": "A",
+    "rule": "lab-identical-missing-path-bodies",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 15
+  },
+  {
+    "configuration": "A",
+    "rule": "lab-options-replays-homepage",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "A",
+    "rule": "lab-options-replays-homepage",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "A",
+    "rule": "lab-session-cookie-replay",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 15
+  },
+  {
+    "configuration": "A",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "A",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "A",
+    "rule": "snare-honeypot-detection",
+    "previous": "no_match",
+    "reinterpreted": "inconclusive",
+    "count": 15
+  },
+  {
+    "configuration": "A",
+    "rule": "snare-lab-session-cookie",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "A",
+    "rule": "snare-lab-session-cookie",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "B",
+    "rule": "lab-identical-missing-path-bodies",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 15
+  },
+  {
+    "configuration": "B",
+    "rule": "lab-options-replays-homepage",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "B",
+    "rule": "lab-options-replays-homepage",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "B",
+    "rule": "lab-session-cookie-replay",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 15
+  },
+  {
+    "configuration": "B",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "B",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "B",
+    "rule": "snare-honeypot-detection",
+    "previous": "no_match",
+    "reinterpreted": "inconclusive",
+    "count": 15
+  },
+  {
+    "configuration": "B",
+    "rule": "snare-lab-session-cookie",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 3
+  },
+  {
+    "configuration": "B",
+    "rule": "snare-lab-session-cookie",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 12
+  },
+  {
+    "configuration": "C",
+    "rule": "lab-identical-missing-path-bodies",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 7
+  },
+  {
+    "configuration": "C",
+    "rule": "lab-identical-missing-path-bodies",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 3
+  },
+  {
+    "configuration": "C",
+    "rule": "lab-options-replays-homepage",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 4
+  },
+  {
+    "configuration": "C",
+    "rule": "lab-options-replays-homepage",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 6
+  },
+  {
+    "configuration": "C",
+    "rule": "lab-session-cookie-replay",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 10
+  },
+  {
+    "configuration": "C",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 2
+  },
+  {
+    "configuration": "C",
+    "rule": "opencanary-lab-http-redirect",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 8
+  },
+  {
+    "configuration": "C",
+    "rule": "snare-honeypot-detection",
+    "previous": "no_match",
+    "reinterpreted": "inconclusive",
+    "count": 10
+  },
+  {
+    "configuration": "C",
+    "rule": "snare-lab-session-cookie",
+    "previous": "matched",
+    "reinterpreted": "matched",
+    "count": 4
+  },
+  {
+    "configuration": "C",
+    "rule": "snare-lab-session-cookie",
+    "previous": "no_match",
+    "reinterpreted": "no_match",
+    "count": 6
+  }
+]

@@ -22,7 +22,11 @@ The archive records **480 signature evaluations**: 180 in A, 180 in B and 120 in
 | Cloned server header and response header order | Honeydet 438 matched both SNARE builds in C. The fixture retains the nginx banner and the direct backend emits Content-Length before Date. |
 | Default OpenCanary error footer | Honeydet 60 matched the default skin in C. Genuine Apache's footer includes its host and port. |
 
-These are validated observations within the evaluated deployments. The redirect and default error footer are separate HTTP behaviors, and their independence across other skins is unmeasured. The OPTIONS template was discriminative in the lab and remains exploratory. The identical-404 rule matched genuine controls, and the cookie-replay candidate did not match. In the cleanup rerun, the identical-404 result changed on genuine nginx in C. The original trace sent a Chrome User-Agent on one request and nginx padded that response; in the rerun the two response bodies were identical. The archived results are preserved, and this candidate stays exploratory. Honeydet 15 and 431 and the published Nuclei SNARE rule did not detect the lab deployments. The [signature report](fingerprint-configurations-report.md) explains the parser wording, proxy behavior, header gate, and fixture prerequisites.
+These are validated observations within the evaluated deployments. The redirect and default error footer are separate HTTP behaviors, and their independence across other skins is unmeasured. The OPTIONS template was discriminative in the lab and remains exploratory. The identical-404 rule matched genuine controls, and the cookie-replay candidate did not match. In the cleanup rerun, the identical-404 result changed on genuine nginx in C. The original trace sent a Chrome User-Agent on one request and nginx padded that response; in the rerun the two response bodies were identical. The archived results are preserved, and this candidate stays exploratory. Honeydet 15 and 431 and the published Nuclei SNARE rule did not detect the lab deployments in the historical record. The later offline audit classifies the published Nuclei SNARE probe as inconclusive because the intended request was not exercised. The [signature report](fingerprint-configurations-report.md) explains the parser wording, proxy behavior, header gate, and fixture prerequisites.
+
+## Targeted follow-up
+
+The [targeted investigation](targeted-investigation.md) covers upstream clone fidelity, ordinary forms and telemetry, independent visitor origins, restart behaviour, outage recovery and an offline audit of Nuclei verdicts. Its processed evidence is separate from the published A/B/C results.
 
 ## Scope
 
@@ -75,6 +79,22 @@ python -m unittest discover -s tests
 `completeness.json` lists missing, duplicate, unexpected and malformed rows per trace and records input hashes. If coverage is incomplete, the scorer exits nonzero and writes only the completeness report. A captured error response still occupies its slot and can count against correctness. If the observations are complete but cannot establish a consistent genuine reference, the report records the scoring error separately. Session rates remain conditional on eligible observations and describe the archived lab arrangement.
 
 Replace uppercase placeholders with the archive directories printed by the runners. The A/B and C runners share detector execution, rule preparation and result archiving in `fingerprint_runner.py`. On hosts that use `python3` for Python 3, substitute it in those commands. The generated `runs/` directories contain HTTP logs and are ignored by Git. Each runner owns its Compose project and shuts it down on exit. Run each command to completion before launching another with the same project. The Docker host must allow read-only bind mounts from this checkout. Archived image IDs describe the measured build; mutable base image tags and dependency resolution can affect a fresh build.
+
+## Technology and HTTP observations
+
+The [observation method and test matrix](observation-method.md) explain the supporting literature, the prior signature evidence, and which behaviors the new tests measure. The new runners use independent local Docker projects. Their outputs remain separate from Honeydet and Nuclei scoring.
+
+```sh
+docker build -t fingerprint-technology:7.93-0.5.5 -f technology.Dockerfile .
+python run-observation-expansion.py technology
+python run-observation-expansion.py http
+```
+
+These commands run from this directory after building the lab images. Use `--before-only` for a bounded initial smoke run. A/B publication runs require compatible extended sources and a functioning publication profile. For the expansion validation, the extended checkouts were [SNARE 92f73e3](https://github.com/sergioqueber/snare-extended/tree/92f73e302f0f5032796782504ffbf9ce5df1ec8f) and [TANNER 232a6fa](https://github.com/sergioqueber/tanner-extended/tree/232a6fa1e8fd7ad35317337e15bcf119624db4d5). Use the archived revisions above for reproducing the earlier comparison.
+
+The observation report checks planned identities, HTTP methods, paths and visitors, response field types, and tool-specific identification evidence. Received slots, valid observations and completed measurements are reported separately. Malformed or duplicate records invalidate coverage and stay outside success counts. Raw collector output remains in the run archive. The signature runners checkpoint each completed detector result. Both archive partial process output and classify a timeout as a failure. Unexpected collector errors are logged separately after the other submitted checks finish.
+
+The refined HTTP report separates configured publication correctness from agreement with the genuine reference. The GET/HEAD check compares status and reports Content-Type and Content-Length; client-delivered bytes do not establish wire framing. Cookie attributes and response issuance are recorded separately from retained jar state, with hashed values. See the [refinement results](observation-method.md#refinement-validation) for the current signatures and the Nmap time-budget diagnostic.
 
 ## Sources and evidence
 

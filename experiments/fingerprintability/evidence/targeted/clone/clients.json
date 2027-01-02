@@ -1,0 +1,10 @@
+{
+  "client-one": {
+    "fingerprint-targeted-clone-eycfsm5i_extended-backend": "172.21.0.3",
+    "fingerprint-targeted-clone-eycfsm5i_lab": "172.20.0.4"
+  },
+  "client-two": {
+    "fingerprint-targeted-clone-eycfsm5i_extended-backend": "172.21.0.2",
+    "fingerprint-targeted-clone-eycfsm5i_lab": "172.20.0.2"
+  }
+}

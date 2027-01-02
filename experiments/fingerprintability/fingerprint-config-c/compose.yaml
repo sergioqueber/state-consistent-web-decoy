@@ -25,7 +25,7 @@ services:
     volumes: [./index.html:/usr/local/apache2/htdocs/index.html:ro]
     networks: [lab]
   fixture-clone:
-    image: state-consistent-web-decoy-snare-app
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-snare-app
     entrypoint: ["python", "/fixture-clone.py"]
     volumes:
       - fixture:/fixture
@@ -42,31 +42,31 @@ services:
       extended-backend: {aliases: [tanner-redis]}
   tanner:
     <<: *tanner
-    image: state-consistent-web-decoy-tanner
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-tanner
     depends_on:
       tanner-redis: {condition: service_healthy}
     networks: [lab]
   extended-tanner:
     <<: *tanner
-    image: state-consistent-web-decoy-extended-tanner
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-extended-tanner
     depends_on:
       extended-redis: {condition: service_healthy}
     networks:
       extended-backend: {aliases: [tanner]}
   snare:
     <<: *snare
-    image: state-consistent-web-decoy-snare-app
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-snare-app
     depends_on:
       tanner: {condition: service_healthy}
     networks: [lab]
   extended:
     <<: *snare
-    image: state-consistent-web-decoy-extended-app
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-extended-app
     depends_on:
       extended-tanner: {condition: service_healthy}
     networks: [extended-backend]
   opencanary:
-    image: state-consistent-web-decoy-opencanary-app
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-opencanary-app
     volumes: [./opencanary.conf:/app/opencanary.conf:ro]
     networks: [lab]
 networks:

@@ -1,0 +1,10 @@
+{
+  "client-one": {
+    "fingerprint-targeted-profile-1xl2sng6_extended-backend": "172.23.0.2",
+    "fingerprint-targeted-profile-1xl2sng6_lab": "172.22.0.3"
+  },
+  "client-two": {
+    "fingerprint-targeted-profile-1xl2sng6_extended-backend": "172.23.0.3",
+    "fingerprint-targeted-profile-1xl2sng6_lab": "172.22.0.4"
+  }
+}

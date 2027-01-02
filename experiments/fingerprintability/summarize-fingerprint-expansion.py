@@ -12,6 +12,9 @@ TOKENS = {"matched": "M", "no_match": "–", "inconclusive": "I", "failed": "F",
 
 
 def main(path, output):
+    metadata = json.loads((path / "metadata.json").read_text(encoding="utf-8"))
+    if metadata.get("status") == "incomplete":
+        raise ValueError(f"Incomplete fingerprintability experiment in {path}; see metadata.json")
     with (path / "observations.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     index = {(r["tool"], r["rule"], r["phase"], r["site"], r["route"]): r for r in rows}
@@ -46,7 +49,7 @@ def main(path, output):
     (output / "source.json").write_text(json.dumps({"archive": str(path)}, indent=2), encoding="utf-8")
     (output / "comparison.md").write_text("\n".join(table) + "\n", encoding="utf-8")
 
-    hashes = json.loads((path / "metadata.json").read_text())["rule_sha256"]
+    hashes = metadata["rule_sha256"]
     revision = "+".join(hashes[label + ".yaml"] for label in LABELS)
     manifest = []
     for site in SITES:

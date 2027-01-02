@@ -1,0 +1,249 @@
+{
+  "raw_directory": "targeted-clone-eycfsm5i",
+  "coverage": {
+    "complete": true,
+    "planned": 49,
+    "observed": 49,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "invalid": [],
+    "telemetry_collected": true
+  },
+  "provenance": {
+    "sources": {
+      "state-consistent-web-decoy": {
+        "commit": "a07ed5743bdb0de678a3b78b5e5928d4844a08c68d1d5062bd203112a2bfa753",
+        "dirty": true
+      },
+      "snare": {
+        "commit": "b17fdfe7c2ba3ac540548763d73fc475cfc185c4",
+        "dirty": false
+      },
+      "snare-extended": {
+        "commit": "92f73e302f0f5032796782504ffbf9ce5df1ec8f",
+        "dirty": false
+      },
+      "tanner": {
+        "commit": "3bc9ae2831db2d7e9c3aa3fb98b3b3a6fc73b18c",
+        "dirty": false
+      },
+      "tanner-extended": {
+        "commit": "232a6fa1e8fd7ad35317337e15bcf119624db4d5",
+        "dirty": false
+      },
+      "opencanary": {
+        "commit": "dedc8e37305d0bc412edbdd9e2bcbd79788a080f",
+        "dirty": false
+      }
+    },
+    "services": {
+      "client-one": {
+        "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+      },
+      "client-two": {
+        "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+      },
+      "extended": {
+        "image_id": "sha256:1faaea1b5320a6c32a605ce1a7dc8d3f5d12079fdf035fc08e393288f4540daf",
+        "repository": "snare-extended",
+        "running_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+        "checkout_python_sha256": "6af6f200aae89d218da632d8c9485bf0ffe66ee7d37fc4bfb18d95dd260d2760",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "extended-redis": {
+        "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      },
+      "extended-tanner": {
+        "image_id": "sha256:46b2c84a70c5b27bc7af0094f0247617d7a5cf6b68c5819b0eee0cf83645c23b",
+        "repository": "tanner-extended",
+        "running_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+        "checkout_python_sha256": "2075952f1dd514dbb5e5761e6d89eda1c3a3f08e674d8a4b6ace77d03b0457e8",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "reference-fixture": {
+        "image_id": "sha256:885013d41aa360a2c2ab2a4052d73e0735bd6a0d417f1b5c326dd4898aed4d19"
+      },
+      "snare": {
+        "image_id": "sha256:6540544e6fd98df3280ab31b67ac042174154a1ad5e89f9ed329e499186a1409",
+        "repository": "snare",
+        "running_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+        "checkout_python_sha256": "bf737682638646f24880ae32a9b77d1e6949db7a2db9a5822f4e577455b091f8",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "tanner": {
+        "image_id": "sha256:289a25ebb639f1ceae7cacece4d6598e1ce92ef253a513bd64a16e5e4eb91893",
+        "repository": "tanner",
+        "running_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+        "checkout_python_sha256": "f9e8ebc4fa8e28acd60fa1b8b22b9ceded7fde8215218e6fd966ebafd37182c2",
+        "profile_path": null,
+        "profile_sha256": null
+      },
+      "tanner-redis": {
+        "image_id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      }
+    },
+    "warnings": []
+  },
+  "executions": {
+    "completed": 49
+  },
+  "telemetry": {
+    "records": 32,
+    "matched_slots": 32,
+    "missing": [],
+    "duplicate_slots": []
+  },
+  "source_checksums": {
+    "requests.jsonl": "3fe675168f43fcc9d7af5031cbd17356aac2e5e3cda5724b645eed5fc0d6e43c",
+    "events.json": "2f3dcde5d7bff947124ac42f5ec5a047f0ae456d4c364a48e8ab3b6e011b809a",
+    "provenance.json": "f00fd2c4f82abe3eda56a26df32c7a3c56679b546efffc5a300358cd7f5ddb1d",
+    "clients.json": "3fb697ea9f9162b8d0fa5c13a10a0e14e0f173f6b53b5f4fe3a426cfb308eeec",
+    "plan.json": "fc2373ea3c9e356bdc936e7eadf160213acf2108316807d4011cc3a0c850e09b",
+    "completeness.json": "cf9a926c29c446129ba50da059df67cbeea0671a156ee30991c36ffe5f1f3bef",
+    "cloner.stdout": "3352a11621e32d65891a00b3b6c780673ee88d799ef357041593b645f370c8fe"
+  },
+  "clone_manifest": {
+    "/index.html": {
+      "hash": "d1546d731a9f30cc80127d57142a482b",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "5334aaaf4f168f213b6e9be0315ec9cbe7d3d71d2cc97a067bffa67d2fca49fe"
+    },
+    "/status_404": {
+      "hash": "bacfa45149ffbe8dbff34609bf56d748",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "49228da9e59de0dfd35095a22d3db191f146e18a44ab00e37749ce5ad87dbd87"
+    },
+    "/only-slash/": {
+      "hash": "f13e20c70d331b20d92e75b8cb58209f",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+    },
+    "/directory": {
+      "hash": "45e9dd89c23d7a551b9344bcddca81d5",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "857021d59089d794f7677f41fa090631d242b0021a58b51b2a9d916bf71ff721"
+    },
+    "/colors": {
+      "hash": "567dec8617b00e87d770f2da08798bc1",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "2c0e9c0a44ac755e76f155ab54cad1266fd1b0ebc39337ddc9050c8da07d5130"
+    },
+    "/colors?shade=red": {
+      "hash": "06f4b48674361c78fdf0094d8637da72",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "18a325aea76b8ae3400945b64fd991e7abbcfa9c197295d43033cdf1bf6ad634"
+    },
+    "/colors?shade=blue": {
+      "hash": "f510ef7d093f4a1feb801fd327f69672",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "6ac3424a6b26c64c85c9cb6755c3aa12661b45203ffcd8619af470486634f103"
+    },
+    "/asset.txt": {
+      "hash": "2a7c59d661aa35c5afe6bb17e7d97c4f",
+      "headers": [
+        {
+          "Content-Type": "text/plain"
+        },
+        {
+          "Server": "waitress"
+        },
+        {
+          "X-Fixture-Asset": "yes"
+        }
+      ],
+      "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+    },
+    "/accepted": {
+      "hash": "d8c00e7eef34fa5062ca194f83a89fc7",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "79f8a8f81a5442f672a0fa643a2c558d7dc268136667d0aa40ef70358ed17d13"
+    },
+    "/go": {
+      "hash": "a5a48d4dfbafb9b612839dd90dc950d8",
+      "headers": [
+        {
+          "Content-Type": "text/plain"
+        },
+        {
+          "Server": "waitress"
+        },
+        {
+          "X-Fixture-Asset": "yes"
+        }
+      ],
+      "body_sha256": "793dca3a87d5c57ed7ffcc667039360269a03b446353f66b66e1e9102843e378"
+    },
+    "/form": {
+      "hash": "98e034b14e9007ebc77353eccf29f032",
+      "headers": [
+        {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        {
+          "Server": "waitress"
+        }
+      ],
+      "body_sha256": "2b50c6a79f6323ef77986db40273a959f0e3b8b393c61f1900a649788e353583"
+    }
+  }
+}

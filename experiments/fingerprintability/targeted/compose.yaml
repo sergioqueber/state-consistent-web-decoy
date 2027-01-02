@@ -1,0 +1,16 @@
+services:
+  reference-fixture:
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-study
+    entrypoint: ["python", "/targeted/reference.py"]
+    volumes: ["${TARGETED_DIR:?set by run-targeted-investigation.py}/reference.py:/targeted/reference.py:ro"]
+    networks: [lab]
+  client-one: &client
+    image: ${FINGERPRINT_SOURCE_PROJECT:-state-consistent-web-decoy}-study
+    entrypoint: ["python", "-c", "import time; time.sleep(3600)"]
+    volumes:
+      - "${TARGETED_DIR:?set by run-targeted-investigation.py}/probe.py:/targeted/probe.py:ro"
+      - "${TARGETED_DIR:?set by run-targeted-investigation.py}/../http_observer.py:/targeted/http_observer.py:ro"
+      - "${TARGETED_DIR:?set by run-targeted-investigation.py}/../observation_report.py:/targeted/observation_report.py:ro"
+    networks: [lab, extended-backend]
+  client-two:
+    <<: *client

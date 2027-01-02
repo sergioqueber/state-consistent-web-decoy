@@ -6,14 +6,13 @@ import json
 
 from fingerprint_runner import (
     HONEYDET, HONEY_REV, IDS, NUCLEI, PUBLIC_REV, ROOT, RUNS,
-    archive, docker, honey, nuclei, prepare, save_provenance, write_observations,
+    archive, collect_checks, docker, honey, nuclei, prepare, save_provenance,
 )
+from stock_deployment import PORTS, restart_stock, start_stock
 
 PROJECT = "fingerprint-eval-c"
 CONFIG = ROOT / "fingerprint-config-c"
 COMPOSE = ("compose", "-p", PROJECT, "-f", str(CONFIG / "compose.yaml"))
-PORTS = {"nginx-control": 80, "apache-control": 80, "snare": 8000, "extended": 8000,
-         "opencanary": 8000}
 
 
 def main():
@@ -28,15 +27,7 @@ def main():
     for image in (HONEYDET, NUCLEI):
         meta["images"][image] = docker("image", "inspect", "-f", "{{.Id}}", image).stdout.strip()
     try:
-        start = docker(*COMPOSE, "up", "-d", "--wait", "nginx-control", "apache-control", check=False)
-        archive(output, "controls-start", start)
-        start.check_returncode()
-        clone = docker(*COMPOSE, "run", "--rm", "--no-deps", "fixture-clone", check=False)
-        archive(output, "clone", clone)
-        clone.check_returncode()
-        start = docker(*COMPOSE, "up", "-d", "--wait", "--wait-timeout", "60", *PORTS, check=False)
-        archive(output, "deployment-start", start)
-        start.check_returncode()
+        start_stock(output, COMPOSE)
         save_provenance(output / "provenance.json", ("docker", *COMPOSE), stock=True)
         ips = {}
         for site in (*PORTS, "tanner", "extended-tanner"):
@@ -51,10 +42,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
             for phase in ("before", "restarted"):
                 if phase == "restarted":
-                    docker(*COMPOSE, "restart", "nginx-control", "apache-control")
-                    for site in ("snare", "extended", "opencanary"):
-                        docker(*COMPOSE, "exec", "-T", site, "python", "-c",
-                               "from urllib.request import urlopen; urlopen('http://localhost:9000/restart', b'', timeout=30)")
+                    restart_stock(COMPOSE)
                 for site, port in PORTS.items():
                     network = f"{PROJECT}_" + ("extended-backend" if site == "extended" else "lab")
                     ready = docker("run", "--rm", "--network", network, "--entrypoint", "sh",
@@ -63,14 +51,15 @@ def main():
                                    "ready", f"http://{site}:{port}/", check=False)
                     archive(output, f"ready-{phase}-{site}", ready)
                     ready.check_returncode()
-                jobs = [pool.submit(honey, output, rules, phase, site, "direct", sig, ips[site],
-                                    project=PROJECT, port=port) for site, port in PORTS.items()
-                        for sig in IDS]
-                jobs += [pool.submit(nuclei, output, rule, phase, site, "direct", project=PROJECT,
-                                     url=f"http://{site}:{port}") for site, port in PORTS.items()
-                         for rule in templates]
-                rows.extend(job.result() for job in jobs)
-                write_observations(output, rows)
+                jobs = {pool.submit(honey, output, rules, phase, site, "direct", sig, ips[site],
+                                    project=PROJECT, port=port, configuration="C"):
+                        (phase, site, "direct", "Honeydet", sig)
+                        for site, port in PORTS.items() for sig in IDS}
+                jobs.update({pool.submit(nuclei, output, rule, phase, site, "direct", project=PROJECT,
+                                         url=f"http://{site}:{port}", configuration="C"):
+                             (phase, site, "direct", "Nuclei", rule.name)
+                             for site, port in PORTS.items() for rule in templates})
+                collect_checks(output, jobs, rows)
                 print(f"C {phase}: {len(jobs)} observations archived", flush=True)
     finally:
         teardown = docker(*COMPOSE, "down", check=False)

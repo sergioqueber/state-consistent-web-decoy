@@ -13,12 +13,12 @@ def code_digest(package, entrypoint):
     from pathlib import Path
 
     package = Path(package)
-    files = sorted(package.rglob("*.py"))
+    files = sorted((path.relative_to(package).as_posix(), path) for path in package.rglob("*.py"))
     if not files:
         raise ValueError(f"No Python modules found in {package}")
     digest = hashlib.sha256()
     inputs = [("entrypoint", Path(entrypoint))]
-    inputs.extend((str(path.relative_to(package)), path) for path in files)
+    inputs.extend(files)
     for name, path in inputs:
         digest.update(name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()

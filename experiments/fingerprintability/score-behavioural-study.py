@@ -4,6 +4,7 @@ import csv
 import hashlib
 import itertools
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -46,14 +47,30 @@ def validate(ab, c):
         if present:
             data = path.read_bytes()
             digest = hashlib.sha256(data).hexdigest()
-            for number, line in enumerate(data.decode("utf-8").splitlines(), 1):
+            for number, line in enumerate(data.splitlines(), 1):
                 try:
-                    row = json.loads(line)
+                    row = json.loads(line.decode("utf-8"))
+                    if not isinstance(row, dict):
+                        raise ValueError("Observation must be an object")
                     slot = tuple(row[field] for field in SLOT_FIELDS)
                     if not all(isinstance(value, str) for value in slot):
                         raise ValueError("Slot fields must be strings")
-                    if not {"status", "edition", "text", "jar"} <= row.keys() or not isinstance(row["jar"], dict):
-                        raise ValueError("Missing or invalid observation fields")
+                    status, edition, body, jar = (row[key] for key in ("status", "edition", "text", "jar"))
+                    if not isinstance(jar, dict) or not all(isinstance(value, str) for value in jar.values()):
+                        raise ValueError("Cookie jar must map names to strings")
+                    if edition is not None and type(edition) is not int:
+                        raise ValueError("Edition must be an integer or null")
+                    body_digest = row.get("sha256")
+                    if status is None:
+                        if body_digest is not None or edition is not None or body is not None:
+                            raise ValueError("Transport failure must not contain response evidence")
+                    else:
+                        if type(status) is not int or not 100 <= status <= 599:
+                            raise ValueError("HTTP status must be an integer between 100 and 599")
+                        if not isinstance(body_digest, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", body_digest):
+                            raise ValueError("HTTP response must contain a valid SHA-256 digest")
+                        if not isinstance(body, str):
+                            raise ValueError("HTTP response text must be a string")
                 except (ValueError, KeyError, TypeError) as error:
                     malformed.append(dict(line=number, error=str(error)))
                     continue
@@ -160,8 +177,8 @@ def score_group(config, scenario, site, rows, canonical):
         same_phase_fresh_cookie_overlap=fraction(
             bool(a & b) for ids in fresh_first.values() for a, b in itertools.combinations(ids, 2)),
         restart_representation_preservation=fraction(
-            prev["status"] is not None and
-            (prev["status"], prev.get("sha256")) == (post["status"], post.get("sha256"))
+            prev["status"] is not None and prev["status"] == post["status"] and
+            prev["sha256"].lower() == post["sha256"].lower()
             for prev, post in restart_pairs),
         exploratory_unchanged_after_baseline=(
             len({(r["phase"], r["path"]) for r in current if r["status"] == 200 and r["edition"] in KNOWN}) == 6
